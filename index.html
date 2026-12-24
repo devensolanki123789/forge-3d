@@ -150,6 +150,17 @@ textarea#prompt.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(248,113,11
 .gl-error{position:absolute;inset:0;z-index:6;display:none;place-items:center;padding:24px;text-align:center;background:rgba(10,8,8,.9)}
 .gl-error.show{display:grid}
 .gl-error p{color:#fecaca;max-width:420px;line-height:1.6;font-size:14.5px}
+/* clay / wireframe studio (reference look) */
+.viewwrap.clay{background:radial-gradient(640px 400px at 50% 8%,#f4f5f7 0%,transparent 62%),linear-gradient(180deg,#e3e6eb,#c6cad2 80%)}
+.viewwrap.clay .model-name{color:#1c2027;text-shadow:none}
+.viewwrap.clay .model-sub{color:#5a6270;text-shadow:none}
+.viewwrap.clay .stat-chips span{background:rgba(255,255,255,.78);border-color:#b9bec8;color:#5a6270}
+.viewwrap.clay .stat-chips b{color:#1c2027}
+.viewwrap.clay .view-bottom{background:linear-gradient(0deg,rgba(198,202,210,.92),transparent)}
+.viewwrap.clay .view-hint{color:#6b7280}
+.viewwrap.clay .progress{background:rgba(227,230,235,.5)}
+.viewwrap.clay .progress .step{color:#1c2027;text-shadow:none}
+.viewwrap.clay .progress .pct{color:#5a6270}
 
 /* history */
 .history{margin-top:16px}
@@ -208,6 +219,8 @@ footer .flogo em{font-style:normal;color:var(--accent)}
   .hero{padding:38px 18px 30px}
   .section{padding:26px 14px}
   .dl{min-width:0;font-size:13px;padding:14px 6px}
+  .stat-chips span{font-size:11px;padding:5px 8px}
+  .model-name{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -231,35 +244,35 @@ footer .flogo em{font-style:normal;color:var(--accent)}
 <section class="hero" id="top">
   <span class="kicker">TEXT TO 3D · GAME MODELS · NO LOGIN</span>
   <h1>Prompt likho.<br><span class="grad">3D model banao.</span></h1>
-  <p>Agent, rifle, car, robot, container, sword — 12+ game model types mein se jo chahiye likho, Forge turant uska detailed procedural 3D model bana dega. GLB, OBJ ya PNG download karo aur seedha apni game mein lagao. Koi credit nahi, koi paywall nahi.</p>
+  <p>Superbike, vintage camera, hypercar, race car, searchlight turret, agent, rifle — 17+ model types mein se jo chahiye likho, Forge uska dense procedural 3D model bana dega. Clay, wireframe ya colour mein dekho, phir GLB, OBJ ya PNG download karke seedha game mein lagao. Koi credit nahi, koi paywall nahi.</p>
   <div class="cta">
     <a class="btn primary" href="#studio">Model banana shuru karo</a>
     <a class="btn" href="#gallery">Preset models dekho</a>
   </div>
   <div class="hero-stats">
-    <div><b>12+</b><span>MODEL TYPES</span></div>
+    <div><b>17+</b><span>MODEL TYPES</span></div>
     <div><b>GLB · OBJ</b><span>GAME-READY EXPORT</span></div>
     <div><b>₹0</b><span>UNLIMITED · NO LOGIN</span></div>
-    <div><b>PWA</b><span>PHONE PAR INSTALL</span></div>
+    <div><b>Clay + Wire</b><span>WIREFRAME PREVIEW</span></div>
   </div>
 </section>
 
 <main class="section" id="studio">
   <h2>Studio</h2>
-  <p class="sub">Apna model describe karo — cheez ka naam aur rang likhna kaafi hai. Jaise <i>“black and red tactical agent”</i> ya <i>“gold sniper rifle”</i>.</p>
+  <p class="sub">Apna model describe karo — cheez ka naam aur rang likhna kaafi hai. Jaise <i>“red superbike”</i>, <i>“vintage camera”</i> ya <i>“race car with huge wing”</i>. Preview clay + wireframe mein khulta hai, Colour mode mein asli rang dikhenge.</p>
 
   <div class="studio">
     <div class="card" id="promptCard">
       <h3>1 · Prompt</h3>
       <label class="flabel" for="prompt">Kya banana hai?</label>
-      <textarea id="prompt" maxlength="220" placeholder="e.g. black and red tactical FPS agent, T-pose, futuristic soldier">black and red tactical FPS agent, T-pose, futuristic soldier</textarea>
+      <textarea id="prompt" maxlength="220" placeholder="e.g. red superbike motorcycle, faired sports bike">red superbike motorcycle, faired sports bike</textarea>
       <div class="chips" id="chips" aria-label="Preset prompts"></div>
       <button class="generate" id="generateBtn" type="button">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg>
         GENERATE 3D MODEL
       </button>
       <div class="msg" id="promptMsg" role="status"></div>
-      <p class="hint">Rang bhi likh sakte ho — red, black, blue, gold, camo, neon… <kbd>Ctrl</kbd>+<kbd>Enter</kbd> se bhi generate hoga.</p>
+      <p class="hint">Try karo: superbike, vintage camera, hypercar, race car, searchlight turret, agent, rifle. Rang bhi likho — red, black, gold, camo, neon. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> se generate hoga.</p>
     </div>
 
     <div class="viewwrap" id="viewwrap">
@@ -296,11 +309,15 @@ footer .flogo em{font-style:normal;color:var(--accent)}
     <div class="card" id="optionsCard">
       <h3>2 · Style aur settings</h3>
       <div class="opt-group">
+        <label class="flabel">Render mode — clay / wireframe / colour</label>
+        <div class="seg" id="renderSeg"></div>
+      </div>
+      <div class="opt-group">
         <label class="flabel">Style variant</label>
         <div class="seg" id="styleSeg"></div>
       </div>
       <div class="opt-group">
-        <label class="flabel">Detail level</label>
+        <label class="flabel">Detail level — zyada detail, zyada triangles</label>
         <div class="seg" id="detailSeg"></div>
       </div>
       <div class="opt-group">
@@ -318,7 +335,6 @@ footer .flogo em{font-style:normal;color:var(--accent)}
         <label class="flabel">Preview</label>
         <div class="toggles">
           <button class="toggle on" id="rotateToggle" type="button" aria-pressed="true"><span class="dot"></span>Auto-rotate</button>
-          <button class="toggle" id="wireToggle" type="button" aria-pressed="false"><span class="dot"></span>Wireframe</button>
         </div>
       </div>
       <div class="opt-group">
@@ -352,7 +368,8 @@ footer .flogo em{font-style:normal;color:var(--accent)}
       <ul>
         <li>Unlimited model generation</li>
         <li>GLB, OBJ aur PNG download</li>
-        <li>12+ model types, style variants aur seeds</li>
+        <li>17+ model types — superbike, camera, hypercar, turret aur zyada</li>
+        <li>Clay, clay + wireframe aur colour preview modes</li>
         <li>Koi login nahi, koi watermark nahi</li>
         <li>Models tumhare — game mein commercially use karo</li>
       </ul>
@@ -386,7 +403,11 @@ footer .flogo em{font-style:normal;color:var(--accent)}
     </details>
     <details>
       <summary>Prompt mein kya likhun?</summary>
-      <p>Cheez ka naam likho — agent, soldier, rifle, sniper, pistol, car, robot, container, crate, sword, knife, building ya tree. Saath mein rang likh do (red, black, blue, gold, camo, neon) toh model unhi rangon mein banega. Style variant aur seed badalne se har baar naya variation milta hai.</p>
+      <p>Cheez ka naam likho — superbike / motorcycle, camera, hypercar, race car, searchlight turret, agent, rifle, sniper, pistol, sports coupe, robot, container, crate, sword, knife, building ya tree. Saath mein rang likh do (red, black, blue, gold, camo, neon) toh model unhi rangon mein banega — Colour render mode mein dikhega. Detail Ultra karne se mesh aur dense hota hai, triangle count upar dikhta hai.</p>
+    </details>
+    <details>
+      <summary>Clay + Wireframe mode kya hai?</summary>
+      <p>Professional 3D artists apna model pehle grey clay mein dikhate hain, upar wireframe mesh ke saath — taaki shape aur topology saaf dikhe. Forge mein teen render modes hain: <b>Clay + Wire</b> (grey model, dark mesh lines), <b>Clay</b> (sirf grey) aur <b>Colour</b> (asli rang). Download hone wala GLB hamesha colour wala hota hai, chahe preview kisi bhi mode mein ho.</p>
     </details>
     <details>
       <summary>Agent ko game mein animate kar sakta hoon?</summary>
@@ -404,7 +425,7 @@ footer .flogo em{font-style:normal;color:var(--accent)}
   <div class="shortcuts" aria-label="Keyboard shortcuts">
     <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Generate</span>
     <span><kbd>R</kbd> Auto-rotate</span>
-    <span><kbd>W</kbd> Wireframe</span>
+    <span><kbd>W</kbd> Render mode badlo</span>
     <span><kbd>G</kbd> GLB download</span>
     <span><kbd>N</kbd> Naya random seed</span>
   </div>
@@ -427,13 +448,13 @@ window.addEventListener("error",function(e){
 
 /* ================= State ================= */
 var state={
-  style:"auto", detail:"high", finish:"matte",
+  style:"auto", detail:"high", finish:"matte", renderMode:"claywire",
   autoRotate:!window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  wireframe:false, generating:false,
+  generating:false,
   current:null, history:[]
 };
-var DETAIL_SEG={standard:12,high:18,ultra:26};
-var DETAIL_GREE={standard:0.6,high:1,ultra:1.7};
+var DETAIL_SEG={standard:22,high:38,ultra:56};
+var DETAIL_GREE={standard:0.7,high:1.15,ultra:1.8};
 
 /* ================= RNG ================= */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -441,11 +462,16 @@ function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt
 
 /* ================= Prompt parsing ================= */
 var TYPES=[
+ {id:"racecar",label:"Race Car",keys:["race car","racecar","gt3","track car","racing car","touring car"]},
+ {id:"hypercar",label:"Hypercar",keys:["hypercar","supercar","hyper car"]},
+ {id:"motorcycle",label:"Superbike",keys:["motorcycle","motorbike","superbike","sports bike","bike"]},
+ {id:"camera",label:"Vintage Camera",keys:["camera","rangefinder","dslr","mirrorless"]},
+ {id:"turret",label:"Searchlight Turret",keys:["searchlight","turret","spotlight","sentry","mech turret"]},
  {id:"agent",label:"Tactical Agent",keys:["agent","soldier","character","human","man","woman","warrior","ninja","hero","person","operator","commando"]},
  {id:"sniper",label:"Sniper Rifle",keys:["sniper","awp","marksman"]},
  {id:"pistol",label:"Pistol",keys:["pistol","handgun","desert eagle","revolver"]},
  {id:"rifle",label:"Assault Rifle",keys:["rifle","gun","ak47","ak-47","m4","weapon","shotgun","smg","carbine","blaster"]},
- {id:"car",label:"Sports Car",keys:["car","vehicle","sports car","supercar","truck","jeep"]},
+ {id:"car",label:"Sports Coupe",keys:["sports coupe","coupe","sports car","car","vehicle","truck","jeep"]},
  {id:"robot",label:"Battle Robot",keys:["robot","mech","android","drone","cyborg"]},
  {id:"container",label:"Shipping Container",keys:["container","shipping"]},
  {id:"crate",label:"Supply Crate",keys:["crate","box","chest","loot"]},
@@ -496,6 +522,8 @@ function makePalette(parsed,style,rng){
   var defaults={agent:[0x232830,0xd92b2b],rifle:[0x1c1f26,0xd92b2b],sniper:[0x2a2e26,0x8a9a5b],
     pistol:[0x22252c,0xf26419],car:[0xc21725,0x171a20],robot:[0x39424f,0x22d3ee],
     container:[0x1d6fb8,0xe8ecf2],crate:[0x6d5130,0xd9a41c],sword:[0xb9c2cf,0xd9a41c],
+    motorcycle:[0xc21725,0x171a20],camera:[0x23262c,0xd92b2b],hypercar:[0x8a8f98,0xd92b2b],
+    racecar:[0xd92b2b,0x171a20],turret:[0x9aa0a8,0xf26419],
     knife:[0x2a2e36,0xd92b2b],building:[0x3b465c,0xffb300],tree:[0x2e7d43,0x7a4a21],
     artifact:[0x7c3aed,0x22d3ee]};
   var d=defaults[parsed.type?parsed.type.id:"artifact"];
@@ -524,6 +552,12 @@ function mat(color,role,opts){
   if(opts.emissive){m.emissive=new THREE.Color(opts.emissive);m.emissiveIntensity=opts.emissiveIntensity||1.4;}
   if(opts.transparent){m.transparent=true;m.opacity=opts.opacity||0.55;}
   m.userData.role=role||"paint";
+  m.userData.origColor=m.color.getHex();
+  m.userData.origEmissive=m.emissive?m.emissive.getHex():0;
+  m.userData.origEmissiveI=m.emissiveIntensity||1;
+  m.userData.origTransparent=!!opts.transparent;
+  m.userData.origOpacity=m.opacity;
+  if(opts.transparent)m.depthWrite=false;
   m.userData.baseRough=m.roughness;m.userData.baseMetal=m.metalness;
   liveMaterials.push(m);
   return m;
@@ -564,18 +598,22 @@ function rbox(p,w,h,d,r,mt,x,y,z,rx,ry,rz){
   return add(p,g,mt,x,y,z,rx,ry,rz);
 }
 function cyl(p,rt,rb,h,mt,x,y,z,rx,ry,rz,seg){
-  return add(p,new THREE.CylinderGeometry(rt,rb,h,seg||SEG),mt,x,y,z,rx,ry,rz);
+  var mr=Math.max(rt,rb),cap=mr<0.04?14:(mr<0.09?22:999);
+  return add(p,new THREE.CylinderGeometry(rt,rb,h,Math.min(seg||SEG,cap)),mt,x,y,z,rx,ry,rz);
 }
 function sph(p,r,mt,x,y,z,sx,sy,sz){
-  var m=add(p,new THREE.SphereGeometry(r,SEG,Math.max(10,SEG-6)),mt,x,y,z);
+  var sw=r<0.028?10:(r<0.07?16:(r<0.13?24:SEG));
+  var m=add(p,new THREE.SphereGeometry(r,sw,Math.max(8,sw-6)),mt,x,y,z);
   if(sx)m.scale.set(sx,sy||1,sz||1);return m;
 }
 function cone(p,r,h,mt,x,y,z,rx,ry,rz){return add(p,new THREE.ConeGeometry(r,h,SEG),mt,x,y,z,rx,ry,rz)}
 function tor(p,r,t,mt,x,y,z,rx,ry,rz,arc){
-  return add(p,new THREE.TorusGeometry(r,t,12,SEG,arc||Math.PI*2),mt,x,y,z,rx,ry,rz);
+  var tub=r<0.08?22:(r<0.18?34:SEG*1.4);
+  return add(p,new THREE.TorusGeometry(r,t,r<0.08?8:12,Math.round(tub),arc||Math.PI*2),mt,x,y,z,rx,ry,rz);
 }
 function cap(p,r,len,mt,x,y,z,rx,ry,rz){
-  var g=THREE.CapsuleGeometry?new THREE.CapsuleGeometry(r,len,6,SEG):new THREE.CylinderGeometry(r,r,len+r*2,SEG);
+  var cs=r<0.07?16:SEG;
+  var g=THREE.CapsuleGeometry?new THREE.CapsuleGeometry(r,len,6,cs):new THREE.CylinderGeometry(r,r,len+r*2,cs);
   return add(p,g,mt,x,y,z,rx,ry,rz);
 }
 
@@ -786,63 +824,588 @@ function buildPistol(g,M,P,rng){
   return "Slide, serrations, grip, iron sights";
 }
 
-function buildCar(g,M,P,rng){
-  var sport=rng()>0.35;
-  /* lower body */
-  rbox(g,2.5,0.42,1.16,0.10,M.primary,0,0.46,0);
-  rbox(g,0.7,0.30,1.10,0.09,M.primary,1.28,0.40,0,0,0,-0.10);  /* nose */
-  box(g,2.2,0.10,1.18,M.primaryDark,0,0.27,0);                 /* skirt */
-  box(g,1.5,0.035,0.30,M.accent,0.35,0.685,0);                 /* hood stripe */
-  box(g,0.55,0.035,0.30,M.accent,-0.85,0.685,0);
-  /* cabin */
-  rbox(g,1.25,0.44,1.02,0.12,M.primary,-0.18,0.86,0);
-  rbox(g,1.12,0.34,1.045,0.09,M.glass,-0.18,0.87,0);           /* glasshouse */
-  box(g,0.07,0.36,1.05,M.primary,-0.18,0.87,0);                 /* B-pillar */
-  rbox(g,0.95,0.07,0.86,0.03,M.primaryDark,-0.18,1.10,0);       /* roof */
-  box(g,0.5,0.03,0.4,M.dark,-0.18,1.145,0);                     /* sunroof */
-  /* face */
-  box(g,0.06,0.16,0.78,M.dark,1.60,0.42,0);                     /* grille */
-  for(var i=0;i<5;i++)box(g,0.02,0.13,0.035,M.metal,1.635,0.42,-0.28+i*0.14);
+/* ---- sculpted-profile + hard-surface helpers ---- */
+function profileMesh(g,pts,width,mt,zOff,bevel){
+  var s=new THREE.Shape();
+  s.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++){
+    var p=pts[i];
+    if(p.length===2)s.lineTo(p[0],p[1]);
+    else if(p.length===4)s.quadraticCurveTo(p[0],p[1],p[2],p[3]);
+    else s.bezierCurveTo(p[0],p[1],p[2],p[3],p[4],p[5]);
+  }
+  s.closePath();
+  var bv=bevel===undefined?0.04:bevel;
+  var geo=new THREE.ExtrudeGeometry(s,{depth:width,bevelEnabled:bv>0,
+    bevelThickness:bv,bevelSize:bv*0.9,bevelSegments:4,curveSegments:Math.max(14,SEG),steps:2});
+  geo.translate(0,0,-width/2+(zOff||0));
+  return add(g,geo,mt,0,0,0);
+}
+function link(g,a,b,r,mt,seg){
+  var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]);
+  var dir=vb.clone().sub(va),len=dir.length();
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,seg||Math.max(10,SEG-8)),mt);
+  m.position.copy(va).add(vb).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+  m.castShadow=true;m.receiveShadow=true;g.add(m);return m;
+}
+function beam(g,a,b,w,d,mt){
+  var va=new THREE.Vector3(a[0],a[1],a[2]),vb=new THREE.Vector3(b[0],b[1],b[2]);
+  var dir=vb.clone().sub(va),len=dir.length();
+  var m=new THREE.Mesh(new THREE.BoxGeometry(w,len,d),mt);
+  m.position.copy(va).add(vb).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+  m.castShadow=true;m.receiveShadow=true;g.add(m);return m;
+}
+function tube(g,pts,r,mt,closed){
+  var v=pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);});
+  var curve=new THREE.CatmullRomCurve3(v,!!closed,"catmullrom",0.35);
+  var geo=new THREE.TubeGeometry(curve,Math.round(56*GREE)+24,r,Math.max(8,Math.round(SEG*0.45)),!!closed);
+  return add(g,geo,mt,0,0,0);
+}
+function boltRingZ(g,cx,cy,cz,radius,n,mt,br){
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2;
+    cyl(g,br||0.018,br||0.018,0.03,mt,cx+Math.cos(a)*radius,cy+Math.sin(a)*radius,cz,Math.PI/2,0,0,10);
+  }
+}
+function knurlZ(g,cx,cy,cz,radius,n,mt,tw,th,td){
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2;
+    box(g,tw,th,td,mt,cx+Math.cos(a)*radius,cy+Math.sin(a)*radius,cz,0,0,a);
+  }
+}
+function knurlY(g,cx,cy,cz,radius,n,mt,tw,th,td){
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2;
+    box(g,tw,th,td,mt,cx+Math.cos(a)*radius,cy,cz+Math.sin(a)*radius,0,-a,0);
+  }
+}
+function buildWheel(g,M,x,y,z,r,width,spokes,caliperMat){
+  var wg=new THREE.Group();wg.position.set(x,y,z);g.add(wg);
+  var side=z>=0?1:-1;
+  cyl(wg,r,r,width,M.rubber,0,0,0,Math.PI/2,0,0,SEG*2);
+  tor(wg,r*0.86,width*0.30,M.rubber,0,0,width*0.42);
+  tor(wg,r*0.86,width*0.30,M.rubber,0,0,-width*0.42);
+  var tread=Math.round(30*GREE)+10;
+  for(var i=0;i<tread;i++){
+    var a=i/tread*Math.PI*2;
+    var tb=box(wg,r*0.16,r*0.045,width*1.02,M.dark,
+      Math.cos(a)*(r-0.006),Math.sin(a)*(r-0.006),0,0,(i%2?0.12:-0.12),a);
+    tb.castShadow=false;
+  }
+  cyl(wg,r*0.62,r*0.62,width*0.78,M.metalDark,0,0,0,Math.PI/2,0,0,SEG*2);
+  cyl(wg,r*0.46,r*0.46,width*0.34,M.steel,0,0,side*width*0.16,Math.PI/2,0,0,SEG*2);
+  boltRingZ(wg,0,0,side*width*0.36,r*0.36,10,M.dark,r*0.045);
+  var bars=Math.max(3,Math.round(spokes/2));
+  for(var s2=0;s2<bars;s2++){
+    var sa=s2/bars*Math.PI;
+    box(wg,r*0.17,r*1.16,width*0.42,M.steel,0,0,side*width*0.30,0,0,sa);
+  }
+  tor(wg,r*0.60,r*0.055,M.metal,0,0,side*width*0.46);
+  cyl(wg,r*0.20,r*0.20,width*0.95,M.metalDark,0,0,0,Math.PI/2,0,0,SEG);
+  cyl(wg,r*0.11,r*0.11,width*1.02,caliperMat||M.accent,0,0,0,Math.PI/2,0,0,SEG);
+  boltRingZ(wg,0,0,side*width*0.54,r*0.15,5,M.dark,r*0.04);
+  rbox(wg,r*0.34,r*0.52,width*0.55,r*0.06,caliperMat||M.accent,
+    r*0.34,r*0.30,side*width*0.20,0,0,-0.5);
+  return wg;
+}
+
+/* ---- Cars: coupe / hypercar / race car ---- */
+function buildCarVariant(g,M,P,rng,kind){
+  var hyper=kind==="hypercar",race=kind==="racecar";
+  var W=hyper?1.44:(race?1.46:1.32), bv=hyper?0.085:0.07;
+  var noseY=hyper?0.52:0.60, hoodY=hyper?0.66:0.78, deckY=hyper?0.74:0.86, botY=hyper?0.16:0.20;
+  profileMesh(g,[
+    [1.70,0.34],[1.78,noseY,1.56,noseY+0.06],[1.22,hoodY,0.74,hoodY+0.04],
+    [0.30,deckY-0.02,-0.20,deckY],[-0.95,deckY+0.02,-1.40,deckY-0.02],
+    [-1.74,deckY-0.04,-1.73,0.56],[-1.71,0.34],[-1.56,botY,-1.18,botY],
+    [1.22,botY],[1.64,botY,1.70,0.34]
+  ],W,M.primary,0,bv);
+  /* sculpted fenders + haunches */
+  [1.08,-1.08].forEach(function(wx){
+    [-1,1].forEach(function(s){
+      sph(g,0.50,M.primary,wx,0.60,s*(W/2-0.06),1.18,0.62,0.42);
+      tor(g,0.455,race?0.065:0.045,race?M.primaryDark:M.primaryDark,wx,0.37,s*(W/2+bv+0.015),0,0,0,Math.PI);
+      cyl(g,0.44,0.44,0.03,M.dark,wx,0.37,s*(W/2+bv-0.03),Math.PI/2,0,0,SEG*2);
+      if(race)for(var bi=0;bi<7;bi++){
+        var ba=bi/6*Math.PI;
+        cyl(g,0.02,0.02,0.035,M.steel,wx+Math.cos(ba)*0.455,0.37+Math.sin(ba)*0.455,
+          s*(W/2+bv+0.075),Math.PI/2,0,0,10);
+      }
+    });
+  });
+  /* interior (visible through glass) */
+  box(g,0.30,0.20,1.02,M.dark,0.46,0.80,0);
+  box(g,0.05,0.10,0.42,M.glow,0.60,0.86,0);
+  box(g,0.72,0.14,0.24,M.dark,-0.02,0.60,0);
+  [-0.28,0.28].forEach(function(z){
+    rbox(g,0.52,0.13,0.46,0.05,M.dark,-0.28,0.60,z);
+    rbox(g,0.15,0.58,0.46,0.06,race?M.accentDark:M.dark,-0.54,0.88,z,0,0,0.20);
+    rbox(g,0.13,0.16,0.30,0.05,M.dark,-0.62,1.16,z,0,0,0.20);
+    [-0.20,0.20].forEach(function(dz){
+      rbox(g,0.46,0.16,0.09,0.04,M.primaryDark,-0.28,0.66,z+dz);
+    });
+    if(race){
+      box(g,0.03,0.44,0.07,M.accent,-0.46,0.92,z-0.10,0,0,0.20);
+      box(g,0.03,0.44,0.07,M.accent,-0.46,0.92,z+0.10,0,0,0.20);
+    }
+  });
+  tor(g,0.165,0.026,M.dark,0.30,0.90,0.28,0,Math.PI/2,0);
+  link(g,[0.30,0.90,0.28],[0.48,0.84,0.28],0.028,M.metalDark);
+  box(g,0.04,0.05,0.30,M.metalDark,0.30,0.90,0.28);
+  if(race){ /* roll cage */
+    [-0.42,0.42].forEach(function(z){
+      link(g,[-0.62,0.62,z],[-0.62,1.18,z],0.026,M.steel);
+      link(g,[-0.62,1.18,z],[0.38,1.10,z],0.026,M.steel);
+      link(g,[0.38,1.10,z],[0.55,0.68,z],0.026,M.steel);
+    });
+    link(g,[-0.62,1.18,-0.42],[-0.62,1.18,0.42],0.026,M.steel);
+  }
+  /* glass canopy + roof */
+  var cabW=hyper?0.92:1.00, cabTop=hyper?1.04:1.15;
+  profileMesh(g,[
+    [0.78,deckY-0.04],[0.52,cabTop-0.08,0.08,cabTop],
+    [-0.38,cabTop+0.02,-0.72,cabTop-0.14],
+    [hyper?-1.30:-1.08,deckY+0.06,hyper?-1.42:-1.24,deckY-0.02],
+    [0.78,deckY-0.04]
+  ],cabW,M.glass,0,0.055);
+  var roof=sph(g,0.5,M.primary,-0.18,cabTop-0.015,0,1.55,0.20,1.02);
+  roof.castShadow=true;
+  if(!hyper)box(g,0.52,0.025,0.44,M.dark,-0.18,cabTop+0.075,0);
   [-1,1].forEach(function(s){
-    rbox(g,0.07,0.11,0.34,0.03,M.dark,1.58,0.56,s*0.38);
-    box(g,0.02,0.055,0.28,M.glowWarm,1.62,0.56,s*0.38);        /* headlight */
-    rbox(g,0.06,0.09,0.36,0.025,M.dark,-1.27,0.58,s*0.36);
-    box(g,0.02,0.045,0.30,M.glow,-1.305,0.58,s*0.36);          /* tail light */
+    beam(g,[0.62,deckY,s*(cabW/2+0.03)],[0.18,cabTop-0.02,s*(cabW/2-0.02)],0.07,0.05,M.primary);
+    beam(g,[-0.78,cabTop-0.12,s*(cabW/2-0.02)],[-1.05,deckY,s*(cabW/2+0.04)],0.09,0.05,M.primary);
     /* mirrors */
-    box(g,0.05,0.03,0.12,M.primaryDark,0.42,0.88,s*0.60);
-    rbox(g,0.16,0.10,0.05,0.02,M.primary,0.42,0.92,s*0.68);
-    /* door lines + handles */
-    box(g,0.015,0.34,0.012,M.primaryDark,0.28,0.48,s*0.585);
-    box(g,0.015,0.34,0.012,M.primaryDark,-0.62,0.48,s*0.585);
-    box(g,0.16,0.028,0.02,M.metal,0.05,0.62,s*0.59);
-    box(g,0.16,0.028,0.02,M.metal,-0.42,0.62,s*0.59);
-    box(g,1.7,0.045,0.02,M.accent,-0.05,0.36,s*0.59);          /* side stripe */
+    link(g,[0.52,0.92,s*(W/2-0.05)],[0.50,0.98,s*(W/2+0.14)],0.022,M.primaryDark);
+    rbox(g,0.20,0.11,0.06,0.025,M.primary,0.48,1.00,s*(W/2+0.20));
+    box(g,0.16,0.08,0.015,M.glass,0.48,1.00,s*(W/2+0.235));
+    /* door panel lines, handle, intake, skirt */
+    var sz=s*(W/2+bv+0.012);
+    box(g,0.018,0.46,0.014,M.primaryDark,0.42,0.55,sz);
+    box(g,0.018,0.46,0.014,M.primaryDark,-0.58,0.55,sz);
+    box(g,1.0,0.018,0.014,M.primaryDark,-0.08,0.33,sz);
+    box(g,0.17,0.03,0.025,M.metal,0.18,0.72,sz+s*0.012);
+    box(g,1.55,0.09,0.05,M.dark,0,0.24,s*(W/2+bv-0.01));
+    box(g,1.55,0.028,0.02,M.accent,0,0.30,sz);
+    if(hyper||race){
+      profileMesh(g,[[-0.52,0.38],[-0.30,0.72,0.18,0.70],[0.30,0.52,-0.10,0.40],[-0.52,0.38]],
+        0.035,M.dark,s*(W/2+bv+0.01),0.012);
+      for(var iv=0;iv<4;iv++)
+        box(g,0.42,0.022,0.02,M.metalDark,-0.16,0.46+iv*0.07,sz+s*0.035,0,0,0.10);
+    }
+    if(race){
+      cyl(g,0.21,0.21,0.025,M.white,-0.08,0.58,sz+s*0.01,Math.PI/2,0,0,SEG*2);
+      tor(g,0.21,0.018,M.accent,-0.08,0.58,sz+s*0.03);
+    }
+    cyl(g,0.055,0.055,0.02,M.metalDark,-0.95,0.74,sz,Math.PI/2,0,0,SEG);
   });
-  box(g,0.10,0.14,1.14,M.dark,1.52,0.22,0);                     /* front bumper */
-  box(g,0.10,0.16,1.14,M.dark,-1.26,0.24,0);
-  [-0.32,0.32].forEach(function(z){
-    cyl(g,0.045,0.045,0.16,M.steel,-1.34,0.20,z,0,0,Math.PI/2); /* exhausts */
-    cyl(g,0.032,0.032,0.02,M.dark,-1.425,0.20,z,0,0,Math.PI/2);
+  /* hood vents + panel lines */
+  var vents=race?7:(hyper?5:4);
+  for(var vi=0;vi<vents;vi++){
+    box(g,0.30,0.018,0.055,M.dark,1.02-vi*0.085,hoodY+0.055-vi*0.004,-0.30,0,0,-0.05);
+    box(g,0.30,0.018,0.055,M.dark,1.02-vi*0.085,hoodY+0.055-vi*0.004,0.30,0,0,-0.05);
+  }
+  box(g,0.85,0.014,0.02,M.primaryDark,1.02,hoodY+0.06,-0.52,0,0,-0.04);
+  box(g,0.85,0.014,0.02,M.primaryDark,1.02,hoodY+0.06,0.52,0,0,-0.04);
+  if(hyper)box(g,0.70,0.03,0.16,M.accent,0.95,hoodY+0.045,0,0,0,-0.04);
+  if(race){
+    rbox(g,0.42,0.13,0.34,0.04,M.primaryDark,-0.18,cabTop+0.10,0);
+    box(g,0.06,0.08,0.24,M.dark,0.02,cabTop+0.10,0);
+  }
+  /* front face */
+  rbox(g,0.10,0.24,hyper?0.72:0.86,0.04,M.dark,1.70,0.40,0);
+  for(var gi=0;gi<7;gi++)box(g,0.025,0.19,0.035,M.metal,1.755,0.40,-0.33+gi*0.11);
+  box(g,0.34,0.045,W+0.10,M.dark,1.66,0.17,0);
+  box(g,0.05,0.05,0.30,M.accent,1.80,0.20,0);
+  [-1,1].forEach(function(s){
+    rbox(g,0.12,0.15,0.42,0.045,M.dark,1.63,noseY+0.10,s*0.44,0,-s*0.22,0);
+    if(hyper){
+      tor(g,0.105,0.028,M.glowWarm,1.70,noseY+0.10,s*0.44,0,Math.PI/2,s>0?2.4:-0.7,Math.PI*1.25);
+    }else{
+      for(var li=0;li<3;li++){
+        cyl(g,0.042,0.042,0.04,M.steel,1.695,noseY+0.10,s*0.44+(li-1)*0.115,0,0,Math.PI/2,SEG);
+        cyl(g,0.028,0.028,0.02,M.glowWarm,1.72,noseY+0.10,s*0.44+(li-1)*0.115,0,0,Math.PI/2,SEG);
+      }
+    }
+    box(g,0.03,0.028,0.34,M.glow,1.70,noseY+0.005,s*0.44,0,-s*0.22,0);
+    if(race){
+      box(g,0.30,0.025,0.16,M.dark,1.72,0.34,s*(W/2+0.02),0,s*0.35,0.25);
+      box(g,0.26,0.025,0.13,M.dark,1.70,0.46,s*(W/2+0.02),0,s*0.35,0.25);
+    }
   });
-  if(sport){ /* spoiler */
-    [-0.38,0.38].forEach(function(z){box(g,0.06,0.20,0.05,M.dark,-1.18,0.78,z,0,0,0.25);});
-    rbox(g,0.34,0.045,1.08,0.02,M.primaryDark,-1.26,0.90,0,0,0,0.10);
-    box(g,0.30,0.02,0.5,M.accent,-1.26,0.93,0,0,0,0.10);
+  cyl(g,0.05,0.05,0.025,M.accent,1.72,noseY+0.13,0,0,0,Math.PI/2,SEG);
+  /* rear face */
+  box(g,0.08,0.20,W-0.06,M.dark,-1.72,0.42,0);
+  if(hyper){
+    box(g,0.03,0.055,1.05,M.glow,-1.775,0.66,0);
+  }else{
+    [-0.48,-0.30,0.30,0.48].forEach(function(z){
+      cyl(g,0.072,0.072,0.04,M.dark,-1.74,0.66,z,0,0,Math.PI/2,SEG);
+      cyl(g,0.052,0.052,0.025,M.glow,-1.765,0.66,z,0,0,Math.PI/2,SEG);
+    });
+  }
+  for(var di=0;di<6;di++)
+    box(g,0.30,0.20,0.025,M.dark,-1.72,0.24,-0.50+di*0.20,0,0,0.22);
+  (hyper?[-0.16,0.16]:[-0.42,-0.26,0.26,0.42]).forEach(function(z){
+    cyl(g,0.052,0.052,0.20,M.steel,-1.80,0.34,z,0,0,Math.PI/2,SEG);
+    cyl(g,0.038,0.038,0.025,M.dark,-1.905,0.34,z,0,0,Math.PI/2,SEG);
+  });
+  /* spoiler / wing */
+  if(race){
+    [-0.42,0.42].forEach(function(z){
+      beam(g,[-1.30,0.82,z],[-1.62,1.42,z],0.07,0.05,M.dark);
+      beam(g,[-1.05,0.80,z],[-1.55,1.40,z],0.05,0.04,M.dark);
+    });
+    rbox(g,0.46,0.045,1.72,0.02,M.primaryDark,-1.66,1.48,0,0,0,0.16);
+    rbox(g,0.38,0.04,1.66,0.02,M.primary,-1.58,1.34,0,0,0,0.22);
+    box(g,0.40,0.02,0.70,M.accent,-1.66,1.515,0,0,0,0.16);
+    [-0.87,0.87].forEach(function(z){
+      profileMesh(g,[[-1.92,1.22],[-1.36,1.28],[-1.40,1.58],[-1.90,1.60],[-1.92,1.22]],
+        0.035,M.primaryDark,z,0.01);
+    });
+  }else if(hyper){
+    [-0.40,0.40].forEach(function(z){beam(g,[-1.38,0.72,z],[-1.58,0.96,z],0.06,0.045,M.dark);});
+    rbox(g,0.40,0.04,1.50,0.02,M.primaryDark,-1.62,1.00,0,0,0,0.13);
+    box(g,0.34,0.018,0.60,M.accent,-1.62,1.035,0,0,0,0.13);
+    profileMesh(g,[[-1.05,0.78],[-0.55,1.02],[-0.30,1.00],[-0.72,0.76],[-1.05,0.78]],0.035,M.primaryDark,0,0.01);
+  }else{
+    [-0.42,0.42].forEach(function(z){box(g,0.07,0.17,0.05,M.dark,-1.42,0.90,z,0,0,0.28);});
+    rbox(g,0.36,0.045,1.42,0.02,M.primaryDark,-1.52,1.01,0,0,0,0.12);
+    box(g,0.30,0.02,0.55,M.accent,-1.52,1.045,0,0,0,0.12);
   }
   /* wheels */
-  [[0.88,0.56],[0.88,-0.56],[-0.88,0.56],[-0.88,-0.56]].forEach(function(w){
-    var wg=new THREE.Group();wg.position.set(w[0],0.34,w[1]);g.add(wg);
-    tor(wg,0.255,0.105,M.rubber,0,0,0);
-    cyl(wg,0.21,0.21,0.10,M.metalDark,0,0,0,Math.PI/2,0,0);
-    for(var sp=0;sp<5;sp++){
-      var a=sp/5*Math.PI*2;
-      box(wg,0.055,0.34,0.115,M.steel,Math.cos(a)*0.0,0,0,0,0,a);
-    }
-    cyl(wg,0.07,0.07,0.13,M.accent,0,0,0,Math.PI/2,0,0);
-    tor(wg,0.30,0.035,M.primaryDark,0,0,w[1]>0?0.045:-0.045);   /* arch lip */
+  var wr=0.37, ww=race?0.36:(hyper?0.34:0.30);
+  [[1.08,W/2-0.02],[1.08,-W/2+0.02],[-1.08,W/2-0.02],[-1.08,-W/2+0.02]].forEach(function(w){
+    buildWheel(g,M,w[0],wr,w[1],wr,ww,hyper?10:(race?7:5),M.accent);
   });
-  return sport?"Sports body · spoiler · glasshouse · alloy wheels":"Sedan body · glasshouse · alloy wheels";
+  return hyper?"Sculpted hypercar · glass canopy · active wing · detailed wheels":
+    race?"Race car · huge dual wing · splitter · roll cage · slicks":
+    "Sculpted coupe · glasshouse · triple LED lights · detailed wheels";
 }
+function buildCar(g,M,P,rng){return buildCarVariant(g,M,P,rng,"coupe");}
+function buildHypercar(g,M,P,rng){return buildCarVariant(g,M,P,rng,"hypercar");}
+function buildRacecar(g,M,P,rng){return buildCarVariant(g,M,P,rng,"racecar");}
+
+/* ---- Superbike motorcycle ---- */
+function buildMotorcycle(g,M,P,rng){
+  var fx=0.98,rx=-0.98,wy=0.43;
+  buildWheel(g,M,fx,wy,0,0.43,0.17,10,M.accent);
+  buildWheel(g,M,rx,wy,0,0.44,0.24,10,M.accent);
+  /* front forks, fender, brakes */
+  [-0.10,0.10].forEach(function(z){
+    link(g,[fx,wy,z],[0.66,1.22,z],0.035,M.steel);
+    link(g,[0.80,0.84,z],[0.66,1.22,z],0.052,M.metalDark);
+    cyl(g,0.16,0.16,0.025,M.steel,fx,wy,z*1.35,Math.PI/2,0,0,SEG*2);
+    boltRingZ(g,fx,wy,z*1.35+(z>0?0.02:-0.02),0.11,8,M.dark,0.016);
+    rbox(g,0.16,0.10,0.06,0.02,M.accent,fx-0.13,wy+0.10,z*1.35,0,0,0.5);
+  });
+  tor(g,0.50,0.055,M.primary,fx,wy,0,0,0,0.35,Math.PI*0.75);
+  box(g,0.30,0.035,0.24,M.primaryDark,fx-0.28,wy+0.42,0,0,0,0.65);
+  /* steering, bars, mirrors, screen, headlight */
+  link(g,[0.66,1.22,0],[0.58,1.34,0],0.045,M.metalDark);
+  box(g,0.16,0.06,0.34,M.metalDark,0.62,1.28,0);
+  [-1,1].forEach(function(s){
+    link(g,[0.60,1.33,s*0.08],[0.48,1.36,s*0.34],0.024,M.metalDark);
+    link(g,[0.48,1.36,s*0.34],[0.40,1.35,s*0.48],0.032,M.rubber);
+    for(var gr=0;gr<4;gr++)
+      tor(g,0.036,0.008,M.dark,0.465-gr*0.018,1.358,s*(0.375+gr*0.03),0,Math.PI/2.6,0);
+    link(g,[0.52,1.38,s*0.28],[0.58,1.58,s*0.44],0.014,M.dark);
+    rbox(g,0.16,0.09,0.035,0.02,M.dark,0.58,1.62,s*0.48,0,s*0.3,0);
+    box(g,0.13,0.065,0.012,M.glass,0.565,1.62,s*0.50,0,s*0.3,0);
+    link(g,[0.52,1.34,s*0.30],[0.66,1.30,s*0.42],0.010,M.steel);
+  });
+  rbox(g,0.20,0.07,0.26,0.025,M.dark,0.56,1.36,0,0,0,-0.25);
+  box(g,0.03,0.045,0.18,M.glow,0.635,1.385,0,0,0,-0.25);
+  cyl(g,0.035,0.035,0.07,M.glass,0.50,1.42,0.20);
+  profileMesh(g,[[0.86,1.02],[0.78,1.34,0.52,1.52],[0.38,1.50,0.44,1.28],[0.62,1.08,0.86,1.02]],
+    0.36,M.glass,0,0.015);
+  profileMesh(g,[[1.14,0.78],[1.10,1.00,0.82,1.10],[0.62,1.16,0.60,0.98],[0.86,0.80,1.14,0.78]],
+    0.40,M.primary,0,0.05);
+  [-1,1].forEach(function(s){
+    rbox(g,0.24,0.09,0.05,0.025,M.dark,1.02,0.94,s*0.17,0,-s*0.35,-0.18);
+    box(g,0.18,0.035,0.02,M.glowWarm,1.10,0.94,s*0.20,0,-s*0.35,-0.18);
+    sph(g,0.032,M.glow,0.88,0.82,s*0.30);
+  });
+  box(g,0.05,0.10,0.20,M.dark,1.16,0.82,0);
+  /* main faired body profile */
+  profileMesh(g,[
+    [1.02,0.52],[1.06,0.86,0.78,1.02],[0.42,1.14,0.02,1.13],
+    [-0.42,1.10,-0.82,1.06],[-1.22,1.16,-1.26,1.02],
+    [-1.02,0.88,-0.62,0.80],[-0.10,0.62,0.30,0.44],
+    [0.72,0.36,1.02,0.52]
+  ],0.40,M.primary,0,0.065);
+  [-1,1].forEach(function(s){
+    profileMesh(g,[[0.78,0.58],[0.72,0.92,0.28,1.00],[-0.18,0.96,-0.34,0.72],[0.10,0.52,0.78,0.58]],
+      0.035,s>0?M.primaryLight:M.primary,s*0.255,0.012);
+    profileMesh(g,[[0.55,0.62],[0.30,0.86,-0.12,0.82],[-0.05,0.62,0.55,0.62]],
+      0.03,M.accent,s*0.285,0.01);
+    for(var vi=0;vi<5;vi++)
+      box(g,0.34,0.022,0.02,M.dark,0.42-vi*0.02,0.70+vi*0.055,s*0.30,0,0,0.18);
+    boltRingZ(g,0.18,0.78,s*0.31,0.30,7,M.steel,0.014);
+    /* trellis frame */
+    link(g,[0.58,1.16,s*0.16],[0.05,0.78,s*0.20],0.026,M.accentDark);
+    link(g,[0.05,0.78,s*0.20],[-0.48,1.02,s*0.16],0.026,M.accentDark);
+    link(g,[0.58,1.16,s*0.16],[-0.48,1.02,s*0.16],0.022,M.metalDark);
+    link(g,[0.28,1.08,s*0.18],[0.02,0.60,s*0.20],0.022,M.metalDark);
+  });
+  /* tank, seat, tail */
+  sph(g,0.34,M.primary,0.12,1.10,0,1.35,0.62,0.72);
+  cyl(g,0.075,0.075,0.035,M.metalDark,0.22,1.30,0,0,0,-0.15,SEG);
+  tor(g,0.075,0.014,M.accent,0.22,1.315,0,Math.PI/2,0,0);
+  profileMesh(g,[[-0.28,1.08],[-0.62,1.13,-1.02,1.14],[-1.28,1.18,-1.30,1.06],[-0.95,0.98,-0.45,1.00],[-0.28,1.08]],
+    0.34,M.dark,0,0.045);
+  box(g,0.42,0.035,0.22,M.accent,-0.98,1.16,0,0,0,0.10);
+  box(g,0.05,0.055,0.20,M.glow,-1.31,1.08,0);
+  [-1,1].forEach(function(s){sph(g,0.03,M.glow,-1.22,0.98,s*0.22);});
+  box(g,0.03,0.20,0.28,M.white,-1.30,0.82,0,0,0,0.25);
+  /* engine + radiator */
+  rbox(g,0.62,0.48,0.42,0.06,M.metalDark,0.02,0.52,0);
+  for(var fi=0;fi<6;fi++)box(g,0.56,0.028,0.46,M.dark,0.02,0.36+fi*0.07,0);
+  [-1,1].forEach(function(s){
+    cyl(g,0.17,0.17,0.05,M.metal,0.08,0.52,s*0.235,Math.PI/2,0,0,SEG*2);
+    cyl(g,0.10,0.10,0.04,M.accentDark,0.08,0.52,s*0.26,Math.PI/2,0,0,SEG);
+    boltRingZ(g,0.08,0.52,s*0.29,0.135,8,M.dark,0.015);
+    cyl(g,0.11,0.11,0.045,M.metalDark,-0.28,0.62,s*0.23,Math.PI/2,0,0,SEG);
+  });
+  rbox(g,0.10,0.52,0.46,0.03,M.dark,0.55,0.62,0,0,0,0.18);
+  for(var ri=0;ri<8;ri++)box(g,0.03,0.035,0.42,M.metalDark,0.60-ri*0.008,0.42+ri*0.058,0,0,0,0.18);
+  profileMesh(g,[[0.62,0.42],[0.30,0.24,-0.25,0.24],[-0.55,0.30,-0.40,0.46],[0.25,0.50,0.62,0.42]],
+    0.38,M.primaryDark,0,0.04);
+  /* swingarm, chain, sprockets, shock */
+  [-1,1].forEach(function(s){
+    beam(g,[-0.18,0.52,s*0.17],[rx,wy,s*0.15],0.11,0.055,M.metalDark);
+    link(g,[-0.30,0.92,s*0.13],[-0.72,0.52,s*0.15],0.030,M.accent);
+    link(g,[-0.30,0.92,s*0.13],[-0.72,0.52,s*0.15],0.018,M.steel);
+  });
+  tor(g,0.46,0.045,M.primaryDark,rx,wy,0,0,0,2.55,Math.PI*0.55);
+  cyl(g,0.15,0.15,0.035,M.metalDark,rx,wy,0.17,Math.PI/2,0,0,SEG*2);
+  knurlZ(g,rx,wy,0.17,0.16,24,M.steel,0.035,0.045,0.03);
+  cyl(g,0.07,0.07,0.04,M.metalDark,-0.24,0.55,0.20,Math.PI/2,0,0,SEG);
+  tube(g,[[-0.24,0.62,0.20],[-0.62,0.60,0.20],[rx,0.58,0.20],[rx-0.14,wy,0.20],
+    [rx,0.28,0.20],[-0.62,0.42,0.20],[-0.24,0.48,0.20]],0.022,M.dark,true);
+  /* exhaust headers + muffler */
+  tube(g,[[0.42,0.62,0.16],[0.52,0.38,0.22],[0.25,0.24,0.26],[-0.25,0.28,0.28],[-0.62,0.44,0.28]],
+    0.045,M.steel,false);
+  tube(g,[[0.38,0.70,0.10],[0.48,0.46,0.18],[0.18,0.30,0.24],[-0.30,0.36,0.27],[-0.62,0.50,0.28]],
+    0.038,M.metal,false);
+  var muff=cyl(g,0.105,0.085,0.62,M.metal,-0.92,0.58,0.29,0,0,Math.PI/2-0.28,SEG*2);
+  cyl(g,0.075,0.075,0.05,M.dark,-1.20,0.665,0.29,0,0,Math.PI/2-0.28,SEG);
+  cyl(g,0.045,0.045,0.03,M.dark,-1.23,0.675,0.29,0,0,Math.PI/2-0.28,SEG);
+  [-0.78,-1.02].forEach(function(x){
+    tor(g,0.105,0.016,M.accent,x,0.58+(x+0.92)*-0.28,0.29,0,Math.PI/2,0.28);
+  });
+  /* pegs, stand, levers */
+  [-1,1].forEach(function(s){
+    link(g,[-0.12,0.48,s*0.22],[-0.12,0.46,s*0.40],0.022,M.metalDark);
+    cyl(g,0.028,0.028,0.16,M.rubber,-0.12,0.46,s*0.44,Math.PI/2,0,0,12);
+    link(g,[-0.62,0.86,s*0.18],[-0.62,0.84,s*0.34],0.018,M.metalDark);
+    cyl(g,0.024,0.024,0.13,M.rubber,-0.62,0.84,s*0.38,Math.PI/2,0,0,12);
+  });
+  link(g,[-0.18,0.42,-0.20],[-0.42,0.03,-0.42],0.024,M.metalDark);
+  box(g,0.16,0.03,0.10,M.dark,-0.45,0.02,-0.45);
+  return "Faired superbike · forks · trellis frame · chain · exhaust · disc brakes";
+}
+
+/* ---- Vintage rangefinder camera ---- */
+function buildCamera(g,M,P,rng){
+  var bw=1.95,bh=1.18,bd=0.62,cy=0.72;
+  rbox(g,bw,bh,bd,0.09,M.primary,0,cy,0);
+  rbox(g,bw+0.03,0.20,bd+0.03,0.05,M.metal,0,cy+bh/2-0.02,0);      /* top plate */
+  rbox(g,bw+0.03,0.12,bd+0.03,0.04,M.metalDark,0,cy-bh/2+0.01,0);  /* base plate */
+  rbox(g,bw-0.18,bh-0.34,0.07,0.04,M.dark,-0.08,cy-0.05,bd/2+0.015);/* leatherette */
+  for(var gx=0;gx<14;gx++)for(var gy=0;gy<5;gy++)
+    sph(g,0.016,M.rubber,-0.82+gx*0.115,cy-0.38+gy*0.17,bd/2+0.055,1,1,0.45);
+  rbox(g,0.34,0.92,0.30,0.10,M.dark,bw/2-0.10,cy-0.04,bd/2+0.10);   /* grip */
+  for(var fi=0;fi<4;fi++)
+    box(g,0.05,0.72,0.03,M.rubber,bw/2-0.22+fi*0.085,cy-0.04,bd/2+0.26);
+  box(g,bw-0.1,0.035,0.02,M.accent,0,cy+bh/2-0.16,bd/2+0.035);
+  /* front windows + details */
+  rbox(g,0.42,0.20,0.06,0.03,M.dark,-0.62,cy+0.34,bd/2+0.03);
+  box(g,0.34,0.12,0.02,M.glass,-0.62,cy+0.34,bd/2+0.065);
+  box(g,0.10,0.07,0.015,M.glow,-0.72,cy+0.34,bd/2+0.08);
+  rbox(g,0.24,0.18,0.06,0.03,M.dark,-0.18,cy+0.34,bd/2+0.03);
+  box(g,0.17,0.11,0.02,M.glass,-0.18,cy+0.34,bd/2+0.065);
+  rbox(g,0.16,0.16,0.05,0.02,M.metalDark,0.62,cy+0.34,bd/2+0.025);
+  box(g,0.10,0.10,0.02,M.glowWarm,0.62,cy+0.34,bd/2+0.055);
+  cyl(g,0.055,0.055,0.035,M.accent,-0.86,cy+0.08,bd/2+0.05,Math.PI/2,0,0,SEG);
+  cyl(g,0.045,0.045,0.05,M.metal,-0.52,cy-0.28,bd/2+0.06,Math.PI/2,0,0,SEG);
+  box(g,0.05,0.30,0.04,M.metal,-0.38,cy-0.18,bd/2+0.06,0,0,0.55);   /* self-timer */
+  sph(g,0.04,M.dark,-0.30,cy-0.31,bd/2+0.07);
+  cyl(g,0.06,0.06,0.06,M.metalDark,-0.78,cy-0.42,bd/2+0.05,Math.PI/2,0,0,SEG);
+  boltRingZ(g,-0.78,cy-0.42,bd/2+0.085,0.04,6,M.dark,0.012);
+  /* lens barrel — stacked rings */
+  var lx=0.16,ly=cy-0.02;
+  cyl(g,0.52,0.52,0.10,M.metalDark,lx,ly,bd/2+0.05,Math.PI/2,0,0,SEG*2);
+  boltRingZ(g,lx,ly,bd/2+0.11,0.47,10,M.steel,0.02);
+  cyl(g,0.47,0.49,0.20,M.dark,lx,ly,bd/2+0.19,Math.PI/2,0,0,SEG*2);
+  knurlZ(g,lx,ly,bd/2+0.19,0.495,Math.round(40*GREE)+16,M.rubber,0.035,0.05,0.17);
+  cyl(g,0.44,0.46,0.16,M.metalDark,lx,ly,bd/2+0.36,Math.PI/2,0,0,SEG*2);
+  for(var ti=0;ti<17;ti++){
+    var ta=-0.9+ti*(1.8/16);
+    box(g,0.014,ti%4===0?0.07:0.04,0.02,M.white,
+      lx+Math.sin(ta)*0.455,ly+Math.cos(ta)*0.455,bd/2+0.36,0,0,-ta);
+  }
+  cyl(g,0.45,0.43,0.18,M.dark,lx,ly,bd/2+0.52,Math.PI/2,0,0,SEG*2);
+  knurlZ(g,lx,ly,bd/2+0.52,0.465,Math.round(44*GREE)+18,M.metalDark,0.032,0.045,0.15);
+  cyl(g,0.40,0.43,0.14,M.metal,lx,ly,bd/2+0.67,Math.PI/2,0,0,SEG*2);
+  tor(g,0.40,0.028,M.accent,lx,ly,bd/2+0.74);
+  cyl(g,0.38,0.38,0.05,M.dark,lx,ly,bd/2+0.72,Math.PI/2,0,0,SEG*2);
+  sph(g,0.335,M.glass,lx,ly,bd/2+0.72,1,1,0.38);
+  cyl(g,0.20,0.20,0.02,M.dark,lx,ly,bd/2+0.76,Math.PI/2,0,0,SEG*2);
+  sph(g,0.13,M.glow,lx,ly,bd/2+0.77,1,1,0.35);
+  sph(g,0.045,M.white,lx-0.13,ly+0.15,bd/2+0.86,1,1,0.4);
+  box(g,0.07,0.05,0.10,M.accent,lx+0.48,ly-0.18,bd/2+0.42,0,0,-0.4); /* focus tab */
+  cyl(g,0.055,0.055,0.07,M.metal,lx-0.56,ly+0.22,bd/2+0.08,Math.PI/2,0,0,SEG); /* lens release */
+  /* top dials with knurling */
+  function dial(x,r,h,mt){
+    cyl(g,r,r*1.04,h,mt,x,cy+bh/2+0.08+h/2,0,0,0,0,SEG*2);
+    knurlY(g,x,cy+bh/2+0.08+h/2,0,r+0.012,Math.round(34*GREE)+14,M.metalDark,0.035,h*0.92,0.045);
+    cyl(g,r*0.72,r*0.72,0.025,M.metal,x,cy+bh/2+0.10+h,0,0,0,0,SEG*2);
+    for(var mi=0;mi<12;mi++){
+      var ma=mi/12*Math.PI*2;
+      box(g,0.016,0.012,mi%3===0?0.07:0.04,M.dark,
+        x+Math.cos(ma)*r*0.55,cy+bh/2+0.115+h,Math.sin(ma)*r*0.55,0,-ma,0);
+    }
+  }
+  dial(-0.72,0.21,0.13,M.metal);
+  dial(-0.28,0.16,0.11,M.metalDark);
+  dial(0.72,0.20,0.12,M.metal);
+  cyl(g,0.075,0.075,0.07,M.accent,0.72,cy+bh/2+0.25,0,0,0,0,SEG);
+  cyl(g,0.045,0.045,0.04,M.dark,0.72,cy+bh/2+0.30,0,0,0,0,SEG);
+  box(g,0.30,0.035,0.16,M.dark,0.08,cy+bh/2+0.10,0);               /* hot shoe */
+  [-0.075,0.075].forEach(function(z){box(g,0.32,0.045,0.03,M.steel,0.08,cy+bh/2+0.14,z);});
+  box(g,0.16,0.02,0.10,M.metal,0.08,cy+bh/2+0.125,0);
+  rbox(g,0.34,0.10,0.30,0.03,M.primaryDark,-0.52,cy+bh/2+0.05,-0.05);
+  cyl(g,0.05,0.05,0.06,M.dark,0.38,cy+bh/2+0.12,0.12,0,0,0,SEG);
+  /* strap lugs */
+  [-1,1].forEach(function(s){
+    box(g,0.06,0.16,0.10,M.metalDark,s*(bw/2+0.02),cy+0.30,0);
+    tor(g,0.085,0.018,M.steel,s*(bw/2+0.09),cy+0.22,0,0,Math.PI/2,0);
+  });
+  /* rear screen + controls */
+  rbox(g,0.95,0.68,0.05,0.03,M.dark,-0.25,cy,-bd/2-0.025);
+  box(g,0.84,0.57,0.02,M.glass,-0.25,cy,-bd/2-0.055);
+  box(g,0.60,0.06,0.012,M.glow,-0.25,cy+0.18,-bd/2-0.07);
+  cyl(g,0.14,0.14,0.05,M.metalDark,0.62,cy+0.22,-bd/2-0.03,Math.PI/2,0,0,SEG*2);
+  knurlZ(g,0.62,cy+0.22,-bd/2-0.03,0.15,24,M.dark,0.03,0.04,0.045);
+  [[0.62,-0.05],[0.80,-0.28],[0.44,-0.28],[0.62,-0.48]].forEach(function(bp){
+    cyl(g,0.055,0.055,0.04,M.metalDark,bp[0],cy+bp[1],-bd/2-0.03,Math.PI/2,0,0,SEG);
+  });
+  rbox(g,0.30,0.14,0.06,0.02,M.dark,-0.62,cy+0.38,-bd/2-0.03);
+  box(g,0.20,0.07,0.02,M.glass,-0.62,cy+0.38,-bd/2-0.065);
+  /* bottom details */
+  cyl(g,0.09,0.09,0.05,M.metalDark,lx,cy-bh/2-0.03,0,0,0,0,SEG);
+  cyl(g,0.045,0.045,0.03,M.dark,lx,cy-bh/2-0.06,0,0,0,0,SEG);
+  box(g,0.55,0.03,0.40,M.dark,-0.55,cy-bh/2-0.045,0);
+  return "Rangefinder body · knurled lens rings · top dials · glass element";
+}
+
+/* ---- Searchlight turret / mech ---- */
+function buildTurret(g,M,P,rng){
+  /* base platform + feet */
+  rbox(g,1.85,0.20,1.55,0.05,M.primaryDark,0,0.20,0);
+  box(g,1.95,0.07,1.65,M.dark,0,0.085,0);
+  for(var si=0;si<8;si++)
+    box(g,0.16,0.075,0.03,si%2?M.accent:M.dark,-0.82+si*0.235,0.20,0.80,0,0,0.0);
+  [[-0.82,-0.62],[0.82,-0.62],[-0.82,0.62],[0.82,0.62]].forEach(function(c){
+    beam(g,[c[0]*0.82,0.24,c[1]*0.82],[c[0]*1.18,0.10,c[1]*1.18],0.13,0.13,M.primaryDark);
+    cyl(g,0.045,0.045,0.22,M.steel,c[0]*1.18,0.16,c[1]*1.18,0,0,0,12);
+    cyl(g,0.13,0.16,0.06,M.dark,c[0]*1.18,0.03,c[1]*1.18,0,0,0,SEG);
+    boltRingZ(g,c[0]*0.82,0.315,c[1]*0.82,0.001,1,M.steel,0.03);
+  });
+  cyl(g,0.72,0.80,0.20,M.metalDark,0,0.40,0,0,0,0,SEG*2);
+  tor(g,0.74,0.035,M.accent,0,0.50,0,Math.PI/2,0,0);
+  knurlY(g,0,0.40,0,0.79,Math.round(36*GREE)+14,M.dark,0.06,0.16,0.05);
+  /* pedestal + motors */
+  rbox(g,0.92,0.72,0.86,0.07,M.primary,0,0.86,-0.05);
+  box(g,0.70,0.10,0.70,M.primaryDark,0,1.26,-0.05);
+  for(var vi=0;vi<6;vi++)box(g,0.58,0.035,0.03,M.dark,0,0.62+vi*0.10,0.40);
+  [-1,1].forEach(function(s){
+    cyl(g,0.27,0.27,0.34,M.metalDark,s*0.58,0.88,-0.05,0,0,Math.PI/2,SEG*2);
+    for(var fi=0;fi<5;fi++)
+      tor(g,0.285,0.022,M.dark,s*(0.46+fi*0.065),0.88,-0.05,0,Math.PI/2,0);
+    cyl(g,0.17,0.17,0.06,M.accentDark,s*0.78,0.88,-0.05,0,0,Math.PI/2,SEG);
+    boltRingZ(g,s*0.82,0.88,-0.05,0.001,1,M.steel,0.035);
+    rbox(g,0.30,0.42,0.52,0.04,M.primaryDark,s*0.52,0.58,0.28);
+    box(g,0.03,0.26,0.36,M.dark,s*0.68,0.58,0.28);
+  });
+  /* control box */
+  rbox(g,0.52,0.62,0.18,0.04,M.primaryDark,-0.72,1.02,0.42,0,0.5,0);
+  box(g,0.38,0.24,0.03,M.glass,-0.80,1.18,0.52,0,0.5,0);
+  [[-0.90,0.92],[-0.78,0.88],[-0.66,0.84]].forEach(function(bp,i){
+    sph(g,0.032,i===1?M.glowWarm:M.glow,bp[0],bp[1],0.54);
+  });
+  link(g,[-0.72,1.34,0.42],[-0.72,1.62,0.42],0.016,M.steel);
+  sph(g,0.035,M.glow,-0.72,1.65,0.42);
+  /* yoke arms + hydraulics */
+  var lampY=2.12,lampZ=0.05;
+  [-1,1].forEach(function(s){
+    beam(g,[s*0.52,1.02,-0.18],[s*0.74,lampY,lampZ],0.24,0.30,M.primary);
+    beam(g,[s*0.52,1.02,0.30],[s*0.74,lampY-0.12,lampZ+0.08],0.16,0.18,M.primaryDark);
+    box(g,0.05,0.72,0.34,M.accent,s*0.70,1.55,0.02,0,0,s*0.20);
+    cyl(g,0.21,0.21,0.16,M.metalDark,s*0.74,lampY,lampZ,0,0,Math.PI/2,SEG*2);
+    cyl(g,0.12,0.12,0.20,M.accent,s*0.76,lampY,lampZ,0,0,Math.PI/2,SEG);
+    for(var bi=0;bi<8;bi++){
+      var ba=bi/8*Math.PI*2;
+      cyl(g,0.022,0.022,0.05,M.steel,s*0.84,lampY+Math.cos(ba)*0.16,lampZ+Math.sin(ba)*0.16,0,0,Math.PI/2,10);
+    }
+    link(g,[s*0.40,1.18,-0.38],[s*0.66,1.78,-0.22],0.075,M.metalDark);
+    link(g,[s*0.52,1.48,-0.30],[s*0.66,1.78,-0.22],0.042,M.steel);
+    sph(g,0.07,M.dark,s*0.40,1.18,-0.38);
+  });
+  cyl(g,0.30,0.34,0.55,M.metalDark,0,1.42,-0.28,0,0,0,SEG*2);
+  for(var ci=0;ci<5;ci++)tor(g,0.325,0.025,M.dark,0,1.24+ci*0.10,-0.28,Math.PI/2,0,0);
+  /* lamp housing */
+  var lamp=new THREE.Group();lamp.position.set(0,lampY,lampZ);g.add(lamp);
+  cyl(lamp,0.64,0.58,0.98,M.primary,0,0,-0.08,Math.PI/2,0,0,SEG*2);
+  sph(lamp,0.58,M.primaryDark,0,0,-0.56,1,1,0.55);
+  tor(lamp,0.64,0.045,M.primaryDark,0,0,0.40);
+  tor(lamp,0.60,0.035,M.accent,0,0,0.30);
+  tor(lamp,0.625,0.028,M.metalDark,0,0,-0.18);
+  tor(lamp,0.60,0.028,M.metalDark,0,0,-0.42);
+  boltRingZ(lamp,0,0,0.45,0.64,Math.round(20*GREE)+10,M.steel,0.022);
+  cyl(lamp,0.55,0.34,0.30,M.steel,0,0,0.26,Math.PI/2,0,0,SEG*2);
+  cyl(lamp,0.34,0.34,0.05,M.dark,0,0,0.38,Math.PI/2,0,0,SEG*2);
+  sph(lamp,0.20,M.glowWarm,0,0,0.40,1,1,0.65);
+  sph(lamp,0.09,M.white,0,0,0.50,1,1,0.6);
+  /* protective grille */
+  for(var gi=-3;gi<=3;gi++){
+    var off=gi*0.16, chord=2*Math.sqrt(Math.max(0.01,0.58*0.58-off*off));
+    cyl(lamp,0.016,0.016,chord,M.metalDark,0,off,0.47,0,0,Math.PI/2,10);
+    cyl(lamp,0.013,0.013,chord,M.metalDark,off,0,0.485,0,0,0,10);
+  }
+  tor(lamp,0.58,0.022,M.metalDark,0,0,0.47);
+  /* barn doors */
+  box(lamp,0.05,0.78,0.55,M.primaryDark,-0.78,0,0.52,0,-0.55,0);
+  box(lamp,0.05,0.78,0.55,M.primaryDark,0.78,0,0.52,0,0.55,0);
+  box(lamp,0.95,0.05,0.55,M.primaryDark,0,0.80,0.52,-0.55,0,0);
+  box(lamp,0.95,0.05,0.45,M.primaryDark,0,-0.78,0.48,0.45,0,0);
+  /* housing vents, handle, junction boxes */
+  for(var hi=0;hi<7;hi++)
+    box(lamp,0.42,0.035,0.05,M.dark,0,0.60,-0.38+hi*0.11,0.25,0,0);
+  [-1,1].forEach(function(s){
+    for(var vi2=0;vi2<5;vi2++)
+      box(lamp,0.04,0.30,0.045,M.dark,s*0.625,0.18,-0.34+vi2*0.13,0,0,s*0.15);
+    rbox(lamp,0.16,0.34,0.44,0.04,M.primaryDark,s*0.66,-0.34,-0.28);
+    cyl(lamp,0.07,0.07,0.10,M.metalDark,s*0.66,-0.56,-0.28,0,0,0,SEG);
+  });
+  tube(lamp,[[-0.30,0.62,-0.30],[-0.30,0.86,-0.10],[0,0.92,0],[0.30,0.86,-0.10],[0.30,0.62,-0.30]],
+    0.032,M.metalDark,false);
+  rbox(lamp,0.62,0.34,0.30,0.05,M.primaryDark,0,-0.62,-0.42);   /* counterweight */
+  box(lamp,0.50,0.06,0.03,M.accent,0,-0.62,-0.58);
+  /* cables */
+  tube(g,[[0.66,1.78,-0.23],[0.95,1.45,-0.45],[0.88,0.95,-0.40],[0.62,0.72,-0.20]],0.038,M.dark,false);
+  tube(g,[[-0.66,1.78,-0.23],[-0.98,1.38,-0.42],[-0.90,0.92,-0.35],[-0.60,0.70,-0.15]],0.034,M.dark,false);
+  tube(g,[[0.30,1.55,-0.45],[0.55,1.15,-0.62],[0.35,0.75,-0.55],[0.10,0.55,-0.40]],0.028,M.accentDark,false);
+  tube(g,[[-0.30,1.55,-0.45],[-0.58,1.10,-0.60],[-0.72,1.02,0.20],[-0.72,1.02,0.42]],0.026,M.dark,false);
+  tube(g,[[0,1.50,-0.50],[0.25,1.05,-0.70],[-0.15,0.62,-0.62],[-0.45,0.42,-0.45]],0.044,M.rubber,false);
+  [[0.66,1.78,-0.23],[-0.66,1.78,-0.23],[0.62,0.72,-0.20],[-0.60,0.70,-0.15]].forEach(function(p){
+    cyl(g,0.055,0.055,0.12,M.metal,p[0],p[1],p[2],0.5,0,0.3,12);
+  });
+  return "Searchlight housing · grille · yoke arms · motors · hanging cables";
+}
+
 
 function buildRobot(g,M,P,rng){
   [-1,1].forEach(function(s){
@@ -1139,7 +1702,9 @@ function buildArtifact(g,M,P,rng){
 var BUILDERS={
   agent:buildAgent, rifle:function(g,M,P,r){return buildRifle(g,M,P,r,"rifle")},
   sniper:function(g,M,P,r){return buildRifle(g,M,P,r,"sniper")},
-  pistol:buildPistol, car:buildCar, robot:buildRobot, container:buildContainer,
+  pistol:buildPistol, car:buildCar, hypercar:buildHypercar, racecar:buildRacecar,
+  motorcycle:buildMotorcycle, camera:buildCamera, turret:buildTurret,
+  robot:buildRobot, container:buildContainer,
   crate:buildCrate, sword:function(g,M,P,r){return buildSword(g,M,P,r,"sword")},
   knife:function(g,M,P,r){return buildSword(g,M,P,r,"knife")},
   building:buildBuilding, tree:buildTree, artifact:buildArtifact
@@ -1147,6 +1712,7 @@ var BUILDERS={
 
 /* ================= Three.js scene ================= */
 var renderer,scene,camera,controls,modelRoot=null,pedestal;
+var groundMat,gridHelper,discMat,ringMat,hemiLight;
 function initGL(){
   var canvas=$("gl");
   renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -1170,7 +1736,7 @@ function initGL(){
   controls.autoRotate=state.autoRotate;controls.autoRotateSpeed=1.6;
   controls.target.set(0,0.9,0);
   /* lights */
-  scene.add(new THREE.HemisphereLight(0xcfe4ff,0x2a2018,0.75));
+  hemiLight=new THREE.HemisphereLight(0xcfe4ff,0x2a2018,0.75);scene.add(hemiLight);
   var key=new THREE.DirectionalLight(0xffffff,2.4);
   key.position.set(4,6,3);key.castShadow=true;
   key.shadow.mapSize.set(1024,1024);
@@ -1181,17 +1747,17 @@ function initGL(){
   var rim=new THREE.DirectionalLight(0x66ccff,1.1);rim.position.set(-5,3,-4);scene.add(rim);
   var warm=new THREE.PointLight(0xff8a3c,12,14);warm.position.set(-2.5,1.2,2.5);scene.add(warm);
   /* ground + pedestal */
-  var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),
-    new THREE.MeshStandardMaterial({color:0x0d1119,roughness:0.95,metalness:0}));
+  groundMat=new THREE.MeshStandardMaterial({color:0x0d1119,roughness:0.95,metalness:0});
+  var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),groundMat);
   ground.rotation.x=-Math.PI/2;ground.position.y=-0.151;ground.receiveShadow=true;scene.add(ground);
-  var grid=new THREE.GridHelper(14,28,0x2a3650,0x1a2334);
-  grid.position.y=-0.148;grid.material.transparent=true;grid.material.opacity=0.5;scene.add(grid);
+  gridHelper=new THREE.GridHelper(14,28,0x2a3650,0x1a2334);
+  gridHelper.position.y=-0.148;gridHelper.material.transparent=true;gridHelper.material.opacity=0.5;scene.add(gridHelper);
   pedestal=new THREE.Group();scene.add(pedestal);
-  var disc=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.45,0.15,56),
-    new THREE.MeshStandardMaterial({color:0x1a2233,roughness:0.45,metalness:0.55}));
+  discMat=new THREE.MeshStandardMaterial({color:0x1a2233,roughness:0.45,metalness:0.55});
+  var disc=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.45,0.15,56),discMat);
   disc.position.y=-0.075;disc.receiveShadow=true;disc.castShadow=true;pedestal.add(disc);
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,0.016,10,72),
-    new THREE.MeshStandardMaterial({color:0x1a0e00,emissive:0xff6a00,emissiveIntensity:1.6,roughness:0.4}));
+  ringMat=new THREE.MeshStandardMaterial({color:0x1a0e00,emissive:0xff6a00,emissiveIntensity:1.6,roughness:0.4});
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,0.016,10,72),ringMat);
   ring.rotation.x=Math.PI/2;ring.position.y=0.002;pedestal.add(ring);
   resize();
   window.addEventListener("resize",resize);
@@ -1215,13 +1781,13 @@ function fitCamera(obj){
   var maxDim=Math.max(size.x,size.y,size.z,0.4);
   var fitH=maxDim/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   var fitW=fitH/Math.max(camera.aspect,0.55);
-  var dist=Math.max(fitH,fitW)*1.55;
+  var dist=Math.max(fitH,fitW)*1.30;
   var dir=new THREE.Vector3(0.85,0.5,1.25).normalize();
   camera.position.copy(center).add(dir.multiplyScalar(dist));
   controls.target.copy(center);
   camera.near=Math.max(0.02,dist/60);camera.far=dist*30;
   camera.updateProjectionMatrix();
-  var pr=Math.max(size.x,size.z)*0.72+0.35;
+  var pr=Math.max(size.x,size.z)*0.56+0.28;
   pedestal.scale.set(pr/1.35,1,pr/1.35);
 }
 
@@ -1237,8 +1803,56 @@ function applyFinish(){
     m.needsUpdate=true;
   });
 }
-function applyWireframe(){
-  liveMaterials.forEach(function(m){m.wireframe=state.wireframe;});
+var CLAY_GREYS={paint:0xb9bdc4,rubber:0x6d7178,metal:0x9ba1a9,glass:0x8b95a1,
+  glow:0xd6dbe2,skin:0xb3aea6,wood:0xa9a49b};
+var wireMat=null;
+function buildWireOverlay(){
+  if(!modelRoot)return;
+  if(!wireMat)wireMat=new THREE.LineBasicMaterial({color:0x23262c,transparent:true,opacity:0.46});
+  var meshes=[];
+  modelRoot.traverse(function(o){if(o.isMesh)meshes.push(o);});
+  meshes.forEach(function(o){
+    if(!o.userData.wire){
+      var line=new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry),wireMat);
+      line.raycast=function(){};
+      o.add(line);o.userData.wire=line;
+    }
+    o.userData.wire.visible=state.renderMode==="claywire";
+  });
+}
+function setStudioTheme(){
+  var clay=state.renderMode!=="colour";
+  var wrap=$("viewwrap");if(wrap)wrap.classList.toggle("clay",clay);
+  if(groundMat)groundMat.color.set(clay?0xd6d9df:0x0d1119);
+  if(discMat){discMat.color.set(clay?0xb4b8c0:0x1a2233);discMat.roughness=clay?0.8:0.45;discMat.metalness=clay?0.05:0.55;}
+  if(gridHelper)gridHelper.material.opacity=clay?0.10:0.5;
+  if(ringMat){ringMat.emissive.set(clay?0x8a8f98:0xff6a00);ringMat.emissiveIntensity=clay?0.25:1.6;}
+  if(hemiLight)hemiLight.intensity=clay?1.05:0.75;
+}
+function applyRenderMode(){
+  var clay=state.renderMode!=="colour";
+  liveMaterials.forEach(function(m){
+    var role=m.userData.role;
+    if(clay){
+      m.color.set(CLAY_GREYS[role]!==undefined?CLAY_GREYS[role]:0xb9bdc4);
+      if(m.emissive)m.emissive.set(0x000000);
+      m.transparent=role==="glass";
+      m.opacity=role==="glass"?0.5:1;
+      m.depthWrite=role!=="glass";
+      m.roughness=role==="glass"?0.25:0.88;
+      m.metalness=0.02;
+    }else{
+      m.color.set(m.userData.origColor);
+      if(m.emissive){m.emissive.set(m.userData.origEmissive);m.emissiveIntensity=m.userData.origEmissiveI;}
+      m.transparent=m.userData.origTransparent;
+      m.opacity=m.userData.origOpacity;
+      m.depthWrite=!m.userData.origTransparent;
+    }
+    m.needsUpdate=true;
+  });
+  if(!clay)applyFinish();
+  buildWireOverlay();
+  setStudioTheme();
 }
 
 /* ================= Generate ================= */
@@ -1297,10 +1911,10 @@ function generate(opts){
     modelRoot.traverse(function(o){if(o.geometry)o.geometry.dispose();});
   }
   modelRoot=root;scene.add(root);
-  applyFinish();applyWireframe();
+  applyFinish();applyRenderMode();
   var name=(parsed.type?parsed.type.label:"Crystal Artifact");
   state.current={prompt:prompt,seed:seed,style:state.style,detail:state.detail,
-    finish:state.finish,typeId:typeId,name:name};
+    finish:state.finish,renderMode:state.renderMode,typeId:typeId,name:name};
   $("modelName").textContent=name;
   $("modelSub").textContent=note;
   var st=modelStats(root);
@@ -1309,7 +1923,7 @@ function generate(opts){
   $("statSeed").textContent=seed;
   fitCamera(root);
   if(!parsed.type){
-    setMsg("promptMsg","“"+prompt+"” ka exact type abhi Forge mein nahi hai, isliye crystal artifact banaya hai. Try karo: agent, rifle, car, robot, sword, building, tree…","info");
+    setMsg("promptMsg","“"+prompt+"” ka exact type abhi Forge mein nahi hai, isliye crystal artifact banaya hai. Try karo: superbike, camera, hypercar, race car, turret, agent, rifle…","info");
   }
   /* staggered reveal */
   var parts=[];
@@ -1347,7 +1961,7 @@ function snapshotThumb(){
     var src=renderer.domElement;
     var c=document.createElement("canvas");c.width=300;c.height=190;
     var ctx=c.getContext("2d");
-    ctx.fillStyle="#101623";ctx.fillRect(0,0,300,190);
+    ctx.fillStyle=state.renderMode==="colour"?"#101623":"#d4d7dd";ctx.fillRect(0,0,300,190);
     var s=Math.max(300/src.width,190/src.height);
     var w=src.width*s,h=src.height*s;
     ctx.drawImage(src,(300-w)/2,(190-h)/2,w,h);
@@ -1356,7 +1970,7 @@ function snapshotThumb(){
 }
 function addHistory(cur){
   var item={prompt:cur.prompt,seed:cur.seed,style:cur.style,detail:cur.detail,
-    finish:cur.finish,name:cur.name,thumb:snapshotThumb()};
+    finish:cur.finish,renderMode:cur.renderMode,name:cur.name,thumb:snapshotThumb()};
   state.history.unshift(item);
   if(state.history.length>12)state.history.length=12;
   renderHistory();
@@ -1377,7 +1991,7 @@ function renderHistory(){
     b.addEventListener("click",function(){
       $("prompt").value=item.prompt;
       $("seedInput").value=item.seed;
-      setSeg("style",item.style);setSeg("detail",item.detail);setSeg("finish",item.finish);
+      setSeg("style",item.style);setSeg("detail",item.detail);setSeg("finish",item.finish);if(item.renderMode)setSeg("renderMode",item.renderMode);
       generate({skipHistory:true});
       document.getElementById("studio").scrollIntoView({behavior:"smooth"});
     });
@@ -1463,18 +2077,19 @@ function exportGLB(){
     accessors.push({bufferView:base+2,componentType:5125,count:baked.indices.length,type:"SCALAR"});
     var m=entry.mesh.material, key=m.uuid;
     if(matIndex[key]===undefined){
-      var col=m.color||new THREE.Color(0xffffff);
+      var col=new THREE.Color(m.userData.origColor!==undefined?m.userData.origColor:0xffffff);
       var matDef={name:"forge-mat-"+materials.length,
         pbrMetallicRoughness:{
-          baseColorFactor:[col.r,col.g,col.b,m.transparent?m.opacity:1],
-          metallicFactor:m.metalness!==undefined?m.metalness:0,
-          roughnessFactor:m.roughness!==undefined?m.roughness:0.6
+          baseColorFactor:[col.r,col.g,col.b,m.userData.origTransparent?m.userData.origOpacity:1],
+          metallicFactor:m.userData.baseMetal!==undefined?m.userData.baseMetal:0,
+          roughnessFactor:m.userData.baseRough!==undefined?m.userData.baseRough:0.6
         }};
-      if(m.emissive&&(m.emissive.r||m.emissive.g||m.emissive.b)){
-        var ei=m.emissiveIntensity||1;
-        matDef.emissiveFactor=[Math.min(1,m.emissive.r*ei),Math.min(1,m.emissive.g*ei),Math.min(1,m.emissive.b*ei)];
+      var emHex=m.userData.origEmissive||0;
+      if(emHex){
+        var em=new THREE.Color(emHex), ei=m.userData.origEmissiveI||1;
+        matDef.emissiveFactor=[Math.min(1,em.r*ei),Math.min(1,em.g*ei),Math.min(1,em.b*ei)];
       }
-      if(m.transparent)matDef.alphaMode="BLEND";
+      if(m.userData.origTransparent)matDef.alphaMode="BLEND";
       matIndex[key]=materials.length;materials.push(matDef);
     }
     meshes.push({name:"part-"+mi,primitives:[{
@@ -1539,7 +2154,7 @@ function exportOBJ(){
 }
 function exportPNG(){
   if(!modelRoot){setMsg("statusMsg","Pehle ek model generate karo, phir download hoga.","error");return;}
-  scene.background=new THREE.Color(0x0e1420);
+  scene.background=new THREE.Color(state.renderMode==="colour"?0x0e1420:0xdfe2e8);
   renderer.render(scene,camera);
   renderer.domElement.toBlob(function(blob){
     scene.background=null;
@@ -1551,6 +2166,12 @@ function exportPNG(){
 
 /* ================= UI wiring ================= */
 var PRESETS=[
+ {label:"Superbike",prompt:"red superbike motorcycle, faired sports bike",desc:"Faired body, trellis frame, chain, exhaust aur disc brakes — dense wireframe ke liye best.",hue:"linear-gradient(135deg,#2a0f14,#6e1420 55%,#14060a)",icon:'<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 10 9h5l3.5 8M10 9 8 6H5.5M15 9l1.5-3.5h2M8.5 17h6"/>'},
+ {label:"Vintage Camera",prompt:"black vintage rangefinder camera with detailed lens",desc:"Knurled lens rings, top dials, viewfinder aur glass element.",hue:"linear-gradient(135deg,#1c1c22,#3d3d4d 55%,#0c0c10)",icon:'<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="14" cy="14" r="4"/><circle cx="14" cy="14" r="1.6"/><path d="M6 8V5.5h4V8M17 5.5h2"/>'},
+ {label:"Hypercar",prompt:"silver hypercar with active rear wing",desc:"Sculpted low body, glass canopy, side intakes aur active wing.",hue:"linear-gradient(135deg,#22262e,#4a505c 55%,#101216)",icon:'<path d="M2.5 16c3-1 5-4.5 9-5 4.5-.5 7 2 10 3.5V17h-2.2"/><circle cx="7" cy="17.5" r="2.1"/><circle cx="17" cy="17.5" r="2.1"/><path d="M9.1 17.5h5.8M2.5 17.5h2.4"/>'},
+ {label:"Race Car",prompt:"red race car with huge rear wing",desc:"Dual-element bada wing, splitter, canards, roll cage aur slick tyres.",hue:"linear-gradient(135deg,#2a1215,#571c22 55%,#1a0e00)",icon:'<path d="M3 17l1.5-5H12l4 3h5v2h-2.3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M9.5 17.5h5.5M4 8h6M7 8v4"/>'},
+ {label:"Searchlight Turret",prompt:"searchlight turret mech with cables",desc:"Lamp housing, protective grille, yoke arms, motors aur latke hue cables.",hue:"linear-gradient(135deg,#26221a,#57503a 55%,#14110a)",icon:'<circle cx="10" cy="8" r="5"/><path d="M5.5 8h9M10 3.5v9M7 12l-2 6h10l-2-6M4 21h12"/>'},
+ {label:"Sports Coupe",prompt:"white sports coupe with spoiler",desc:"Sculpted coupe body, triple LED headlights, glasshouse aur alloy wheels.",hue:"linear-gradient(135deg,#2a2e38,#565e70 55%,#14161c)",icon:'<path d="M3 16l2-5a2 2 0 0 1 2-1h7a3 3 0 0 1 2.5 1.5L20 14a2 2 0 0 1 1 2v2h-2.4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6M3 18h2"/>'},
  {label:"Tactical Agent",prompt:"black and red tactical FPS agent, T-pose, futuristic soldier",desc:"T-pose humanoid — helmet, vest, backpack. Rigging ke liye ready.",hue:"linear-gradient(135deg,#2a1215,#571c22 55%,#1a0e00)",icon:'<circle cx="12" cy="5.5" r="3"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/>'},
  {label:"Assault Rifle",prompt:"black and red futuristic assault rifle with red dot sight",desc:"Receiver, rail, curved mag aur red-dot sight ke saath.",hue:"linear-gradient(135deg,#141a26,#26334d 55%,#0b0e13)",icon:'<path d="M2 12h13l7-2v3h-6l-1 5h-3l1-5H8l-1 4H4l1-4H2z"/>'},
  {label:"Sniper Rifle",prompt:"camo sniper rifle with scope and bipod",desc:"Long barrel, bada scope, bipod aur bolt handle.",hue:"linear-gradient(135deg,#1c2416,#3a4a28 55%,#0b0e13)",icon:'<circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>'},
@@ -1565,6 +2186,7 @@ var PRESETS=[
  {label:"Combat Knife",prompt:"black and red combat knife",desc:"Serrated blade, wrapped grip, pommel gem.",hue:"linear-gradient(135deg,#1c1c22,#3d3d4d 55%,#0c0c10)",icon:'<path d="M4 20c6-1 13-8 15-15l1-2-2 1C11 6 5 13 4 20zM4 20l-1 1"/>'}
 ];
 var SEG_DEFS={
+  renderMode:{el:"renderSeg",options:[["colour","Colour"],["clay","Clay"],["claywire","Clay + Wire"]]},
   style:{el:"styleSeg",options:[["auto","Auto"],["tactical","Tactical"],["neon","Neon"],["desert","Desert"],["arctic","Arctic"],["royal","Royal"]]},
   detail:{el:"detailSeg",options:[["standard","Standard"],["high","High"],["ultra","Ultra"]]},
   finish:{el:"finishSeg",options:[["matte","Matte"],["metallic","Metallic"],["glossy","Glossy"]]}
@@ -1585,7 +2207,8 @@ function buildSegs(){
       if(state[key]===opt[0])b.className="on";
       b.addEventListener("click",function(){
         setSeg(key,opt[0]);
-        if(key==="finish"){applyFinish();}
+        if(key==="finish"){applyFinish();if(state.renderMode!=="colour")applyRenderMode();}
+        else if(key==="renderMode"){applyRenderMode();}
         else if(state.current){generate({skipHistory:true});}
       });
       wrap.appendChild(b);
@@ -1594,13 +2217,15 @@ function buildSegs(){
 }
 function buildChipsAndGallery(){
   var chips=$("chips"),gal=$("galleryGrid");
-  PRESETS.forEach(function(p){
+  PRESETS.forEach(function(p,pi){
+    if(pi<10){
     var chip=document.createElement("button");
     chip.type="button";chip.className="chip";chip.textContent=p.label;
     chip.addEventListener("click",function(){
       $("prompt").value=p.prompt;generate();
     });
     chips.appendChild(chip);
+    }
     var card=document.createElement("div");card.className="gcard";
     var thumb=document.createElement("div");thumb.className="gthumb";
     thumb.style.background=p.hue;
@@ -1634,7 +2259,7 @@ function wireUI(){
     randomSeed();generate();
   });
   $("seedInput").addEventListener("change",function(){generate({skipHistory:true});});
-  var rt=$("rotateToggle"),wt=$("wireToggle");
+  var rt=$("rotateToggle");
   rt.classList.toggle("on",state.autoRotate);
   rt.setAttribute("aria-pressed",state.autoRotate?"true":"false");
   rt.addEventListener("click",function(){
@@ -1642,12 +2267,6 @@ function wireUI(){
     if(controls)controls.autoRotate=state.autoRotate;
     rt.classList.toggle("on",state.autoRotate);
     rt.setAttribute("aria-pressed",state.autoRotate?"true":"false");
-  });
-  wt.addEventListener("click",function(){
-    state.wireframe=!state.wireframe;
-    applyWireframe();
-    wt.classList.toggle("on",state.wireframe);
-    wt.setAttribute("aria-pressed",state.wireframe?"true":"false");
   });
   $("dlGlb").addEventListener("click",exportGLB);
   $("dlObj").addEventListener("click",exportOBJ);
@@ -1676,7 +2295,11 @@ function wireUI(){
     if(typing)return;
     var k=e.key.toLowerCase();
     if(k==="r")rt.click();
-    else if(k==="w")wt.click();
+    else if(k==="w"){
+      var modes=["colour","clay","claywire"];
+      setSeg("renderMode",modes[(modes.indexOf(state.renderMode)+1)%3]);
+      applyRenderMode();
+    }
     else if(k==="g")exportGLB();
     else if(k==="n"){randomSeed();generate();}
   });
@@ -1692,6 +2315,8 @@ function init(){
     if(qp)$("prompt").value=qp.slice(0,220);
     if(qs&&/^\d+$/.test(qs))$("seedInput").value=qs;
     if(qst&&["auto","tactical","neon","desert","arctic","royal"].indexOf(qst)>-1)setSeg("style",qst);
+    var qm=params.get("mode");
+    if(qm&&["colour","clay","claywire"].indexOf(qm)>-1)setSeg("renderMode",qm);
   }catch(e){}
   if(typeof THREE==="undefined"){
     $("glError").classList.add("show");
