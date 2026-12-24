@@ -1,0 +1,7 @@
+# Forge 3D Movie Pipeline (from Deven's guide, 2026-12-24)
+
+Goal: complete 3D animated movie production inside Forge, prompt-driven, phone-friendly, Rs0.
+Pipeline: Story/script -> visual style (Style C / stylized) -> concept -> storyboard (shots: wide/medium/close/tracking/low/high) -> animatic -> modelling -> texturing (PBR maps) -> rigging (bones/IK/FK/facial) -> environments (reusable) -> animation (blocking/timing/splining/polish, 12 principles) -> lip-sync -> mocap/library -> camera animation -> physics/VFX (cloth/water/fire/rain/destruction/particles) -> cinematic lighting (key/fill/rim/HDRI/volumetric) -> rendering (Eevee-like realtime in browser; 1080p/24fps/16:9 or 9:16 reel) -> voice -> sound design -> music -> editing -> post (grade/bloom/DOF/motion blur) -> QC -> export MP4.
+Free tools reference: Blender, Krita, MakeHuman, Mixamo, Poly Haven, Audacity, DaVinci Resolve, CapCut.
+Reality: mobile-only 90-min Pixar movie impractical; start 3-5 min short, 2 characters, 2 locations, stylized, reusable assets. Forge = cloud/browser pipeline so phone doesn't render heavy.
+Forge Movie Studio features: story prompt -> scene breakdown + storyboard cards; shot list with camera presets; character/environment reuse library; dialogue lines + browser TTS preview; timeline editor (shots, duration, transitions); music/SFX procedural; render queue recording each shot to video; export full movie webm/mp4 where supported.
