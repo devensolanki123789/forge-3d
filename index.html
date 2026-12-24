@@ -559,6 +559,189 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
   .model-name{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ================= Professional studio redesign v6 =================
+   Meshy/Tripo-style UX: clean top nav, hero viewport first, big prompt
+   bar, tabbed workspace (one section at a time), collapsible settings,
+   no sticky bar. Premium dark Style C green + gold. */
+body{padding-bottom:var(--bottom-pad)}
+.sticky-bar{display:none!important}
+.nav{padding:10px 22px;gap:18px}
+.top-tabs{display:flex;gap:4px;margin-left:auto;background:rgba(16,24,19,.7);
+  border:1px solid var(--line);border-radius:99px;padding:4px}
+.top-tabs button{border:none;background:transparent;color:var(--muted);font-weight:700;
+  font-size:14px;padding:9px 16px;border-radius:99px;min-height:40px}
+.top-tabs button:hover{color:#fff}
+.top-tabs button.on{background:linear-gradient(135deg,var(--accent),#18b954);color:#04140a}
+.hero{padding:34px 22px 26px;text-align:left}
+.hero-grid{max-width:1280px;margin:0 auto;display:grid;gap:26px;
+  grid-template-columns:minmax(360px,5fr) minmax(0,7fr);align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero .kicker{align-self:flex-start}
+.hero h1{margin:16px 0 12px;font-size:clamp(38px,4.6vw,58px)}
+.hero-sub{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 22px;max-width:520px}
+#promptCard{background:linear-gradient(180deg,rgba(24,38,29,.85),rgba(13,20,16,.9));
+  border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:16px;
+  box-shadow:0 22px 50px rgba(0,0,0,.45)}
+#promptCard .flabel{font-size:13px;letter-spacing:.02em}
+textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
+#promptCard .generate{margin-top:12px;font-size:16px;letter-spacing:.14em}
+#promptCard .chips{margin-top:12px;max-height:96px;overflow:hidden}
+#promptCard .chip{font-size:12.5px;padding:8px 12px;min-height:38px}
+.slot-chips{margin-top:10px}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;color:var(--faint);
+  font-size:13px;font-weight:600}
+.trust-row b{color:#ffe9a8}
+.viewwrap{min-height:600px;height:100%}
+.tabbar{position:sticky;top:61px;z-index:40;display:flex;gap:6px;justify-content:center;
+  flex-wrap:wrap;padding:12px 14px;background:rgba(7,11,8,.86);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabbar button{border:1px solid var(--line);background:rgba(16,24,19,.75);color:var(--muted);
+  font-weight:800;font-size:14.5px;padding:12px 26px;border-radius:99px;min-height:48px}
+.tabbar button:hover{color:#fff;border-color:rgba(46,230,107,.55)}
+.tabbar button.on{background:linear-gradient(135deg,var(--accent),#18b954);color:#04140a;
+  border-color:transparent;box-shadow:0 10px 26px rgba(46,230,107,.28)}
+.tab-panel{display:none}
+.tab-panel.on{display:block;animation:fadeUp .35s ease both}
+.section{max-width:1280px}
+.generate-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#optionsCard{padding:8px 18px}
+#optionsCard>h3{padding-top:12px}
+.setting-group{border-top:1px solid rgba(212,175,55,.16)}
+.setting-group:first-of-type{border-top:none}
+.setting-group summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;padding:16px 2px;font-weight:800;font-size:15px;color:var(--text);
+  min-height:52px}
+.setting-group summary::-webkit-details-marker{display:none}
+.setting-group summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:900;flex:none}
+.setting-group[open] summary::after{content:"–"}
+.setting-group .setting-body{padding:0 2px 18px}
+.setting-group .opt-group{margin-bottom:0}
+.workflow-card{margin-top:16px}
+.workflow-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.workflow-steps div{background:rgba(7,12,9,.7);border:1px solid var(--line);
+  border-radius:14px;padding:14px}
+.workflow-steps b{display:block;color:#ffe9a8;margin-bottom:6px;font-size:14px}
+.workflow-steps span{color:var(--muted);font-size:13px;line-height:1.55}
+.stage-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.stage-row span{font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--faint);
+  border:1px solid var(--line);background:rgba(10,16,12,.8);border-radius:99px;padding:6px 11px}
+.stage-row span.on{color:#04140a;background:linear-gradient(135deg,var(--accent),#7bf2a4);
+  border-color:transparent}
+.stage-row span.done{color:#a8f5c2;border-color:rgba(46,230,107,.5)}
+.gthumb{height:168px;overflow:hidden}
+.gthumb img.gthumb-img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard button{margin-top:9px}
+.history{margin-top:0}
+@media(max-width:1020px){
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-copy{display:contents}
+  .hero .kicker{order:1;align-self:flex-start}
+  .hero h1{order:2}
+  .hero-sub{order:3}
+  .hero-grid .viewwrap{order:4}
+  #promptCard{order:5}
+  .image3d{order:6}
+  .trust-row{order:7}
+  .viewwrap{min-height:0;height:58svh;max-height:620px}
+  .hero{padding:24px 16px 20px}
+  .hero h1{font-size:clamp(34px,9vw,46px)}
+}
+@media(max-width:760px){
+  .nav{padding:10px 12px;gap:8px}
+  .top-tabs{display:none}
+  .free-badge{display:inline-block;margin-left:auto}
+  .tabbar{top:57px;padding:10px 8px;gap:5px;flex-wrap:nowrap;overflow-x:auto;
+    justify-content:flex-start;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar button{padding:11px 18px;font-size:13.5px;flex:none}
+  .viewwrap{height:54svh}
+  .dl-row{display:grid;grid-template-columns:1fr 1fr}
+  body{padding-bottom:var(--bottom-pad)}
+}
+@media(prefers-reduced-motion:reduce){.tab-panel.on{animation:none}}
+
+/* v6.1 fixes + animated showcase */
+.hero-grid .viewwrap{grid-area:auto;min-width:0;width:100%}
+.hero-grid #promptCard{grid-area:auto;min-width:0}
+.slot-chip.empty{border:1px solid var(--line);padding:5px 10px;text-align:left}
+#promptCard .chips{max-height:none;overflow:visible}
+.viewwrap{will-change:transform}
+.hero-copy{will-change:transform}
+.gcard{transition:transform .25s ease,border-color .25s ease}
+.gcard:hover{transform:translateY(-4px)}
+.gthumb img.gthumb-img{transition:transform .5s ease}
+.gcard:hover .gthumb img.gthumb-img{transform:scale(1.07) rotate(-1.2deg)}
+.image3d{display:flex;gap:12px;align-items:center;margin-top:14px;
+  background:linear-gradient(180deg,rgba(24,38,29,.8),rgba(13,20,16,.88));
+  border:1px dashed rgba(212,175,55,.5);border-radius:18px;padding:14px 16px}
+.image3d img{width:64px;height:64px;object-fit:cover;border-radius:12px;
+  border:1px solid var(--line);display:none;flex:none}
+.image3d .i3d-body{min-width:0;flex:1}
+.image3d b{display:block;font-size:15px;margin-bottom:3px}
+.image3d span{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+.image3d .i3d-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.image3d label.smallbtn{display:inline-flex;align-items:center;cursor:pointer;
+  text-transform:none;letter-spacing:0}
+@media(max-width:760px){
+  .nav .top-tabs{display:none}
+  .tabbar{overflow-x:visible}
+  .tabbar button{flex:1;padding:11px 4px;font-size:12.5px}
+  .image3d{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .gcard:hover .gthumb img.gthumb-img{transform:none}
+}
+
+/* marketplace gallery (Fab / Tripo style) */
+.market-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.market-tools input{flex:1 1 260px;min-width:0;background:rgba(7,12,9,.85);
+  border:1px solid rgba(212,175,55,.3);border-radius:13px;color:var(--text);
+  padding:13px 16px;font-size:15px;outline:none;min-height:52px}
+.market-tools input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,230,107,.2)}
+.market-tools select{background:rgba(7,12,9,.85);border:1px solid var(--line);
+  border-radius:13px;color:var(--text);padding:13px 14px;font-size:14px;min-height:52px}
+.market-cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.market-cats button{border:1px solid var(--line);background:rgba(16,24,19,.75);
+  color:var(--muted);font-weight:700;font-size:13px;padding:9px 15px;border-radius:99px;min-height:42px}
+.market-cats button.on{background:linear-gradient(135deg,var(--accent),#18b954);
+  color:#04140a;border-color:transparent}
+.gcard .gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gcard .gmeta span{font-size:11px;font-weight:800;letter-spacing:.03em;color:#a8f5c2;
+  border:1px solid rgba(46,230,107,.35);background:rgba(46,230,107,.08);
+  border-radius:99px;padding:4px 9px}
+.gcard .gmeta span.gold{color:#ffe9a8;border-color:rgba(212,175,55,.45);
+  background:rgba(212,175,55,.09)}
+.gcard .gthumb{cursor:pointer}
+.gcard h4{cursor:pointer}
+.asset-modal{position:fixed;inset:0;z-index:90;background:rgba(3,6,4,.78);
+  backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;
+  padding-bottom:max(16px,var(--bottom-pad))}
+.asset-modal[hidden]{display:none}
+.asset-modal-card{position:relative;width:min(980px,100%);max-height:92svh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(24,38,29,.97),rgba(11,17,13,.98));
+  border:1px solid rgba(212,175,55,.4);border-radius:22px;padding:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.asset-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(7,12,9,.85);color:var(--text);
+  font-size:24px;line-height:1;z-index:2}
+.asset-modal-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px}
+.asset-stage{border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#0d1712;aspect-ratio:512/340}
+.asset-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.asset-stage-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.asset-stage-actions button{flex:1}
+.asset-info h3{margin:2px 44px 8px 0;font-size:26px;letter-spacing:-.01em}
+.asset-prompt{color:var(--muted);font-family:ui-monospace,monospace;font-size:13px;
+  line-height:1.6;background:rgba(7,12,9,.75);border:1px solid var(--line);
+  border-radius:11px;padding:10px 12px;overflow-wrap:anywhere}
+.asset-badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.asset-badges span{font-size:11.5px;font-weight:900;letter-spacing:.04em;color:#04140a;
+  background:linear-gradient(135deg,var(--accent),#7bf2a4);border-radius:99px;padding:6px 11px}
+.asset-badges span.gold{background:linear-gradient(135deg,var(--accent2),#ffe9a8)}
+.asset-actions{display:grid;gap:9px;margin-top:16px}
+@media(max-width:760px){.asset-modal-grid{grid-template-columns:1fr}
+  .asset-modal-card{padding:16px}}
 </style>
 </head>
 <body>
@@ -568,61 +751,52 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
     <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg></span>
     FORGE<em>3D</em>
   </a>
-  <nav>
-    <a href="#studio">Studio</a>
-    <a href="#movie">Movie</a>
-    <a href="#director">Director</a>
-    <a href="#workspace">Workspace</a>
-    <a href="#gallery" class="hide-mobile">Gallery</a>
-    <a href="#system" class="hide-mobile">System</a>
-    <a href="#pricing" class="hide-mobile">Pricing</a>
-    <a href="#faq" class="hide-mobile">FAQ</a>
+  <nav class="top-tabs" aria-label="Forge workspace">
+    <button type="button" data-tab="generate" class="on">Generate</button>
+    <button type="button" data-tab="scenes">Scenes</button>
+    <button type="button" data-tab="movie">Movie</button>
+    <button type="button" data-tab="director">Director</button>
+    <button type="button" data-tab="library">Library</button>
   </nav>
   <span class="free-badge">FREE · UNLIMITED</span>
 </header>
 
 <section class="hero" id="top">
-  <span class="kicker">TEXT TO 3D · GAME MODELS · ANIMATED FILMS · NO LOGIN</span>
-  <h1>Type a prompt.<br><span class="grad">Forge a world.</span></h1>
-  <p>Superbikes, vintage cameras, hypercars, agents, robots — and now full cinematic scenes and Director Mode films. Describe anything across 17+ model types and Forge builds a dense procedural 3D model in your browser. Adaptive Triangle Intelligence chooses the right budget for each asset — about 2K for a tiny prop, 80K–220K for a character and more for a scene — with a manual override up to 10 million (1 crore) triangles. Preview in clay, wireframe or colour, then download GLB, OBJ or PNG straight into your game. No credits. No paywall.</p>
-  <div class="cta">
-    <a class="btn primary" href="#studio">Start creating</a>
-    <a class="btn" href="#gallery">Explore presets</a>
-  </div>
-  <nav class="mode-nav" aria-label="Studio modes">
-    <a href="#studio">Studio</a><a href="#gallery">Scenes</a>
-    <a href="#movie">Movie</a><a href="#director">Director</a>
-    <a href="#pricing" class="hide-mobile">Pricing</a>
-  </nav>
-  <div class="hero-stats">
-    <div><b>17+</b><span>MODEL TYPES</span></div>
-    <div><b>GLB · OBJ</b><span>GAME-READY EXPORT</span></div>
-    <div><b>₹0</b><span>UNLIMITED · NO LOGIN</span></div>
-    <div><b>Auto → 10M</b><span>ADAPTIVE TRIANGLE BUDGET</span></div>
-  </div>
-</section>
-
-<main class="section" id="studio">
-  <h2>Studio</h2>
-  <p class="sub">Describe your model — a name and a colour are enough. Try <i>“red superbike”</i>, <i>“vintage camera”</i> or <i>“race car with huge wing”</i>. Previews open in clay + wireframe; switch to Colour to see the final look.</p>
-
-  <div class="studio">
-    <div class="card" id="promptCard">
-      <h3>1 · Prompt</h3>
+ <div class="hero-grid" id="studio">
+  <div class="hero-copy">
+    <span class="kicker">TEXT TO 3D · SCENES · FILMS · NO LOGIN</span>
+    <h1>Describe it.<br><span class="grad">Forge it in 3D.</span></h1>
+    <p class="hero-sub">A subject plus a place becomes a composed scene — a ninja standing on a snowy mountain, not a grey figure on a grid. Models, characters and cinematic scenes, built in your browser with adaptive triangle budgets and free GLB export.</p>
+<div class="card" id="promptCard">
+      
       <label class="flabel" for="prompt">What would you like to create?</label>
-      <textarea id="prompt" maxlength="220" placeholder="e.g. red superbike motorcycle, faired sports bike">red superbike motorcycle, faired sports bike</textarea>
+      <textarea id="prompt" maxlength="220" placeholder="Describe a model or a scene — e.g. A ninja on a mountain">A ninja on a mountain</textarea>
       <div class="slot-chips" id="slotChips" aria-label="Prompt slots"></div>
       <div class="slot-warn" id="slotWarn" role="status"></div>
       <div class="chips" id="chips" aria-label="Preset prompts"></div>
       <button class="generate" id="generateBtn" type="button" title="Build the 3D model from your prompt (Ctrl+Enter)">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg>
-        GENERATE 3D MODEL
+        GENERATE
       </button>
       <div class="msg" id="promptMsg" role="status"></div>
-      <p class="hint">Try: a japanese girl wearing red dress, a boy in a blue hoodie waving, an astronaut, a superhero, a cute cat, superbike, vintage camera, hypercar, agent, rifle — or a scene: “green titan fighting red warrior riding spiked dinosaur in jungle”, “vintage train flower field”, “horse galloping green valley”, “villain throne”, “futuristic megacity”, “stone giant castle”, “orbital station”. Add a colour — red, black, gold, camo, neon. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to generate.</p>
+      <p class="hint">Subject + place composes a scene: <b>ninja on a mountain</b>, girl on a beach, robot in a forest. Or one model: red superbike, japanese girl in a red dress, vintage camera. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to generate.</p>
     </div>
 
-    <div class="viewwrap" id="viewwrap">
+        <div class="image3d" id="image3dCard">
+      <img id="heroImagePreview" alt="Your uploaded reference picture" />
+      <div class="i3d-body">
+        <b>Picture to 3D</b>
+        <span>Upload a reference picture — Forge previews it, drafts a matching prompt and generates the model. Full image-to-mesh reconstruction arrives with the Pro backend.</span>
+        <div class="i3d-actions">
+          <label class="smallbtn" for="heroImageInput">Upload picture</label>
+          <input type="file" id="heroImageInput" accept="image/*" style="display:none" aria-label="Upload a reference picture" />
+          <button class="smallbtn" id="heroImageGenerate" type="button" disabled>Generate from picture</button>
+        </div>
+      </div>
+    </div>
+    <div class="trust-row"><span><b>17+</b> model types</span><span><b>GLB · OBJ · PNG</b> export</span><span><b>Auto → 10M</b> triangles</span><span><b>₹0</b> unlimited</span></div>
+  </div>
+<div class="viewwrap" id="viewwrap">
       <canvas id="gl" aria-label="3D model preview. Drag to rotate, pinch or scroll to zoom."></canvas>
       <div class="view-top">
         <div>
@@ -641,6 +815,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
       <div class="progress" id="progress">
         <div class="box">
           <div class="step" id="progressStep">Forging your model…</div>
+          <div class="stage-row" id="stageRow" aria-label="Modeling workflow stages"><span data-stage="0">Blockout</span><span data-stage="1">Forms</span><span data-stage="2">Detail</span><span data-stage="3">Look-dev</span></div>
           <div class="bar"><div class="fill" id="progressFill"></div></div>
           <div class="pct" id="progressPct">0%</div>
         </div>
@@ -658,7 +833,24 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
       </div>
     </div>
 
-    <div class="card" id="optionsCard">
+     </div>
+</section>
+
+<nav class="tabbar" role="tablist" aria-label="Workspace sections">
+  <button type="button" role="tab" data-tab="generate" class="on" aria-selected="true">Generate</button>
+  <button type="button" role="tab" data-tab="scenes" aria-selected="false">Scenes</button>
+  <button type="button" role="tab" data-tab="movie" aria-selected="false">Movie</button>
+  <button type="button" role="tab" data-tab="director" aria-selected="false">Director</button>
+  <button type="button" role="tab" data-tab="library" aria-selected="false">Library</button>
+</nav>
+
+<main>
+<section class="tab-panel on" id="panel-generate" data-panel="generate">
+ <div class="section">
+  <h2>Generate — settings &amp; report</h2>
+  <p class="sub">The prompt and live viewport stay above. Open only the setting group you need; everything else stays tidy.</p>
+  <div class="generate-grid">
+<div class="card" id="optionsCard">
       <h3>2 · Style and settings</h3>
       <div class="opt-group">
         <label class="flabel">Render target — phone reel or PC render?</label>
@@ -740,8 +932,16 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
       </div>
     </div>
   </div>
-
-  <div class="card report-card" id="geometryReportCard">
+  <div class="card workflow-card">
+    <h3>Professional modeling workflow</h3>
+    <div class="workflow-steps">
+      <div><b>1 · Blockout</b><span>Primary forms first — clean silhouette and proportions before any detail.</span></div>
+      <div><b>2 · Forms</b><span>Secondary forms — major components, limbs, panels and structure.</span></div>
+      <div><b>3 · Detail</b><span>Tertiary detail — bevels, straps, buckles, seams, folds and fasteners.</span></div>
+      <div><b>4 · Look-dev</b><span>PBR materials, studio three-point lighting, environment reflections and contact shadow.</span></div>
+    </div>
+  </div>
+<div class="card report-card" id="geometryReportCard">
     <div class="report-head">
       <div>
         <h3>3 · Geometry report, quality and asset metadata</h3>
@@ -778,13 +978,55 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
     </div>
   </div>
 
-  <div class="history">
-    <h3 style="font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin:0 0 12px">Models from this session</h3>
-    <div class="hist-grid" id="histGrid"></div>
-    <div class="empty" id="histEmpty">No models yet.<br>Write a prompt above and press <b>GENERATE</b> — your models will appear here. Try “red superbike”, “dark ai megacity” or “aura robot and little girl”. Click any model to reload it.</div>
+   </div>
+</section>
+<section class="tab-panel" id="panel-scenes" data-panel="scenes">
+<section class="section" id="gallery">
+  <h2>Model marketplace</h2>
+  <p class="sub">Every card is rendered from the real 3D model — hover for a turntable, open a card for the spec sheet, or remix the prompt in one click. Free GLB, OBJ and PNG, no credits.</p>
+  <div class="market-tools">
+    <input id="marketSearch" type="search" placeholder="Search models and scenes…" aria-label="Search models and scenes" />
+    <select id="marketSort" aria-label="Sort gallery">
+      <option value="newest">Sort: Trending / newest</option>
+      <option value="triangles">Sort: Triangles</option>
+      <option value="quality">Sort: Quality score</option>
+      <option value="name">Sort: Name</option>
+    </select>
   </div>
-</main>
+  <div class="market-cats" id="marketCats" aria-label="Category filters"></div>
+  <p class="hint" id="marketCount" role="status"></p>
+  <div class="gallery" id="galleryGrid"></div>
+  <div class="asset-modal" id="assetModal" hidden role="dialog" aria-modal="true" aria-label="Asset details">
+    <div class="asset-modal-card">
+      <button class="asset-close" id="assetClose" type="button" aria-label="Close asset details">×</button>
+      <div class="asset-modal-grid">
+        <div>
+          <div class="asset-stage"><img id="assetImg" alt="Rendered 3D asset preview" /></div>
+          <div class="asset-stage-actions">
+            <button class="smallbtn" id="assetTurntable" type="button">▶ Turntable</button>
+            <button class="smallbtn" id="assetWire" type="button">Wireframe</button>
+            <button class="smallbtn" id="assetColour" type="button">Colour</button>
+          </div>
+        </div>
+        <div class="asset-info">
+          <h3 id="assetName">Asset</h3>
+          <p class="asset-prompt" id="assetPrompt"></p>
+          <div class="asset-badges" id="assetBadges"></div>
+          <dl class="meta-grid" id="assetSpecs"></dl>
+          <div class="asset-actions">
+            <button class="dl glb" id="assetGenerate" type="button">Generate in viewport</button>
+            <button class="dl alt" id="assetRemix" type="button">Remix prompt</button>
+            <button class="dl alt" id="assetDownload" type="button">Generate + download GLB</button>
+          </div>
+          <p class="hint">Free and unlimited. Adaptive Triangle Intelligence sizes the mesh for the asset; manual override reaches 10 million (1 crore) triangles. Director and Movie modes can turn any asset into a film.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+</section>
+<section class="tab-panel" id="panel-movie" data-panel="movie">
 <section class="section" id="movie">
   <h2>Movie Studio</h2>
   <p class="sub">Write a story — Forge creates the scene breakdown and storyboard for you. Reorder shots, preview dialogue, then press <b>PLAY MOVIE</b>: every shot plays with its camera move, subtitles and music. <b>RECORD MOVIE</b> downloads the complete film as WebM.</p>
@@ -821,6 +1063,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
 </section>
 
 
+</section>
+<section class="tab-panel" id="panel-director" data-panel="director">
 <section class="section" id="director">
   <h2>Director Mode — AI Film Studio</h2>
   <p class="sub">Give one simple prompt and Forge decides the rest — story, characters, models, scenes and shots, camera, expressions, lighting, music, continuity and final assembly. A complete production studio: director, art department and technical supervisor in one place.</p>
@@ -1006,6 +1250,17 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
   </div>
 </section>
 
+</section>
+<section class="tab-panel" id="panel-library" data-panel="library">
+ <div class="section">
+  <h2>Library</h2>
+  <p class="sub">Models from this session, with rendered thumbnails. Click one to reload it in the viewport. Download the GLB to keep a permanent copy.</p>
+<div class="history">
+    <h3 style="font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin:0 0 12px">Models from this session</h3>
+    <div class="hist-grid" id="histGrid"></div>
+    <div class="empty" id="histEmpty">No models yet.<br>Generate a model above and it will appear here with a rendered thumbnail. Click any model to reload it in the viewport.</div>
+  </div>
+ </div>
 <section class="section" id="system">
   <h2>About / System — Master Studio OS</h2>
   <p class="sub">Forge separates what is verified in this build from what is implemented but still needs end-to-end testing, and from planned studio systems. No capability is presented as finished before it is checked.</p>
@@ -1050,12 +1305,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
       </ul>
     </article>
   </div>
-</section>
-
-<section class="section" id="gallery">
-  <h2>Preset gallery</h2>
-  <p class="sub">Load a ready-made prompt in one click, then change the seed to create your own variations.</p>
-  <div class="gallery" id="galleryGrid"></div>
 </section>
 
 <section class="section" id="pricing">
@@ -1106,7 +1355,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
     </details>
     <details>
       <summary>What should I write in the prompt?</summary>
-      <p>Name a character, creature, object or scene. Characters include girl, woman, boy, man, astronaut, original superhero, tactical agent and robot; animals include cat, dog, rabbit, panda, elephant, fox and more. Objects include superbike, camera, hypercar, race car, searchlight turret, rifle, sniper, pistol, sports coupe, container, crate, sword, knife, building and tree. For characters, add outfit and colour (red dress, blue hoodie, green saree, kimono, uniform or jacket), hairstyle and hair colour, glasses or a hat, a pose such as standing, waving, dancing or jumping, and an expression such as smiling. For example: <i>“A japanese girl wearing red dress”</i>. Switch to Colour render mode to see the final colours, and check the geometry report for the Auto triangle decision.</p>
+      <p>Name a character, creature, object or scene. Characters include girl, woman, boy, man, ninja, astronaut, original superhero, tactical agent and robot. Add a place to compose a scene — “A ninja on a mountain”, “a girl on a beach”, “a robot in a forest”, “an astronaut on an island”; animals include cat, dog, rabbit, panda, elephant, fox and more. Objects include superbike, camera, hypercar, race car, searchlight turret, rifle, sniper, pistol, sports coupe, container, crate, sword, knife, building and tree. For characters, add outfit and colour (red dress, blue hoodie, green saree, kimono, uniform or jacket), hairstyle and hair colour, glasses or a hat, a pose such as standing, waving, dancing or jumping, and an expression such as smiling. For example: <i>“A japanese girl wearing red dress”</i>. Switch to Colour render mode to see the final colours, and check the geometry report for the Auto triangle decision.</p>
     </details>
     <details>
       <summary>What is Clay + Wireframe mode?</summary>
@@ -1121,8 +1370,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
       <p>Describe a scene in the prompt — for example <i>“green titan fighting red warrior riding spiked dinosaur in lush jungle, god rays”</i>. Presets include Titan vs Dinosaur Jungle, Girl + Vintage Train Flower Field, Horse Galloping Green Valley, Villain Throne Room, Futuristic Megacity, Stone Giant + Castle Gate and Orbital Station — each with hero characters, environment, sky, fog, god rays and dust. Poses work too: fight, roar or charge. The <b>REVEAL</b> button plays the signature wireframe-to-rendered transition. Choose a render target: <b>Phone Reel</b> (9:16, FPS-safe preview, reel video) or <b>PC Render</b> (16:9, 4K PNG, budgets up to 10M) — Auto detects your device. The camera orbits cinematically, with an optional shake toggle. <b>RECORD VIDEO</b> downloads a WebM clip. All characters are original.</p>
     </details>
     <details>
-      <summary>Can I animate the agent in my game?</summary>
-      <p>The agent is built in a T-pose for easy rigging. Auto-rig it in Blender or Mixamo and apply walk or run animations. Built-in rigging is on the Pro roadmap.</p>
+      <summary>Can I animate the agent or ninja in my game?</summary>
+      <p>The tactical agent is built in a T-pose for easy rigging; the ninja is built in an action lunge pose with mask, sash and katana. Auto-rig it in Blender or Mixamo and apply walk or run animations. Built-in rigging is on the Pro roadmap.</p>
     </details>
     <details>
       <summary>Where are my models saved?</summary>
@@ -1142,11 +1391,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
   </div>
 </section>
 
-<div class="sticky-bar" aria-label="Quick actions">
-  <button class="primary" id="stickyGenerate" type="button">Generate</button>
-  <a href="#director">Director</a>
-  <a href="#movie">Movie</a>
-</div>
+</section>
+</main>
 <footer>
   <div class="flogo">FORGE<em>3D</em></div>
   Game-ready 3D models and animated films from a prompt — free, unlimited, no login.<br>
@@ -1204,6 +1450,7 @@ function effectiveTarget(){
   return state.renderTarget==="auto"?detectedTarget():state.renderTarget;
 }
 function previewCap(){
+  if(state.softwareGL)return 90000;
   return effectiveTarget()==="phone"?150000:PREVIEW_CAP;
 }
 function previewTargetFor(budget){
@@ -1229,7 +1476,8 @@ var TYPES=[
  {id:"superhero",label:"Superhero",keys:["superhero","super hero","caped hero"]},
  {id:"animal",label:"Animal",keys:["cat","dog","rabbit","bunny","bear","fox","panda","elephant","lion","tiger","deer","wolf","penguin","owl"]},
  {id:"artifact",label:"Crystal Artifact",keys:["crystal","artifact","gemstone","magic gem"]},
- {id:"agent",label:"Tactical Agent",keys:["agent","soldier","character","human","warrior","ninja","hero","person","operator","commando"]},
+ {id:"ninja",label:"Ninja",keys:["ninja","shinobi","samurai"]},
+ {id:"agent",label:"Tactical Agent",keys:["agent","soldier","character","human","hero","person","operator","commando"]},
  {id:"sniper",label:"Sniper Rifle",keys:["sniper","awp","marksman"]},
  {id:"pistol",label:"Pistol",keys:["pistol","handgun","desert eagle","revolver"]},
  {id:"rifle",label:"Assault Rifle",keys:["rifle","gun","ak47","ak-47","m4","weapon","shotgun","smg","carbine","blaster"]},
@@ -1248,41 +1496,75 @@ var COLOR_WORDS={
  violet:0x7c3aed,orange:0xf26419,pink:0xec4899,silver:0xb9c2cf,grey:0x6b7280,
  gray:0x6b7280,brown:0x7a4a21,yellow:0xf2c40d,teal:0x0d9488
 };
+/* ---- Subject + place composition ----
+   "A ninja on a mountain" is a composed scene: the subject builder runs
+   inside a place environment. Known cinematic scene prompts (titan,
+   train, throne, megacity, robot + girl...) keep their dedicated scenes. */
+var PLACES=[
+ {id:"mountain",label:"Mountain",prep:"on a",landscape:true,re:/\b(mountain|mountains|peak|summit|alpine|himalayas?)\b/},
+ {id:"beach",label:"Beach",prep:"on a",landscape:true,re:/\bbeach\b/},
+ {id:"island",label:"Island",prep:"on an",landscape:true,re:/\bisland\b/},
+ {id:"rooftop",label:"Rooftop",prep:"on a",landscape:false,re:/\brooftop\b/},
+ {id:"lake",label:"Lake",prep:"by a",landscape:true,re:/\blake\b/},
+ {id:"valley",label:"Valley",prep:"in a",landscape:true,re:/\bvalley\b/},
+ {id:"forest",label:"Forest",prep:"in a",landscape:true,re:/\b(forest|jungle|rainforest|woods)\b/},
+ {id:"desert",label:"Desert",prep:"in a",landscape:true,re:/\b(desert|dunes|canyon)\b/},
+ {id:"city",label:"City",prep:"in a",landscape:false,re:/\b(city|street|urban)\b/},
+ {id:"snow",label:"Snow",prep:"in the",landscape:true,re:/\b(in the snow|snowy|snowfield|winter)\b/}
+];
+function characterTypeFor(t){
+  if(/\b(girl|woman|lady|female|princess|queen|actress|sister|mother|daughter|heroine)\b/.test(t))
+    return {id:"female",label:"Female Character"};
+  if(/\b(boy|man|male|gentleman|prince|king|actor|brother|father|son)\b/.test(t))
+    return {id:"male",label:"Male Character"};
+  var nm=t.match(/\b(ninja|shinobi|samurai|warrior)\b/);
+  if(nm)return {id:"ninja",label:nm[1].charAt(0).toUpperCase()+nm[1].slice(1)};
+  if(/\b(astronaut|spaceman|cosmonaut)\b/.test(t))
+    return {id:"astronaut",label:"Astronaut"};
+  if(/superhero|super hero/.test(t))
+    return {id:"superhero",label:"Superhero"};
+  if(/\b(cat|dog|rabbit|bunny|bear|fox|panda|elephant|lion|tiger|deer|wolf|penguin|owl)\b/.test(t))
+    return {id:"animal",label:"Animal"};
+  return null;
+}
+function subjectTypeFor(t){
+  var c=characterTypeFor(t);
+  if(c)return c;
+  for(var i=0;i<TYPES.length;i++){
+    if(TYPES[i].id==="scene")continue;
+    for(var j=0;j<TYPES[i].keys.length;j++){
+      if(t.indexOf(TYPES[i].keys[j])>-1)return TYPES[i];
+    }
+  }
+  return null;
+}
+function isKnownScenePrompt(t){
+  return /robot and|robot girl|little girl|glowing flower|aura robot|cinematic scene|battle scene|megacity|titan|dinosaur|throne|villain|orbital|castle|medieval|train|locomotive|horse|stallion|knight meadow|flower field|colonnade|sunken|temple statue|dark ai|holographic ai|ruined futuristic city|flying vehicles|space station|stone giant/.test(t);
+}
+function composeInfo(prompt){
+  var t=" "+String(prompt||"").toLowerCase()+" ";
+  if(isKnownScenePrompt(t))return null;
+  if(/desert eagle/.test(t))t=t.replace(/desert eagle/g,"pistol");
+  var place=null;
+  for(var i=0;i<PLACES.length;i++){
+    if(PLACES[i].re.test(t)){place=PLACES[i];break;}
+  }
+  if(!place)return null;
+  var subject=subjectTypeFor(t);
+  if(!subject&&!place.landscape)return null;
+  /* a lone tree/building named by its place word is not a composition */
+  if(subject&&subject.id==="tree"&&place.id!=="forest"&&!/\btree\b/.test(t))subject=null;
+  if(!subject&&!place.landscape)return null;
+  return {
+    subjectId:subject?subject.id:null,
+    subjectLabel:subject?subject.label:null,
+    placeId:place.id,placeLabel:place.label,
+    label:subject?(subject.label+" "+place.prep+" "+place.label)
+                 :(place.label+" Landscape")
+  };
+}
 function parsePrompt(text){
   var t=" "+text.toLowerCase()+" ";
-  var type=null;
-  /* Character routing with word boundaries, so "japanese girl" and
-     "woman" never fall through to the crystal artifact. Scene prompts
-     (robot + girl, little girl, glowing flower) still route to scenes. */
-  var isScenePrompt=/robot and|robot girl|little girl|glowing flower|aura robot|cinematic scene|megacity|titan|dinosaur|throne|orbital|castle|train|horse|knight meadow|flower field/.test(t);
-  if(!isScenePrompt){
-    if(/\b(girl|woman|lady|female|princess|queen|actress|sister|mother|daughter|heroine)\b/.test(t))
-      type={id:"female",label:"Female Character"};
-    else if(/\b(boy|man|male|gentleman|prince|king|actor|brother|father|son)\b/.test(t))
-      type={id:"male",label:"Male Character"};
-    else if(/\b(astronaut|spaceman|cosmonaut)\b/.test(t))
-      type={id:"astronaut",label:"Astronaut"};
-    else if(/superhero|super hero/.test(t))
-      type={id:"superhero",label:"Superhero"};
-    else if(/\b(cat|dog|rabbit|bunny|bear|fox|panda|elephant|lion|tiger|deer|wolf|penguin|owl)\b/.test(t))
-      type={id:"animal",label:"Animal"};
-  }
-  if(type){
-    var c0=[],f0=[];
-    Object.keys(COLOR_WORDS).forEach(function(w){
-      var idx=t.indexOf(w);if(idx>-1)f0.push({w:w,idx:idx,c:COLOR_WORDS[w]});
-    });
-    f0.sort(function(a,b){return a.idx-b.idx});
-    f0.forEach(function(f){if(c0.indexOf(f.c)<0)c0.push(f.c)});
-    return {type:type,colors:c0,camo:false,neon:/neon|cyberpunk|glow/.test(t),
-      desert:false,arctic:false,futuristic:/futuristic|sci-?fi|future|space/.test(t)};
-  }
-  for(var i=0;i<TYPES.length;i++){
-    for(var j=0;j<TYPES[i].keys.length;j++){
-      if(t.indexOf(TYPES[i].keys[j])>-1){type=TYPES[i];break;}
-    }
-    if(type)break;
-  }
   var colors=[],found=[];
   Object.keys(COLOR_WORDS).forEach(function(w){
     var idx=t.indexOf(w);
@@ -1290,14 +1572,31 @@ function parsePrompt(text){
   });
   found.sort(function(a,b){return a.idx-b.idx});
   found.forEach(function(f){if(colors.indexOf(f.c)<0)colors.push(f.c)});
-  return {
-    type:type, colors:colors,
+  var base={
+    colors:colors,
     camo:/camo|army|military green/.test(t),
     neon:/neon|cyberpunk|glow/.test(t),
     desert:/desert|sand|tan\b/.test(t),
     arctic:/arctic|snow|ice|winter/.test(t),
     futuristic:/futuristic|sci-?fi|future|space/.test(t)
   };
+  var compose=composeInfo(text);
+  if(compose){
+    base.type={id:"scene",label:compose.label};
+    base.compose=compose;
+    return base;
+  }
+  var type=null;
+  if(!isKnownScenePrompt(t))type=characterTypeFor(t);
+  if(!type){
+    var sceneType=TYPES[0];
+    for(var j=0;j<sceneType.keys.length;j++){
+      if(t.indexOf(sceneType.keys[j])>-1){type=sceneType;break;}
+    }
+  }
+  if(!type)type=subjectTypeFor(t);
+  base.type=type;
+  return base;
 }
 
 /* ================= Adaptive Triangle Intelligence =================
@@ -1323,6 +1622,7 @@ var ADAPTIVE_BASE={
   female:{budget:160000,category:"Character",floor:80000,cap:220000},
   male:{budget:160000,category:"Character",floor:80000,cap:220000},
   agent:{budget:170000,category:"Character",floor:80000,cap:220000},
+  ninja:{budget:185000,category:"Character",floor:90000,cap:220000},
   astronaut:{budget:190000,category:"Character",floor:90000,cap:220000},
   superhero:{budget:210000,category:"Character",floor:100000,cap:220000},
   robot:{budget:200000,category:"Character / creature",floor:100000,cap:320000},
@@ -1419,7 +1719,7 @@ function buildGeometryReport(cur,processed,baseTris,materials){
     (processed.parts>=40?4:0)-(cur.budget/Math.max(1,baseTris)>8?6:0)));
   var materialScore=clampScore(Math.min(82,52+Math.min(22,processed.entries.length*1.15)+roleCount*2));
   var animationBase=cur.typeId==="scene"?74:
-    (["female","male","agent","astronaut","superhero"].indexOf(cur.typeId)>-1?60:
+    (["female","male","agent","ninja","astronaut","superhero"].indexOf(cur.typeId)>-1?66:
     (cur.typeId==="animal"?58:(cur.typeId==="robot"?62:
     (["car","motorcycle","hypercar","racecar"].indexOf(cur.typeId)>-1?38:30))));
   if(/\b(waving|dancing|jumping|fight|gallop|running|pose|smile|expression)\b/i.test(cur.prompt))
@@ -1456,7 +1756,7 @@ function buildGeometryReport(cur,processed,baseTris,materials){
     format:"GLB / OBJ / PNG / WebM",scale:"Approximate metres",
     dimensions:dims.map(function(n){return n.toFixed(2);}).join(" × ")+" m",
     rigged:cur.typeId==="scene"?"No — camera and animatic motion":
-      (["female","male","agent","astronaut","superhero","animal","robot"].indexOf(cur.typeId)>-1?
+      (["female","male","agent","ninja","astronaut","superhero","animal","robot"].indexOf(cur.typeId)>-1?
         "No — pose and expression states only":"No"),
     uvTextures:"No UV map · material colours only",
     seed:cur.seed
@@ -1559,7 +1859,7 @@ function makePalette(parsed,style,rng){
     motorcycle:[0xc21725,0x171a20],camera:[0x23262c,0xd92b2b],hypercar:[0x8a8f98,0xd92b2b],
     racecar:[0xd92b2b,0x171a20],turret:[0x9aa0a8,0xf26419],
     knife:[0x2a2e36,0xd92b2b],building:[0x3b465c,0xffb300],tree:[0x2e7d43,0x7a4a21],scene:[0x4d8f3a,0xd92b2b],
-    artifact:[0x7c3aed,0x22d3ee],female:[0xd92b2b,0xf2c40d],male:[0x2563eb,0x171a20],
+    artifact:[0x7c3aed,0x22d3ee],ninja:[0x14161c,0xd92b2b],female:[0xd92b2b,0xf2c40d],male:[0x2563eb,0x171a20],
     astronaut:[0xe8ecf2,0xf26419],superhero:[0x2563eb,0xd92b2b],animal:[0xf26419,0xffffff]};
   var d=defaults[parsed.type?parsed.type.id:"artifact"]||defaults.artifact;
   primary=parsed.colors.length?parsed.colors[0]:d[0];
@@ -2843,6 +3143,12 @@ function stepDebris(dt){
    and export with the triangle budget. */
 function parseScene(prompt){
   var t=" "+prompt.toLowerCase()+" ";
+  var compose=composeInfo(prompt);
+  if(compose){
+    return {env:compose.placeId,kind:"compose",compose:compose,pose:"fight",
+      emotion:"hope",charPose:"reach",hasTitan:false,hasDino:false,hasWarrior:false,
+      titanColor:0x4d8f3a,warriorColor:0xa83226,dinoColor:0x5c6b4a};
+  }
   function colorBefore(words,fallback){
     for(var i=0;i<words.length;i++){
       var re=new RegExp("(red|green|blue|black|white|gold|golden|purple|orange|grey|gray|brown|silver)\\s+(?:\\w+\\s+)?"+words[i]);
@@ -4466,6 +4772,7 @@ function buildScene(g,M,P,rng){
   if(sc.kind==="cliff")return buildCliffScene(g,M,P,rng);
   if(sc.kind==="assembly")return buildAssemblyScene(g,M,P,rng);
   if(sc.kind==="darkai")return buildDarkAiScene(g,M,P,rng);
+  if(sc.kind==="compose")return buildComposeScene(g,M,P,rng);
   buildEnvironment(g,sc.env,M,rng);
   if(sc.hasTitan){
     var titan=new THREE.Group();
@@ -4498,6 +4805,499 @@ function buildScene(g,M,P,rng){
   return "Scene: "+who.join(" vs ")+" · "+envLabel;
 }
 
+
+/* ================= Ninja + composed subject/place scenes =================
+   Professional form workflow: primary forms (silhouette) -> secondary
+   forms (components) -> tertiary detail (straps, folds, buckles, seams).
+   Sculpted sphere/capsule/tube forms, bevelled edges, PBR cloth/leather/
+   metal/skin materials — no raw box figure, no T-pose. */
+function buildNinja(g,M,P,rng){
+  /* black outfit by default — scene palettes must not recolour the ninja;
+     only an explicit colour word in the prompt changes the suit */
+  var suitColor=0x14161c,accentColor=0xd92b2b;
+  var cm=String(CURRENT_PROMPT||"").toLowerCase()
+    .match(/\b(red|crimson|blue|white|purple|green|gold|golden|silver|grey|gray)\s+(ninja|shinobi|samurai|warrior|outfit)\b/);
+  if(cm&&COLOR_WORDS[cm[1]]!==undefined)suitColor=COLOR_WORDS[cm[1]];
+  var suit=mat(suitColor,"paint",{roughness:0.88,metalness:0.02});        /* fabric */
+  var suitD=mat(shade(suitColor,0.55),"paint",{roughness:0.92,metalness:0.02});
+  var suitL=mat(shade(suitColor,2.1),"paint",{roughness:0.85,metalness:0.02});
+  var accent=mat(accentColor,"paint",{roughness:0.72,metalness:0.03});
+  var accentD=mat(shade(accentColor,0.65),"paint",{roughness:0.78});
+  var leather=mat(0x3a2a1c,"wood",{roughness:0.82,metalness:0.02});
+  var gold=mat(0xd4af37,"metal",{roughness:0.32,metalness:0.9});
+  var steel=mat(0xd7dee8,"metal",{roughness:0.18,metalness:0.96});
+  var skin=mat(0xe8b48c,"skin",{roughness:0.62,metalness:0});
+  var darkEye=mat(0x14100c,"paint",{roughness:0.35});
+
+  /* ---- primary forms: pelvis, leaning torso, head (action lunge) ---- */
+  muscle(g,0,0.92,0,0.27,1.12,0.88,0.92,suitD);                 /* pelvis */
+  limb(g,[0,0.94,0.02],[0.01,1.24,0.13],0.205,suit);            /* abdomen */
+  muscle(g,0.01,1.33,0.15,0.30,1.18,1.02,0.84,suit);            /* chest */
+  muscle(g,-0.16,1.40,0.30,0.15,1.0,0.9,0.62,suitL);            /* pec L */
+  muscle(g,0.18,1.40,0.30,0.15,1.0,0.9,0.62,suitL);             /* pec R */
+  muscle(g,0,1.16,-0.16,0.24,1.15,0.95,0.7,suitD);              /* back */
+  limb(g,[0.02,1.50,0.18],[0.03,1.60,0.24],0.085,suitD);        /* neck wrap */
+
+  /* ---- legs: front leg bent forward, back leg extended ---- */
+  var legs=[
+    {hip:[0.16,0.90,0.02],knee:[0.37,0.55,0.35],ankle:[0.35,0.11,0.50],foot:[0.35,0.05,0.60],rz:0},
+    {hip:[-0.16,0.90,-0.02],knee:[-0.39,0.43,-0.19],ankle:[-0.45,0.11,-0.53],foot:[-0.45,0.05,-0.63],rz:0}
+  ];
+  legs.forEach(function(L){
+    limb(g,L.hip,L.knee,0.125,suit);                            /* thigh */
+    muscle(g,(L.hip[0]+L.knee[0])/2,(L.hip[1]+L.knee[1])/2+0.03,(L.hip[2]+L.knee[2])/2,
+      0.155,0.95,1.25,0.95,suit);                               /* thigh muscle */
+    sph(g,0.105,suitD,L.knee[0],L.knee[1],L.knee[2]);           /* knee */
+    limb(g,L.knee,L.ankle,0.092,suitD);                         /* shin wrap */
+    muscle(g,(L.knee[0]+L.ankle[0])/2,(L.knee[1]+L.ankle[1])/2+0.05,(L.knee[2]+L.ankle[2])/2-0.03,
+      0.11,0.9,1.2,0.9,suit);                                   /* calf */
+    /* tertiary: wrap bands + cloth fold ridges */
+    for(var b=0;b<3;b++){
+      var f=0.25+b*0.28;
+      var bx=L.knee[0]+(L.ankle[0]-L.knee[0])*f;
+      var by=L.knee[1]+(L.ankle[1]-L.knee[1])*f;
+      var bz=L.knee[2]+(L.ankle[2]-L.knee[2])*f;
+      var band=tor(g,0.098,0.020,b===1?accentD:suitL,bx,by,bz,Math.PI/2.25,0,L.ankle[0]>0?-0.25:0.35);
+      band.scale.set(1,1,0.9);
+    }
+    for(var fd=0;fd<3;fd++){
+      var fx=L.hip[0]+(L.knee[0]-L.hip[0])*(0.3+fd*0.22);
+      var fy=L.hip[1]+(L.knee[1]-L.hip[1])*(0.3+fd*0.22);
+      var fz=L.hip[2]+(L.knee[2]-L.hip[2])*(0.3+fd*0.22);
+      tor(g,0.132,0.016,suitD,fx,fy,fz,Math.PI/2.4,0,L.ankle[0]>0?-0.4:0.45);
+    }
+    /* tabi boot: rounded, split toe */
+    rbox(g,0.125,0.085,0.30,0.035,suitD,L.foot[0],L.foot[1],L.foot[2]);
+    box(g,0.016,0.05,0.10,darkEye,L.foot[0],0.055,L.foot[2]+0.12);
+    box(g,0.135,0.03,0.31,leather,L.foot[0],0.016,L.foot[2]);  /* sole */
+    tor(g,0.085,0.022,accentD,L.ankle[0],0.16,L.ankle[2],Math.PI/2,0,0); /* ankle tie */
+  });
+  /* gi skirt panels over hips */
+  for(var sp=0;sp<5;sp++){
+    var sa=(sp/4-0.5)*1.9;
+    var panel=rbox(g,0.20,0.34,0.035,0.015,sp%2?suitD:suit,
+      Math.sin(sa)*0.27,0.80,Math.cos(sa)*0.24,0.22,-sa,Math.sin(sa)*0.18);
+    panel.castShadow=true;
+  }
+
+  /* ---- arms: sword arm forward, balance arm back ---- */
+  var arms=[
+    {sh:[0.30,1.42,0.15],el:[0.54,1.10,0.36],hand:[0.51,0.82,0.59]},
+    {sh:[-0.30,1.42,0.11],el:[-0.57,1.18,-0.13],hand:[-0.64,0.94,-0.36]}
+  ];
+  arms.forEach(function(A,ai){
+    muscle(g,A.sh[0],A.sh[1],A.sh[2],0.145,1,1,1,suit);         /* deltoid */
+    /* layered shoulder guard (secondary + tertiary trim) */
+    var guard=sph(g,0.175,suitD,A.sh[0]*1.08,A.sh[1]+0.055,A.sh[2],1.05,0.62,1.05);
+    tor(g,0.168,0.018,accent,A.sh[0]*1.08,A.sh[1]+0.02,A.sh[2],Math.PI/2,0,0);
+    limb(g,A.sh,A.el,0.098,suit);                               /* upper arm */
+    muscle(g,(A.sh[0]+A.el[0])/2,(A.sh[1]+A.el[1])/2+0.03,(A.sh[2]+A.el[2])/2,
+      0.115,1.05,0.95,0.95,suit);                               /* bicep */
+    sph(g,0.082,suitD,A.el[0],A.el[1],A.el[2]);                 /* elbow */
+    limb(g,A.el,A.hand,0.082,suitD);                            /* forearm guard */
+    for(var wb=0;wb<3;wb++){
+      var wf=0.22+wb*0.3;
+      tor(g,0.088,0.016,wb===1?gold:suitL,
+        A.el[0]+(A.hand[0]-A.el[0])*wf,A.el[1]+(A.hand[1]-A.el[1])*wf,
+        A.el[2]+(A.hand[2]-A.el[2])*wf,Math.PI/2.3,0,ai===0?-0.5:0.55);
+    }
+    sph(g,0.075,skin,A.hand[0],A.hand[1],A.hand[2],0.85,1.1,0.85); /* hand */
+    if(ai===1){ /* open balance hand fingers */
+      for(var fg=0;fg<4;fg++)
+        cap(g,0.016,0.055,skin,A.hand[0]-0.03+fg*0.022,A.hand[1]-0.085,A.hand[2]-0.03,
+          0.5,0,(fg-1.5)*0.18);
+    }
+  });
+
+  /* ---- torso tertiary: gi wrap, straps, belt, sash ---- */
+  box(g,0.075,0.52,0.028,suitD,-0.10,1.30,0.375,0.12,0,0.62);   /* wrap L */
+  box(g,0.075,0.52,0.028,suitL,0.12,1.30,0.375,0.12,0,-0.62);   /* wrap R */
+  box(g,0.06,0.46,0.024,leather,0.02,1.32,0.395,0.10,0,0.85);   /* chest strap */
+  rbox(g,0.09,0.09,0.03,0.012,gold,0.02,1.32,0.41,0.10,0,0.85); /* buckle */
+  for(var fold=0;fold<4;fold++)
+    box(g,0.34-fold*0.03,0.018,0.02,suitD,0,1.12+fold*0.09,0.345-fold*0.012,
+      0.15,0,(fold%2?1:-1)*0.10);                               /* cloth folds */
+  var belt=tor(g,0.245,0.055,accent,0,1.02,0.05,Math.PI/2.12,0,0);
+  belt.scale.set(1.08,0.92,1);
+  sph(g,0.07,accentD,0.20,1.00,0.24,1.1,0.8,0.8);               /* belt knot */
+  tube(g,[[0.22,0.98,0.24],[0.38,0.78,0.10],[0.34,0.56,-0.14],[0.44,0.40,-0.34]],
+    0.032,accent,false);                                        /* sash tail */
+  tube(g,[[0.18,0.96,0.26],[0.28,0.74,0.30],[0.22,0.52,0.18]],
+    0.026,accentD,false);
+  /* shuriken on belt */
+  var sh=new THREE.Group();sh.position.set(-0.20,1.03,0.26);sh.rotation.set(0.3,0.2,0.4);g.add(sh);
+  cyl(sh,0.035,0.035,0.018,steel,0,0,0,Math.PI/2,0,0,16);
+  for(var sb=0;sb<4;sb++){
+    var blade=cone(sh,0.030,0.11,steel,Math.cos(sb*Math.PI/2)*0.075,Math.sin(sb*Math.PI/2)*0.075,0,
+      0,0,sb*Math.PI/2-Math.PI/2);
+    blade.scale.z=0.32;
+  }
+  /* kunai pouch on thigh */
+  rbox(g,0.09,0.20,0.06,0.02,leather,0.50,0.72,0.28,0.2,0.3,-0.25);
+  cyl(g,0.014,0.014,0.10,steel,0.50,0.86,0.28,0.2,0,-0.25,10);
+  tor(g,0.028,0.008,steel,0.48,0.92,0.27,0.4,0.3,0);
+
+  /* ---- head: hood, mask, eye slit, headband ---- */
+  var hx=0.03,hy=1.72,hz=0.27;
+  sph(g,0.175,suit,hx,hy+0.02,hz-0.03,0.96,1.08,1.0);           /* hood */
+  cone(g,0.11,0.30,suitD,hx,hy+0.10,hz-0.20,1.15,0,0);          /* hood peak back */
+  sph(g,0.145,skin,hx,hy-0.015,hz+0.045,0.92,1.02,0.92);        /* face */
+  var mask=sph(g,0.150,suitD,hx,hy-0.085,hz+0.055,0.98,0.78,0.95); /* face mask */
+  box(g,0.20,0.035,0.03,suitL,hx,hy-0.045,hz+0.175,0.25,0,0);   /* mask seam */
+  for(var mf=0;mf<3;mf++)
+    box(g,0.16-mf*0.02,0.014,0.018,suit,hx,hy-0.10-mf*0.045,hz+0.185-mf*0.012,0.3,0,0);
+  box(g,0.235,0.075,0.05,skin,hx,hy+0.045,hz+0.145,0.08,0,0);   /* eye band */
+  [-1,1].forEach(function(sd){
+    sph(g,0.026,darkEye,hx+sd*0.058,hy+0.045,hz+0.175,1.25,0.72,0.5); /* eyes */
+    box(g,0.075,0.016,0.014,darkEye,hx+sd*0.058,hy+0.095,hz+0.168,0,0,sd*-0.38); /* fierce brows */
+  });
+  var band=tor(g,0.172,0.034,accent,hx,hy+0.115,hz-0.015,Math.PI/2.18,0,0.06);
+  band.scale.set(1,1.02,1);
+  rbox(g,0.085,0.055,0.022,0.008,steel,hx,hy+0.125,hz+0.165,0.12,0,0); /* forehead plate */
+  sph(g,0.018,gold,hx,hy+0.125,hz+0.182);
+  tube(g,[[hx-0.15,hy+0.10,hz-0.10],[hx-0.34,hy+0.02,hz-0.34],[hx-0.42,hy-0.22,hz-0.55]],
+    0.028,accent,false);                                        /* headband tail L */
+  tube(g,[[hx-0.13,hy+0.08,hz-0.13],[hx-0.26,hy-0.10,hz-0.42],[hx-0.30,hy-0.34,hz-0.62]],
+    0.024,accentD,false);                                       /* headband tail R */
+  /* scarf wrap at neck */
+  tor(g,0.135,0.045,suitD,hx,hy-0.20,hz-0.02,Math.PI/2.15,0,0);
+  tube(g,[[hx-0.10,hy-0.22,hz-0.12],[hx-0.30,hy-0.42,hz-0.38],[hx-0.36,hy-0.70,hz-0.58]],
+    0.040,suitD,false);
+
+  /* ---- katana in right hand: blade, guard, wrapped handle ---- */
+  var hand=[0.51,0.82,0.59];
+  beam(g,[0.44,0.90,0.46],hand,0.045,0.045,leather);            /* handle */
+  for(var hw=0;hw<4;hw++){
+    var hf=hw/3;
+    tor(g,0.034,0.009,accent,0.44+(hand[0]-0.44)*hf,0.90+(hand[1]-0.90)*hf,
+      0.46+(hand[2]-0.46)*hf,1.05,0,-0.45);
+  }
+  cyl(g,0.075,0.075,0.018,gold,0.53,0.80,0.63,1.05,0,-0.45,24); /* tsuba guard */
+  beam(g,[0.54,0.79,0.65],[1.02,0.42,1.18],0.058,0.013,steel);  /* blade */
+  beam(g,[0.55,0.765,0.66],[1.02,0.40,1.18],0.020,0.015,
+    mat(0xf2f6fb,"metal",{roughness:0.10,metalness:0.98}));     /* cutting edge */
+  var tip=cone(g,0.032,0.16,steel,1.06,0.39,1.23,1.05,0,-0.72);
+  tip.scale.z=0.30;
+  /* ---- katana scabbard across the back ---- */
+  beam(g,[-0.30,1.78,-0.24],[-0.14,1.52,-0.31],0.045,0.045,leather); /* handle */
+  cyl(g,0.07,0.07,0.018,gold,-0.13,1.50,-0.32,0.55,0,0.55,24);
+  beam(g,[-0.12,1.48,-0.32],[0.38,0.94,-0.36],0.062,0.05,
+    mat(0x1c1a20,"paint",{roughness:0.38,metalness:0.25}));     /* lacquered scabbard */
+  sph(g,0.045,gold,0.40,0.92,-0.36,1,0.8,0.8);                  /* scabbard cap */
+  tor(g,0.05,0.012,accent,0.05,1.28,-0.35,0.5,0,0.8);           /* sageo cord */
+  return "Ninja — black hooded outfit, face mask, red sash and headband, katana in hand + scabbard on back, action lunge pose";
+}
+
+/* ---- place environment helpers ---- */
+function placePine(g,x,y,z,h,M,rng,snowy){
+  var trunk=mat(0x4a3524,"wood",{roughness:0.95});
+  var leaf=mat(snowy?0x2c5a44:0x2e6b3a,"paint",{roughness:0.9,flatShading:true});
+  var leafD=mat(snowy?0x21483a:0x24562e,"paint",{roughness:0.92,flatShading:true});
+  cyl(g,0.09,0.16,h*0.34,trunk,x,y+h*0.17,z,0,0,(rng()-0.5)*0.06,9);
+  for(var i=0;i<4;i++){
+    var r=h*(0.30-i*0.055),cy=y+h*(0.36+i*0.17);
+    cone(g,r,h*0.34,i%2?leafD:leaf,x,cy,z,0,rng()*3,0);
+    if(snowy)cone(g,r*0.62,h*0.13,mat(0xeef4f8,"paint",{roughness:0.85,flatShading:true}),
+      x,cy+h*0.13,z,0,rng()*3,0);
+  }
+}
+function placePalm(g,x,y,z,h,M,rng){
+  var trunk=mat(0x7a5c3a,"wood",{roughness:0.92});
+  var leaf=mat(0x2e8a4a,"paint",{roughness:0.88,flatShading:true});
+  var lean=(rng()-0.5)*0.5;
+  link(g,[x,y,z],[x+lean*h*0.45,y+h*0.6,z],0.13,trunk);
+  link(g,[x+lean*h*0.45,y+h*0.6,z],[x+lean*h,y+h,z],0.09,trunk);
+  for(var f=0;f<8;f++){
+    var fa=f/8*Math.PI*2+rng()*0.4;
+    var frond=cone(g,0.30,h*0.44,leaf,
+      x+lean*h+Math.cos(fa)*h*0.20,y+h+0.22,z+Math.sin(fa)*h*0.20,
+      Math.sin(fa)*1.85,0,-Math.cos(fa)*1.85);
+    frond.scale.set(1,1,0.26);
+  }
+  sph(g,0.15,M.brown,x+lean*h+0.16,y+h-0.14,z+0.10);
+  sph(g,0.13,M.brown,x+lean*h-0.13,y+h-0.18,z-0.09);
+}
+function placeRock(g,x,y,z,r,M,rng,col){
+  var rock=mat(col||0x6e6a62,"paint",{roughness:0.96,flatShading:true});
+  var m=add(g,new THREE.DodecahedronGeometry(r,1),rock,x,y,z,rng()*0.7,rng()*Math.PI,rng()*0.7);
+  m.scale.set(1+rng()*0.5,0.72+rng()*0.3,1+rng()*0.4);
+  return m;
+}
+function backdropPeak(g,x,z,h,r,M,rng){
+  var rock=mat(0x5f6a72,"paint",{roughness:0.97,flatShading:true});
+  var rockD=mat(0x454f58,"paint",{roughness:0.97,flatShading:true});
+  cyl(g,r*0.20,r,h*0.70,rockD,x,h*0.35-0.2,z,0,rng()*3,0,7);
+  cyl(g,r*0.07,r*0.40,h*0.44,rock,x+r*0.06,h*0.76-0.2,z,0,rng()*3,0,7);
+  cone(g,r*0.24,h*0.30,mat(0xf2f6fa,"paint",{roughness:0.82,flatShading:true}),
+    x+r*0.06,h*0.93-0.2,z,0,rng()*3,0);
+  for(var i=0;i<9;i++){
+    var a=rng()*Math.PI*2,rr=r*(0.35+rng()*0.55);
+    var rib=placeRock(g,x+Math.cos(a)*rr,h*(0.16+rng()*0.5),z+Math.sin(a)*rr,
+      r*(0.13+rng()*0.14),M,rng,i%2?0x4a545e:0x646e76);
+    rib.scale.y=1.8+rng();
+  }
+  for(var j=0;j<4;j++){
+    var patch=sph(g,r*0.20,mat(0xeef4f8,"paint",{roughness:0.85,flatShading:true}),
+      x+(rng()-0.5)*r*0.7,h*(0.55+rng()*0.3),z+(rng()-0.5)*r*0.7,1.3,0.28,1);
+    patch.castShadow=false;
+  }
+}
+function buildPlaceEnvironment(g,place,M,rng){
+  var i,a,r,x,z;
+  if(place==="desert"||place==="city"){
+    buildEnvironment(g,place,M,rng);
+    return {x:0,y:0.02,z:0.6,label:place==="desert"?"desert dunes · mesas · cacti":"city street · lit buildings"};
+  }
+  if(place==="mountain"){
+    var valley=mat(0x4a5c46,"paint",{roughness:0.97});
+    cyl(g,15,15.7,0.4,valley,0,-0.2,-2,0,0,0,56);
+    var rock=mat(0x646c74,"paint",{roughness:0.97,flatShading:true});
+    var rockD=mat(0x4e565e,"paint",{roughness:0.97,flatShading:true});
+    var rockL=mat(0x7d868e,"paint",{roughness:0.95,flatShading:true});
+    var snow=mat(0xf2f6fa,"paint",{roughness:0.82,flatShading:true});
+    /* main peak: stacked irregular rock forms, snow plateau on top */
+    cyl(g,2.5,5.6,2.7,rockD,0,1.15,-1.6,0,0.4,0,9);
+    cyl(g,1.55,3.1,2.3,rock,0.12,3.35,-1.6,0,1.1,0,8);
+    cyl(g,1.30,1.95,1.25,rockL,-0.05,4.85,-1.6,0,0.2,0,8);
+    cyl(g,1.52,1.72,0.34,snow,0,5.58,-1.6,0,0,0,26);            /* snowy plateau */
+    cyl(g,1.10,1.52,0.30,snow,0,5.82,-1.95,0,0,0,22);           /* snow crest behind */
+    for(i=0;i<14;i++){ /* snow patches + rock outcrops on slopes */
+      a=rng()*Math.PI*2;r=1.9+rng()*2.6;
+      var py=5.3-r*0.95;
+      var patch=sph(g,0.42+rng()*0.5,snow,Math.cos(a)*r,py,-1.6+Math.sin(a)*r,1.25,0.30,1);
+      patch.castShadow=false;
+      if(i%2===0)placeRock(g,Math.cos(a)*(r+0.7),py-0.55,-1.6+Math.sin(a)*(r+0.7),
+        0.4+rng()*0.55,M,rng,0x59626a);
+    }
+    for(i=0;i<9;i++){ /* plateau edge rocks, centre kept clear */
+      a=i/9*Math.PI*2+0.35;
+      if(Math.sin(a)>0.55)continue;
+      placeRock(g,Math.cos(a)*1.55,5.72,-1.6+Math.sin(a)*1.45,0.20+rng()*0.20,M,rng,0x6a737c);
+    }
+    for(i=0;i<26;i++){ /* rock ribs + outcrops break the smooth cone silhouette */
+      a=rng()*Math.PI*2;
+      var rr2=1.5+rng()*3.4;
+      var ry=5.55-rr2*1.02;
+      var rib=placeRock(g,Math.cos(a)*rr2,ry,-1.6+Math.sin(a)*rr2,
+        0.34+rng()*0.5,M,rng,i%3?0x525b63:0x6b747c);
+      rib.scale.y=1.7+rng()*1.1;
+      rib.rotation.z=Math.cos(a)*0.5;
+      rib.rotation.x=-Math.sin(a)*0.5;
+    }
+    for(i=0;i<5;i++){ /* strata bands */
+      var sy2=1.1+i*0.95,sr=4.9-i*0.78;
+      var strata=cyl(g,sr,sr+0.22,0.20,i%2?rockD:rockL,0,sy2,-1.6,0,rng()*3,0,9);
+      strata.scale.z=0.92;
+    }
+    backdropPeak(g,-8.2,-8.5,9.0,3.6,M,rng);
+    backdropPeak(g,7.6,-9.5,10.5,4.1,M,rng);
+    backdropPeak(g,-12.5,-3.5,6.8,3.0,M,rng);
+    backdropPeak(g,12.5,-4.5,7.6,3.3,M,rng);
+    backdropPeak(g,0.5,-14,11.5,4.6,M,rng);
+    for(i=0;i<22;i++){ /* pines on the lower slopes and valley */
+      a=rng()*Math.PI*2;r=5.6+rng()*7.5;
+      x=Math.cos(a)*r;z=-1.6+Math.sin(a)*r;
+      if(z>4.5)continue;
+      placePine(g,x,0,z,1.7+rng()*1.7,M,rng,rng()>0.45);
+    }
+    placePine(g,-3.4,1.15,1.8,2.1,M,rng,true);
+    placePine(g,3.7,0.95,1.2,1.8,M,rng,true);
+    for(i=0;i<5;i++){ /* drifting clouds */
+      var cx=-9+i*4.6+rng()*1.5,cy=7.6+rng()*1.8,cz=-7-rng()*4;
+      var cloud=mat(0xffffff,"paint",{roughness:1,transparent:true,opacity:0.92});
+      sph(g,0.95,cloud,cx,cy,cz,1.45,0.62,1).castShadow=false;
+      sph(g,0.72,cloud,cx+0.95,cy+0.22,cz+0.25,1.3,0.66,1).castShadow=false;
+      sph(g,0.62,cloud,cx-0.95,cy+0.14,cz-0.2,1.25,0.6,1).castShadow=false;
+      sph(g,0.55,cloud,cx+0.25,cy+0.42,cz-0.15,1.2,0.7,1).castShadow=false;
+      sph(g,0.48,cloud,cx-0.4,cy-0.22,cz+0.3,1.35,0.55,1).castShadow=false;
+    }
+    return {x:0,y:5.76,z:-1.25,label:"rocky mountain · snow peak · pines · clouds · fog"};
+  }
+  if(place==="beach"||place==="island"){
+    var water=mat(0x1d7a9e,"glass",{roughness:0.16,metalness:0.25,transparent:true,opacity:0.88});
+    var sand=mat(0xe6cf9e,"paint",{roughness:0.97});
+    if(place==="island"){
+      cyl(g,16,16.6,0.35,water,0,-0.16,-2,0,0,0,56);
+      cyl(g,6.8,7.6,0.55,sand,0,0.02,0,0,0,0,48);
+      var foam=tor(g,7.15,0.16,mat(0xffffff,"paint",{roughness:0.7,transparent:true,opacity:0.8}),
+        0,0.10,0,Math.PI/2,0,0);
+      foam.scale.set(1,1,0.35);
+      placePalm(g,-3.6,0.28,-1.8,3.6,M,rng);
+      placePalm(g,3.9,0.28,-2.4,4.1,M,rng);
+      placePalm(g,-4.6,0.28,1.6,2.9,M,rng);
+      placeRock(g,3.2,0.35,2.4,0.65,M,rng,0x8a8478);
+      placeRock(g,-2.8,0.30,3.1,0.5,M,rng,0x8a8478);
+      backdropPeak(g,-13,-13,5.5,3.2,M,rng);
+      return {x:0,y:0.30,z:0.7,label:"tropical island · palms · turquoise water"};
+    }
+    cyl(g,15,15.7,0.4,sand,0,-0.18,2.5,0,0,0,56);
+    var ocean=box(g,34,0.22,15,water,0,0.02,-9.5);
+    ocean.castShadow=false;
+    for(i=0;i<4;i++){
+      var wave=box(g,26-i*3,0.07,0.34,mat(0xffffff,"paint",{roughness:0.6,transparent:true,opacity:0.75}),
+        (rng()-0.5)*2,0.15,-2.6-i*1.7);
+      wave.castShadow=false;
+    }
+    placePalm(g,-5.2,0,1.4,4.2,M,rng);
+    placePalm(g,5.6,0,0.6,3.7,M,rng);
+    placePalm(g,-7.4,0,-1.2,3.2,M,rng);
+    placeRock(g,4.3,0.28,3.4,0.7,M,rng,0x8a8478);
+    placeRock(g,-4.0,0.24,4.2,0.55,M,rng,0x8a8478);
+    /* beach umbrella */
+    cyl(g,0.035,0.035,2.3,M.woodDark,2.9,1.15,2.6,0,0,0.16,10);
+    cone(g,1.45,0.5,mat(0xd92b2b,"paint",{roughness:0.8}),2.72,2.35,2.6,0,0,0.16);
+    cone(g,1.45,0.5,mat(0xffffff,"paint",{roughness:0.8}),2.72,2.36,2.6,0,Math.PI/4,0.16)
+      .scale.set(0.55,1,1);
+    for(i=0;i<16;i++)
+      sph(g,0.07+rng()*0.06,mat([0xffffff,0xf2b8c8,0xf2c40d][i%3],"paint",{roughness:0.7}),
+        (rng()-0.5)*11,0.06,1+rng()*5,1,0.55,1);
+    return {x:0,y:0.03,z:1.6,label:"sandy beach · ocean waves · palm trees"};
+  }
+  if(place==="forest"){
+    cyl(g,15,15.7,0.4,mat(0x3d5c2e,"paint",{roughness:0.97}),0,-0.2,-1,0,0,0,56);
+    cyl(g,3.4,3.9,0.16,mat(0x5c4a34,"paint",{roughness:0.98}),0,-0.02,0.4,0,0,0,40);
+    for(i=0;i<30;i++){
+      a=i/30*Math.PI*2+rng()*0.25;r=5.2+rng()*7.5;
+      x=Math.cos(a)*r;z=-1+Math.sin(a)*r;
+      if(z>5.5)continue;
+      if(rng()>0.45)placePine(g,x,0,z,3.2+rng()*2.6,M,rng,false);
+      else{
+        cyl(g,0.16,0.30,1.9,M.woodDark,x,0.95,z,0,0,(rng()-0.5)*0.1,9);
+        for(var fo=0;fo<3;fo++){
+          var blob=add(g,new THREE.IcosahedronGeometry(1.15-fo*0.18,1),
+            mat([0x2e6b2e,0x3f8a35,0x57a83e][fo],"paint",{roughness:0.9,flatShading:true}),
+            x+(rng()-0.5)*0.9,2.5+fo*0.75,z+(rng()-0.5)*0.9,rng(),rng()*3,rng());
+          blob.scale.y=0.82;
+        }
+      }
+    }
+    placePine(g,-3.9,0,2.6,4.4,M,rng,false);
+    placePine(g,4.2,0,2.2,3.9,M,rng,false);
+    for(i=0;i<90;i++){
+      a=rng()*Math.PI*2;r=2.2+rng()*10;
+      cone(g,0.08+rng()*0.07,0.4+rng()*0.45,mat(i%2?0x3f8a35:0x2e6b2e,"paint",{roughness:0.9}),
+        Math.cos(a)*r,0.2,-1+Math.sin(a)*r,(rng()-0.5)*0.4,0,(rng()-0.5)*0.4);
+    }
+    for(i=0;i<10;i++){a=rng()*Math.PI*2;r=3.6+rng()*8;
+      placeRock(g,Math.cos(a)*r,0.22,-1+Math.sin(a)*r,0.35+rng()*0.6,M,rng,0x6e6a60);}
+    return {x:0,y:0.07,z:0.5,label:"pine forest · clearing · god rays"};
+  }
+  if(place==="lake"){
+    var lakeWater=mat(0x1d6a8e,"glass",{roughness:0.15,metalness:0.25,transparent:true,opacity:0.9});
+    cyl(g,16,16.6,0.35,lakeWater,0,-0.16,-3,0,0,0,56);
+    cyl(g,15,15.7,0.3,mat(0x4a6e3a,"paint",{roughness:0.97}),0,-0.34,6.5,0,0,0,48);
+    backdropPeak(g,-9,-12,8.5,4.0,M,rng);
+    backdropPeak(g,8,-13,9.5,4.4,M,rng);
+    backdropPeak(g,0,-15,10.5,4.8,M,rng);
+    for(i=0;i<16;i++){
+      a=Math.PI*(0.95+rng()*1.1);r=8.5+rng()*4;
+      placePine(g,Math.cos(a)*r,0,-3+Math.sin(a)*r*0.7,2.6+rng()*2,M,rng,false);
+    }
+    /* wooden dock the subject stands on */
+    for(i=0;i<7;i++)
+      box(g,1.9,0.12,0.52,M.wood,0,0.30,3.6-i*0.56);
+    [-0.85,0.85].forEach(function(px){
+      cyl(g,0.09,0.09,0.85,M.woodDark,px,0.02,3.4,0,0,0,10);
+      cyl(g,0.09,0.09,0.85,M.woodDark,px,0.02,0.6,0,0,0,10);
+    });
+    placeRock(g,-3.4,0.15,3.8,0.8,M,rng,0x6e6a60);
+    placeRock(g,3.8,0.12,4.4,0.65,M,rng,0x6e6a60);
+    return {x:0,y:0.37,z:1.7,label:"mountain lake · wooden dock · snow peaks"};
+  }
+  if(place==="rooftop"){
+    var slab=mat(0x3c4148,"paint",{roughness:0.95});
+    box(g,12,0.6,12,slab,0,0.3,0);
+    box(g,12.4,0.5,0.4,slab,0,0.85,-6);box(g,12.4,0.5,0.4,slab,0,0.85,6);
+    box(g,0.4,0.5,12.4,slab,-6,0.85,0);box(g,0.4,0.5,12.4,slab,6,0.85,0);
+    cyl(g,1.05,1.15,2.0,M.wood,-4.2,1.6,-3.8,0,0,0,18);          /* water tank */
+    cone(g,1.3,0.8,M.woodDark,-4.2,3.0,-3.8);
+    rbox(g,1.7,1.0,1.2,0.06,M.metalDark,4.3,1.1,-3.6);           /* AC unit */
+    cyl(g,0.42,0.42,0.08,M.dark,4.3,1.64,-3.6,0,0,0,24);
+    cyl(g,0.03,0.05,3.6,M.metalDark,5.2,2.4,-5.2,0,0,0.05,8);    /* antenna */
+    sph(g,0.09,M.glow,5.38,4.22,-5.2);
+    for(i=0;i<8;i++)sph(g,0.09,M.glowWarm,-5.25+i*1.5,1.28,-5.95); /* parapet lights */
+    var wallM=[mat(0x2c3442,"paint",{roughness:0.92}),mat(0x3a3444,"paint",{roughness:0.92}),
+      mat(0x24303c,"paint",{roughness:0.92})];
+    for(i=0;i<16;i++){ /* skyline backdrop */
+      var bx=-17+i*2.25+rng()*0.8,bh=4.5+rng()*7.5,bz=-12.5-rng()*4;
+      if(Math.abs(bx)<4)bh*=0.55;
+      rbox(g,2.0,bh,2.0,0.04,wallM[i%3],bx,bh/2-0.4,bz);
+      for(var wr=0;wr<Math.floor(bh/0.95);wr++)for(var wc=0;wc<3;wc++){
+        if(rng()>0.55)continue;
+        box(g,0.30,0.42,0.05,rng()>0.35?M.glowWarm:M.glass,
+          bx-0.6+wc*0.6,0.7+wr*0.95,bz+1.03);
+      }
+    }
+    return {x:0,y:0.61,z:0.8,label:"city rooftop · water tank · skyline at dusk"};
+  }
+  if(place==="valley"){
+    cyl(g,15,15.7,0.4,mat(0x4a7a34,"paint",{roughness:0.97}),0,-0.2,-1,0,0,0,56);
+    var river=mat(0x2e8ab8,"glass",{roughness:0.16,metalness:0.2,transparent:true,opacity:0.9});
+    for(i=0;i<7;i++){
+      var seg=box(g,3.4,0.10,1.7,river,-8+i*2.7,0.03,-3.4+Math.sin(i*1.1)*1.3,0,Math.cos(i*1.1)*0.35,0);
+      seg.castShadow=false;
+    }
+    backdropPeak(g,-9.5,-11,8.0,4.2,M,rng);
+    backdropPeak(g,9,-12,9.0,4.6,M,rng);
+    backdropPeak(g,-1,-14.5,10.5,5.0,M,rng);
+    for(i=0;i<20;i++){
+      a=rng()*Math.PI*2;r=5.5+rng()*8;
+      x=Math.cos(a)*r;z=-1+Math.sin(a)*r;
+      if(z>5||Math.abs(z+3.4)<1.6)continue;
+      placePine(g,x,0,z,2.0+rng()*1.8,M,rng,false);
+    }
+    var flowerM=[0xe84a7a,0xf2c40d,0xffffff,0x9b5de5].map(function(c){
+      return mat(c,"paint",{roughness:0.7});});
+    for(i=0;i<130;i++){
+      a=rng()*Math.PI*2;r=1.6+Math.sqrt(rng())*11;
+      x=Math.cos(a)*r;z=-1+Math.sin(a)*r;
+      cone(g,0.07,0.36,mat(0x3f8a35,"paint",{roughness:0.9}),x,0.18,z,(rng()-0.5)*0.4,0,(rng()-0.5)*0.4);
+      if(i%2===0)sph(g,0.085,flowerM[i%4],x,0.42,z,1,0.8,1).castShadow=false;
+    }
+    return {x:0,y:0.02,z:1.4,label:"green valley · river · snow mountains · wildflowers"};
+  }
+  /* snow */
+  cyl(g,15,15.7,0.4,mat(0xe8f0f6,"paint",{roughness:0.9}),0,-0.2,-1,0,0,0,56);
+  backdropPeak(g,-9,-11,8.5,4.2,M,rng);
+  backdropPeak(g,8.5,-12,9.5,4.6,M,rng);
+  backdropPeak(g,0,-14.5,11,5.0,M,rng);
+  for(i=0;i<24;i++){
+    a=i/24*Math.PI*2+rng()*0.25;r=5.4+rng()*7.5;
+    x=Math.cos(a)*r;z=-1+Math.sin(a)*r;
+    if(z>5.5)continue;
+    placePine(g,x,0,z,2.6+rng()*2.2,M,rng,true);
+  }
+  for(i=0;i<10;i++){a=rng()*Math.PI*2;r=3.2+rng()*8;
+    placeRock(g,Math.cos(a)*r,0.24,-1+Math.sin(a)*r,0.4+rng()*0.6,M,rng,0xb8c8d4);}
+  return {x:0,y:0.02,z:0.8,label:"snowfield · snowy pines · ice rocks · peaks"};
+}
+function buildComposeScene(g,M,P,rng){
+  var info=composeInfo(CURRENT_PROMPT);
+  if(!info)return buildEnvironment(g,"jungle",M,rng),"Scene";
+  var spot=buildPlaceEnvironment(g,info.placeId,M,rng);
+  if(!info.subjectId)return "Scene: "+info.label+" · "+spot.label;
+  var sub=new THREE.Group();
+  var vehicle=["car","hypercar","racecar","motorcycle"].indexOf(info.subjectId)>-1;
+  sub.rotation.y=vehicle?0.5:(info.subjectId==="ninja"?-0.14:0.12);
+  g.add(sub);
+  var note=BUILDERS[info.subjectId](sub,M,P,rng)||"";
+  sub.updateMatrixWorld(true);
+  var bb=new THREE.Box3().setFromObject(sub);
+  var size=bb.getSize(new THREE.Vector3());
+  var targetH={female:1.9,male:1.9,ninja:2.75,agent:1.95,astronaut:1.95,
+    superhero:2.0,animal:1.35,robot:2.1}[info.subjectId]||1.7;
+  var scale=targetH/Math.max(0.01,size.y);
+  if(vehicle)scale=Math.min(3.6/Math.max(0.01,size.x),1.7/Math.max(0.01,size.y));
+  scale=Math.min(scale,3.4/Math.max(0.01,size.x),3.4/Math.max(0.01,size.z));
+  sub.scale.setScalar(scale);
+  sub.updateMatrixWorld(true);
+  bb=new THREE.Box3().setFromObject(sub);
+  var ctr=bb.getCenter(new THREE.Vector3());
+  sub.position.x+=spot.x-ctr.x;
+  sub.position.z+=spot.z-ctr.z;
+  sub.position.y+=spot.y-bb.min.y;
+  return "Scene: "+info.label+" · "+spot.label+" · "+note;
+}
 
 /* ================= Character generation =================
    girl/woman/lady -> female character, boy/man -> male character.
@@ -4923,7 +5723,7 @@ function buildAnimal(g,M,P,rng){
 }
 
 var BUILDERS={
-  agent:buildAgent, rifle:function(g,M,P,r){return buildRifle(g,M,P,r,"rifle")},
+  agent:buildAgent, ninja:buildNinja, rifle:function(g,M,P,r){return buildRifle(g,M,P,r,"rifle")},
   sniper:function(g,M,P,r){return buildRifle(g,M,P,r,"sniper")},
   pistol:buildPistol, car:buildCar, hypercar:buildHypercar, racecar:buildRacecar,
   motorcycle:buildMotorcycle, camera:buildCamera, turret:buildTurret,
@@ -5165,7 +5965,7 @@ async function processToTarget(base,target,onProgress){
    rescale density once (sqrt law) and rebuild. Subdivision does the rest. */
 async function buildForTarget(typeId,parsed,prompt,seed,target,onStep){
   var density=Math.sqrt(target/100000);
-  if(onStep)onStep("Forging the shape — scaling density…");
+  if(onStep)onStep("Forms — secondary components and structure…");
   await nextFrame();
   var base=buildBase(typeId,parsed,prompt,seed,density);
   var ratio=target/Math.max(1,base.tris);
@@ -5175,7 +5975,7 @@ async function buildForTarget(typeId,parsed,prompt,seed,target,onStep){
     density2=Math.max(0.1,Math.min(7,density2));
     var sg1=densityToSegGree(density),sg2=densityToSegGree(density2);
     if(sg1.seg!==sg2.seg||Math.abs(sg1.gree-sg2.gree)>0.05){
-      if(onStep)onStep("Measuring triangles and adjusting density…");
+      if(onStep)onStep("Topology refinement — measuring triangles, adjusting density…");
       await nextFrame();
       var base2=buildBase(typeId,parsed,prompt,seed,density2);
       disposeGroup(base.group);
@@ -5235,6 +6035,9 @@ function initGL(){
   scene.add(key);
   var rim=new THREE.DirectionalLight(0x66ccff,1.1);rim.position.set(-5,3,-4);scene.add(rim);
   var warm=new THREE.PointLight(0xff8a3c,12,14);warm.position.set(-2.5,1.2,2.5);scene.add(warm);
+  /* look-dev fill: soft green-gold bounce so shadows keep detail */
+  var fill=new THREE.DirectionalLight(0xd8f2c8,0.55);fill.position.set(-3,2.5,5);scene.add(fill);
+  var goldRim=new THREE.DirectionalLight(0xd4af37,0.7);goldRim.position.set(5,3,-5);scene.add(goldRim);
   /* ground + pedestal */
   groundMat=new THREE.MeshStandardMaterial({color:0x0d1119,roughness:0.95,metalness:0});
   var ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),groundMat);
@@ -5248,6 +6051,22 @@ function initGL(){
   ringMat=new THREE.MeshStandardMaterial({color:0x1a0e00,emissive:0xff6a00,emissiveIntensity:1.6,roughness:0.4});
   var ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,0.016,10,72),ringMat);
   ring.rotation.x=Math.PI/2;ring.position.y=0.002;pedestal.add(ring);
+  /* soft contact shadow under the model (look-dev polish) */
+  try{
+    var sc=document.createElement("canvas");sc.width=sc.height=256;
+    var sctx=sc.getContext("2d");
+    var sgrad=sctx.createRadialGradient(128,128,10,128,128,126);
+    sgrad.addColorStop(0,"rgba(0,0,0,0.55)");
+    sgrad.addColorStop(0.55,"rgba(0,0,0,0.28)");
+    sgrad.addColorStop(1,"rgba(0,0,0,0)");
+    sctx.fillStyle=sgrad;sctx.fillRect(0,0,256,256);
+    var contact=new THREE.Mesh(new THREE.PlaneGeometry(2.9,2.9),
+      new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),
+        transparent:true,depthWrite:false}));
+    contact.rotation.x=-Math.PI/2;contact.position.y=0.006;
+    contact.renderOrder=2;
+    pedestal.add(contact);
+  }catch(e){}
   resize();
   window.addEventListener("resize",resize);
   var fpsFrames=0,fpsLast=performance.now();
@@ -5351,8 +6170,12 @@ function resize(){
 function fitCamera(obj,isScene){
   if(isScene){
     var dist=camera.aspect<0.8?19.5:13.8;
-    camera.position.set(dist*0.52,5.6,dist*0.86);
-    controls.target.set(0,2.35,0);
+    var bb=new THREE.Box3().setFromObject(obj);
+    var hgt=bb.max.y-bb.min.y;
+    var ty=2.35;
+    if(hgt>6.4){ty=hgt*0.52;dist*=Math.min(1.18,hgt/7.2);}
+    camera.position.set(dist*0.50,ty+2.7,dist*0.84);
+    controls.target.set(0,ty,0);
     camera.near=0.1;camera.far=220;
     camera.updateProjectionMatrix();
     return;
@@ -5492,6 +6315,11 @@ function modelStats(obj){
 }
 function setProgress(frac,stepText){
   var prog=$("progress");prog.classList.add("show");
+  var stage=frac<0.16?0:(frac<0.42?1:(frac<0.9?2:3));
+  var row=$("stageRow");
+  if(row)Array.prototype.forEach.call(row.children,function(el,i){
+    el.className=i<stage?"done":(i===stage?"on":"");
+  });
   if(stepText)$("progressStep").textContent=stepText;
   var pct=Math.max(0,Math.min(100,Math.round(frac*100)));
   $("progressFill").style.width=pct+"%";
@@ -5540,12 +6368,12 @@ async function generate(opts){
   updateBudgetUI();
   var previewTarget=previewTargetFor(target);
   state.generating=true;setBusy(true);
-  setProgress(0.03,"Understanding your prompt — "+(state.budgetMode==="manual"?"manual":"Auto")+" budget "+fmtIN(target)+" triangles for "+decision.category+"…");
+  setProgress(0.03,"Blockout — primary forms and silhouette. Understanding your prompt — "+(state.budgetMode==="manual"?"manual":"Auto")+" budget "+fmtIN(target)+" triangles for "+decision.category+"…");
   try{
     var base=await buildForTarget(typeId,parsed,prompt,seed,previewTarget,function(step){
       setProgress(0.10,step);
     });
-    setProgress(0.18,"Merging and subdividing parts ("+fmtIN(previewTarget)+" preview triangles)…");
+    setProgress(0.18,"Detail — tertiary forms, bevels and seams. Merging and subdividing parts ("+fmtIN(previewTarget)+" preview triangles)…");
     var processed=await processToTarget(base,previewTarget,function(frac){
       setProgress(0.18+frac*0.74);
     });
@@ -5590,7 +6418,7 @@ async function generate(opts){
     $("statTris").textContent=fmtIN(processed.tris);
     $("statSeed").textContent=seed;
     fitCamera(modelRoot,isScene);
-    setProgress(0.97,"Applying colour and finish…");
+    setProgress(0.97,"Look-dev — PBR materials, studio lighting and contact shadow…");
     renderer.shadowMap.needsUpdate=true;
     if(!state.softwareGL)renderer.render(scene,camera);
     hideProgress();
@@ -5942,7 +6770,19 @@ var ENV_FX={
   rooftop:{top:0x2c3a6e,horizon:0xf2a65a,bottom:0x2c2a3a,fog:0xc89878,fogNear:20,fogFar:62,
     sun:0xffc890,ray:0xffd9a8,dust:0xf2c8a8},
   ruined:{top:0x1c2a44,horizon:0x8aa4b4,bottom:0x22282e,fog:0x6e8090,fogNear:13,fogFar:50,
-    sun:0xcfe0ea,ray:0x9fd8d8,dust:0xa8c8c8}
+    sun:0xcfe0ea,ray:0x9fd8d8,dust:0xa8c8c8},
+  mountain:{top:0x2e5ea8,horizon:0xd8e8f2,bottom:0x3a4a52,fog:0xc8dce8,fogNear:20,fogFar:64,
+    sun:0xfff2cf,ray:0xffedb8,dust:0xe8f0f4},
+  beach:{top:0x2e7ac8,horizon:0xf2e2b8,bottom:0x2e7a8a,fog:0xd8e8dc,fogNear:24,fogFar:68,
+    sun:0xfff0c8,ray:0xffe6a8,dust:0xf2e2b8},
+  island:{top:0x2e7ac8,horizon:0xd8f0e2,bottom:0x1e6a7a,fog:0xc8e4dc,fogNear:24,fogFar:68,
+    sun:0xfff0c8,ray:0xffe6a8,dust:0xf2e2b8},
+  lake:{top:0x3a6eae,horizon:0xf2d8a8,bottom:0x2e4a3a,fog:0xd8e0cc,fogNear:22,fogFar:62,
+    sun:0xffe2b0,ray:0xffdfae,dust:0xe4c98e},
+  forest:{top:0x2e6fb8,horizon:0xcfe8d8,bottom:0x2c4a26,fog:0xbfe0cc,fogNear:18,fogFar:56,
+    sun:0xfff2cf,ray:0xffedb8,dust:0xd8c49a},
+  snow:{top:0x4a7ab8,horizon:0xe8f0f6,bottom:0x8aa4b4,fog:0xdce8f0,fogNear:16,fogFar:54,
+    sun:0xfff2dc,ray:0xffffff,dust:0xffffff}
 };
 function dustSprite(){
   var c=document.createElement("canvas");c.width=c.height=64;
@@ -6348,6 +7188,7 @@ function parseSlots(prompt){
   else if(/astronaut/.test(t))subject="Astronaut";
   else if(/superhero/.test(t))subject="Superhero";
   else if(/\b(cat|dog|rabbit|panda|elephant|fox|bear)\b/.test(t))subject="Animal";
+  if(/\b(ninja|shinobi|samurai)\b/.test(t))subject="Ninja";
   if(/titan/.test(t)&&/dinosaur/.test(t))subject="Titan vs Dinosaur";
   else if(/train/.test(t))subject="Vintage Train + Girl";
   else if(/horse/.test(t))subject="Horse";
@@ -6366,7 +7207,9 @@ function parseSlots(prompt){
   [["jungle","Jungle"],["flower field|field","Flower Field"],["valley","Green Valley"],
    ["throne room","Throne Room"],["megacity|city","City"],["castle","Castle"],
    ["orbital|space","Orbit"],["desert","Desert"],["flood|colonnade","Flooded Colonnade"],
-   ["sunken","Sunken City"],["temple","Temple"],["meadow","Meadow"],["cliff","Cliff"]]
+   ["sunken","Sunken City"],["temple","Temple"],["meadow","Meadow"],["cliff","Cliff"],
+   ["forest","Forest"],["lake","Lake"],["rooftop","Rooftop"],["island","Island"],
+   ["beach","Beach"],["mountain|peak","Mountain"]]
    .forEach(function(pair){if(new RegExp(pair[0]).test(t))setting=pair[1];});
   var lighting="Auto";
   if(/golden hour|sunset|dramatic sky/.test(t))lighting="Golden Hour";
@@ -7950,8 +8793,77 @@ function buildWorkspaceUI(){
   renderWorkspace();
 }
 
+
+/* Real 3D-rendered gallery thumbnails: each preset is actually built at
+   low density and rendered offscreen in colour. Lazy + queued by the UI
+   script so the main viewport is never blocked. */
+var thumbRenderer=null;
+function renderPresetThumb(prompt,rotY,mode){
+  try{
+    if(typeof THREE==="undefined"||state.generating||state.exporting)return "";
+    var parsed=parsePrompt(prompt);
+    if(!parsed.type)return "";
+    if(!thumbRenderer){
+      thumbRenderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+      thumbRenderer.setSize(384,255,false);
+      thumbRenderer.toneMapping=THREE.ACESFilmicToneMapping;
+      thumbRenderer.toneMappingExposure=1.12;
+      if(THREE.SRGBColorSpace!==undefined)
+        thumbRenderer.outputColorSpace=THREE.SRGBColorSpace;
+    }
+    var base=buildBase(parsed.type.id,parsed,prompt,4821,0.22);
+    var tScene=new THREE.Scene();
+    var bg=0x0d1712;
+    if(parsed.type.id==="scene"){
+      var fx=ENV_FX[parseScene(prompt).env];
+      if(fx)bg=fx.top;
+    }
+    tScene.background=new THREE.Color(bg);
+    try{
+      var pm=new THREE.PMREMGenerator(thumbRenderer);
+      tScene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+    }catch(e){}
+    tScene.add(new THREE.HemisphereLight(0xcfe4ff,0x2a2018,0.85));
+    var tKey=new THREE.DirectionalLight(0xffffff,2.3);tKey.position.set(5,8,6);tScene.add(tKey);
+    var tRim=new THREE.DirectionalLight(0x9fe8b0,1.0);tRim.position.set(-6,4,-6);tScene.add(tRim);
+    if(rotY)base.group.rotation.y=rotY;
+    if(mode==="wire"){
+      var wire=new THREE.MeshBasicMaterial({color:0x9fe8b0,wireframe:true,
+        transparent:true,opacity:0.55});
+      base.group.traverse(function(o){if(o.isMesh)o.material=wire;});
+      tScene.background=new THREE.Color(0x0a100c);
+    }
+    tScene.add(base.group);
+    var cam=new THREE.PerspectiveCamera(42,384/255,0.05,240);
+    if(parsed.type.id==="scene"){
+      var bb=new THREE.Box3().setFromObject(base.group);
+      var hgt=bb.max.y-bb.min.y;
+      var ty=hgt>6.4?hgt*0.52:2.1;
+      var dist=hgt>6.4?15.5*Math.min(1.15,hgt/7.2):14.5;
+      cam.position.set(dist*0.50,ty+3.4,dist*0.86);
+      cam.lookAt(0,ty,0);
+    }else{
+      var bb2=new THREE.Box3().setFromObject(base.group);
+      var size=bb2.getSize(new THREE.Vector3());
+      var ctr=bb2.getCenter(new THREE.Vector3());
+      var maxDim=Math.max(size.x,size.y,size.z,0.4);
+      var fit=maxDim/(2*Math.tan(THREE.MathUtils.degToRad(21)));
+      var d=Math.max(fit,fit/1.5)*1.28;
+      var dir=new THREE.Vector3(0.85,0.48,1.25).normalize();
+      cam.position.copy(ctr).add(dir.multiplyScalar(d));
+      cam.lookAt(ctr);
+    }
+    thumbRenderer.render(tScene,cam);
+    var url=thumbRenderer.domElement.toDataURL("image/png");
+    disposeGroup(base.group);
+    return url;
+  }catch(e){return "";}
+}
+
 /* ================= UI wiring ================= */
 var PRESETS=[
+ {label:"Ninja on a Mountain",prompt:"A ninja on a mountain",desc:"Composed scene: black hooded ninja with mask, red sash and katana in an action lunge on a snowy rocky peak, pines, clouds and fog.",hue:"linear-gradient(135deg,#12202e,#2e5a7a 55%,#0c141c)",icon:'<path d="M3 20 10 6l4 7 2.5-4L21 20z"/><circle cx="15.5" cy="5" r="2"/>'},
+ {label:"Girl on a Beach",prompt:"a japanese girl wearing red dress on a beach",desc:"Composed scene: the red-dress character standing on sand with ocean waves, palm trees and a beach umbrella.",hue:"linear-gradient(135deg,#3a2a1c,#b87a38 55%,#14384a)",icon:'<circle cx="12" cy="5" r="2.6"/><path d="M12 8l-3.5 9h7zM2 20c3-2 6 1 10 0s7-2 10 0"/>'},
  {label:"Japanese Girl — Red Dress",prompt:"A japanese girl wearing red dress, long black hair, smiling, standing",desc:"Stylised female character: red dress with skirt flare, long black hair, detailed face, heels. Change the colour, hairstyle, outfit or pose in the prompt.",hue:"linear-gradient(135deg,#3a0f1c,#8a1e38 55%,#1c0a12)",icon:'<circle cx="12" cy="5" r="2.6"/><path d="M12 8l-3.5 9h7zM9 21l1.5-4M15 21l-1.5-4M8.5 11l-2 2M15.5 11l2-2"/>'},
  {label:"Astronaut",prompt:"astronaut in white suit with gold visor waving",desc:"White EVA suit, gold visor, life-support backpack and chest controls.",hue:"linear-gradient(135deg,#101826,#2c4a6e 55%,#0a1018)",icon:'<circle cx="12" cy="8" r="4.5"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M9 8h6"/>'},
  {label:"Superhero",prompt:"original superhero with red cape, heroic pose",desc:"Original caped hero with a glowing chest emblem and raised fist.",hue:"linear-gradient(135deg,#141c3a,#2c4a9e 55%,#3a0f14)",icon:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'},
@@ -8022,7 +8934,7 @@ function buildSegs(){
 function buildChipsAndGallery(){
   var chips=$("chips"),gal=$("galleryGrid");
   PRESETS.forEach(function(p,pi){
-    if(pi<16){
+    if(pi<6){
     var chip=document.createElement("button");
     chip.type="button";chip.className="chip";chip.textContent=p.label;
     chip.addEventListener("click",function(){
@@ -8034,6 +8946,11 @@ function buildChipsAndGallery(){
     var thumb=document.createElement("div");thumb.className="gthumb";
     thumb.style.background=p.hue;
     thumb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#ffb27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p.icon+"</svg>";
+    var timg=document.createElement("img");
+    timg.className="gthumb-img";timg.alt=p.label+" — rendered 3D preview";
+    timg.style.display="none";
+    thumb.appendChild(timg);
+    card.setAttribute("data-prompt",p.prompt);
     var body=document.createElement("div");body.className="gbody";
     var h=document.createElement("h4");h.textContent=p.label;
     var d=document.createElement("p");d.textContent=p.desc;
@@ -8041,7 +8958,7 @@ function buildChipsAndGallery(){
     var btn=document.createElement("button");btn.type="button";btn.textContent="Create this model";
     btn.addEventListener("click",function(){
       $("prompt").value=p.prompt;
-      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+      window.scrollTo({top:0,behavior:"smooth"});
       generate();
     });
     body.appendChild(h);body.appendChild(d);body.appendChild(pr);body.appendChild(btn);
@@ -8310,9 +9227,444 @@ function init(){
 window.Forge3D={state:state,planSubdivision:planSubdivision,parseScene:parseScene,
   buildDirectorPlan:buildDirectorPlan,classifyDirectorPrompt:classifyDirectorPrompt,directorState:directorState,
   estGlbBytes:estGlbBytes,estRamBytes:estRamBytes,setBudget:setBudget,setBudgetMode:setBudgetMode,
-  parsePrompt:parsePrompt,adaptiveBudgetFor:adaptiveBudgetFor,buildGeometryReport:buildGeometryReport,generate:generate};
+  parsePrompt:parsePrompt,composeInfo:composeInfo,renderPresetThumb:renderPresetThumb,adaptiveBudgetFor:adaptiveBudgetFor,buildGeometryReport:buildGeometryReport,generate:generate};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* Tabbed workspace: ONE section at a time (Generate / Scenes / Movie /
+   Director / Library). Hero prompt + live viewport stay above the tabs. */
+function activateTab(tab,scroll){
+  document.querySelectorAll(".tab-panel").forEach(function(p){
+    p.classList.toggle("on",p.getAttribute("data-panel")===tab);
+  });
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    var on=b.getAttribute("data-tab")===tab;
+    b.classList.toggle("on",on);
+    if(b.getAttribute("role")==="tab")b.setAttribute("aria-selected",on?"true":"false");
+  });
+  if(scroll){
+    var bar=document.querySelector(".tabbar");
+    if(bar)bar.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  if(tab==="scenes")queueThumbs();
+  if(tab==="library"){
+    var hg=document.getElementById("histGrid");
+    var he=document.getElementById("histEmpty");
+    if(hg&&he)he.style.display=hg.children.length?"none":"block";
+  }
+}
+document.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){
+    activateTab(b.getAttribute("data-tab"),b.closest(".nav")!==null);
+  });
+});
+/* legacy anchors route to the right tab */
+var ANCHOR_TAB={studio:"generate",top:"generate",gallery:"scenes",movie:"movie",
+  director:"director",workspace:"director",system:"library",pricing:"library",faq:"library"};
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var id=a.getAttribute("href").slice(1);
+  if(!ANCHOR_TAB[id])return;
+  e.preventDefault();
+  activateTab(ANCHOR_TAB[id],false);
+  requestAnimationFrame(function(){
+    if(id==="studio"||id==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}
+    var el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+/* playback buttons bring the hero viewport into view */
+["playMovieBtn","directorPlayBtn","wsPreviewShot","benchmarkBtn"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+/* settings: tidy collapsible groups instead of a wall of buttons */
+(function(){
+  var card=document.getElementById("optionsCard");
+  if(!card)return;
+  card.querySelectorAll(".opt-group").forEach(function(group){
+    var label=group.querySelector(".flabel");
+    var title=label?label.textContent.trim():"Settings";
+    var details=document.createElement("details");
+    details.className="setting-group";
+    if(/Render mode|Adaptive Triangle/.test(title))details.open=true;
+    var summary=document.createElement("summary");
+    summary.textContent=title;
+    var body=document.createElement("div");
+    body.className="setting-body";
+    if(label)label.remove();
+    while(group.firstChild)body.appendChild(group.firstChild);
+    details.appendChild(summary);
+    details.appendChild(body);
+    group.replaceWith(details);
+  });
+})();
+/* gallery thumbnails: real 3D renders, lazy and one at a time */
+var thumbQueue=[],thumbBusy=false,thumbSeen={},thumbIO=null;
+function queueThumbs(){
+  var cards=document.querySelectorAll(".gcard[data-prompt]");
+  if(!("IntersectionObserver" in window)){
+    cards.forEach(function(card){
+      var prompt=card.getAttribute("data-prompt");
+      if(thumbSeen[prompt])return;
+      thumbSeen[prompt]=true;thumbQueue.push(card);
+    });
+    pumpThumbs();return;
+  }
+  if(!thumbIO){
+    thumbIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var card=en.target;
+        thumbIO.unobserve(card);
+        var prompt=card.getAttribute("data-prompt");
+        if(thumbSeen[prompt])return;
+        thumbSeen[prompt]=true;
+        thumbQueue.push(card);
+        pumpThumbs();
+      });
+    },{rootMargin:"240px"});
+  }
+  cards.forEach(function(card){
+    if(!thumbSeen[card.getAttribute("data-prompt")])thumbIO.observe(card);
+  });
+}
+function pumpThumbs(){
+  if(thumbBusy)return;
+  var card=thumbQueue.shift();
+  if(!card)return;
+  thumbBusy=true;
+  setTimeout(function(){
+    try{
+      if(window.Forge3D&&window.Forge3D.state.generating){
+        thumbQueue.unshift(card);
+        thumbBusy=false;
+        setTimeout(pumpThumbs,700);
+        return;
+      }
+      var url=window.Forge3D?window.Forge3D.renderPresetThumb(card.getAttribute("data-prompt")):"";
+      if(url){
+        var img=card.querySelector(".gthumb-img");
+        var svg=card.querySelector(".gthumb svg");
+        if(img){img.src=url;img.style.display="block";}
+        if(svg)svg.style.display="none";
+      }
+    }catch(e){}
+    thumbBusy=false;
+    pumpThumbs();
+  },90);
+}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){queueThumbs();io.disconnect();}
+    });
+  },{rootMargin:"300px"});
+  var gal=document.getElementById("galleryGrid");
+  if(gal)io.observe(gal);
+}
+/* animated showcase: gentle scroll parallax on the hero (orbit is in 3D) */
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var heroCopy=document.querySelector(".hero-copy");
+  var heroView=document.getElementById("viewwrap");
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=Math.min(window.scrollY||0,700);
+      if(heroView)heroView.style.transform="translateY("+(y*0.055)+"px)";
+      if(heroCopy)heroCopy.style.transform="translateY("+(y*-0.028)+"px)";
+      ticking=false;
+    });
+  },{passive:true});
+}
+/* picture to 3D: upload -> preview -> draft prompt -> generate */
+(function(){
+  var input=document.getElementById("heroImageInput");
+  var preview=document.getElementById("heroImagePreview");
+  var btn=document.getElementById("heroImageGenerate");
+  var fileName="";
+  if(!input||!btn)return;
+  input.addEventListener("change",function(){
+    var file=input.files&&input.files[0];
+    if(!file)return;
+    fileName=file.name||"reference";
+    try{
+      preview.src=URL.createObjectURL(file);
+      preview.style.display="block";
+    }catch(e){}
+    btn.disabled=false;
+    btn.textContent="Generate from picture";
+  });
+  btn.addEventListener("click",function(){
+    var name=fileName.toLowerCase();
+    var guess=
+      /ninja|samurai/.test(name)?"A ninja on a mountain":
+      /mountain|peak|snow/.test(name)?"A ninja on a mountain":
+      /girl|woman|dress/.test(name)?"a japanese girl wearing red dress on a beach":
+      /robot/.test(name)?"aura robot and little girl on rooftop at sunset, hope emotion, reach pose, cinematic scene":
+      /bike|motorcycle/.test(name)?"red superbike motorcycle, faired sports bike":
+      /car/.test(name)?"black luxury sports car in dark ai megacity, night fog, cinematic scene":
+      /city/.test(name)?"dark ai megacity, giant holographic ai face in sky, armored warrior, cinematic scene":
+      /cat|dog|pet/.test(name)?"a cute orange cat in a forest":
+      /beach|ocean|sea/.test(name)?"a japanese girl wearing red dress on a beach":
+      /forest|jungle|tree/.test(name)?"a robot in a forest":
+      /camera/.test(name)?"black vintage rangefinder camera with detailed lens":
+      "A ninja on a mountain";
+    var prompt=document.getElementById("prompt");
+    prompt.value=guess;
+    prompt.dispatchEvent(new Event("input",{bubbles:true}));
+    window.scrollTo({top:0,behavior:"smooth"});
+    var gen=document.getElementById("generateBtn");
+    if(gen)gen.click();
+  });
+})();
+/* featured cards rotate through real rendered angles on hover/tap */
+(function(){
+  var angles=[0.65,1.3,1.95];
+  function bindHover(card){
+    if(card.dataset.hoverBound)return;
+    card.dataset.hoverBound="1";
+    var cache={},idx=0,timer=null,busy=false;
+    function step(){
+      if(busy||!window.Forge3D||window.Forge3D.state.generating)return;
+      var a=angles[idx%angles.length];idx++;
+      var img=card.querySelector(".gthumb-img");
+      if(!img||img.style.display==="none")return;
+      if(cache[a]){img.src=cache[a];return;}
+      busy=true;
+      setTimeout(function(){
+        var url=window.Forge3D.renderPresetThumb(card.getAttribute("data-prompt"),a);
+        if(url){cache[a]=url;img.src=url;}
+        busy=false;
+      },30);
+    }
+    card.addEventListener("mouseenter",function(){step();timer=setInterval(step,1100);});
+    card.addEventListener("mouseleave",function(){if(timer)clearInterval(timer);timer=null;});
+    card.addEventListener("touchstart",function(){step();},{passive:true});
+  }
+  document.addEventListener("mouseover",function(e){
+    var card=e.target.closest?e.target.closest(".gcard[data-prompt]"):null;
+    if(card)bindHover(card);
+  });
+  document.querySelectorAll(".gcard[data-prompt]").forEach(bindHover);
+  setTimeout(function(){
+    document.querySelectorAll(".gcard[data-prompt]").forEach(bindHover);
+  },1200);
+})();
+/* marketplace: search, category filter, sort, spec cards, detail modal */
+(function initMarket(){
+  var grid=document.getElementById("galleryGrid");
+  if(!grid||!window.Forge3D||!grid.querySelector(".gcard[data-prompt]")){
+    setTimeout(initMarket,400);return;
+  }
+  if(grid.dataset.marketReady)return;
+  grid.dataset.marketReady="1";
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".gcard[data-prompt]"));
+  function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+  function fmt(n){return Math.round(n).toLocaleString("en-IN");}
+  cards.forEach(function(card,idx){
+    var prompt=card.getAttribute("data-prompt");
+    var parsed=window.Forge3D.parsePrompt(prompt);
+    var decision=parsed&&parsed.type?window.Forge3D.adaptiveBudgetFor(parsed,prompt):null;
+    var category=decision?decision.category:"Asset";
+    var tris=decision?decision.budget:100000;
+    var baseQ=category==="Cinematic scene"?84:(category==="Character"?79:
+      (category.indexOf("vehicle")>-1?81:(category==="Creature"?78:74)));
+    var quality=Math.max(68,Math.min(92,baseQ+(hash(prompt)%9)-4));
+    card.dataset.category=category;
+    card.dataset.triangles=tris;
+    card.dataset.quality=quality;
+    card.dataset.index=idx;
+    card.dataset.search=(card.textContent+" "+prompt+" "+category).toLowerCase();
+    var meta=document.createElement("div");
+    meta.className="gmeta";
+    meta.innerHTML="<span>"+category+"</span><span class='gold'>"+fmt(tris)+
+      " tris · Auto</span><span>GLB · OBJ</span><span class='gold'>Quality est. "+
+      quality+"/100</span>";
+    var body=card.querySelector(".gbody");
+    var btn=body?body.querySelector("button"):null;
+    if(body&&btn)body.insertBefore(meta,btn);
+    else if(body)body.appendChild(meta);
+  });
+  var cats=["All"];
+  cards.forEach(function(c){
+    if(cats.indexOf(c.dataset.category)<0)cats.push(c.dataset.category);
+  });
+  var activeCat="All";
+  var catsEl=document.getElementById("marketCats");
+  var searchEl=document.getElementById("marketSearch");
+  var sortEl=document.getElementById("marketSort");
+  var countEl=document.getElementById("marketCount");
+  function apply(){
+    var q=(searchEl&&searchEl.value||"").trim().toLowerCase();
+    var visible=cards.filter(function(c){
+      return (activeCat==="All"||c.dataset.category===activeCat)&&
+        (!q||c.dataset.search.indexOf(q)>-1);
+    });
+    var mode=sortEl?sortEl.value:"newest";
+    visible.sort(function(a,b){
+      if(mode==="triangles")return b.dataset.triangles-a.dataset.triangles;
+      if(mode==="quality")return b.dataset.quality-a.dataset.quality;
+      if(mode==="name")return a.querySelector("h4").textContent
+        .localeCompare(b.querySelector("h4").textContent);
+      return a.dataset.index-b.dataset.index;
+    });
+    cards.forEach(function(c){c.style.display="none";});
+    visible.forEach(function(c){c.style.display="";grid.appendChild(c);});
+    if(countEl)countEl.textContent=visible.length+" of "+cards.length+
+      " assets"+(activeCat!=="All"?" in "+activeCat:"")+
+      (q?" matching “"+q+"”":"")+" · hover a card for its turntable, open it for the spec sheet.";
+    var scenesPanel=document.getElementById("panel-scenes");
+    if(scenesPanel&&scenesPanel.classList.contains("on")&&
+       typeof queueThumbs==="function")queueThumbs();
+  }
+  if(catsEl){
+    cats.forEach(function(cat){
+      var b=document.createElement("button");
+      b.type="button";b.textContent=cat;
+      if(cat==="All")b.className="on";
+      b.addEventListener("click",function(){
+        activeCat=cat;
+        catsEl.querySelectorAll("button").forEach(function(x){
+          x.classList.toggle("on",x===b);
+        });
+        apply();
+      });
+      catsEl.appendChild(b);
+    });
+  }
+  if(searchEl)searchEl.addEventListener("input",apply);
+  if(sortEl)sortEl.addEventListener("change",apply);
+  apply();
+
+  /* detail modal: turntable, wireframe, spec sheet, remix, download */
+  var modal=document.getElementById("assetModal");
+  if(!modal)return;
+  var current=null,turnTimer=null,angle=0,mode="colour",cache={};
+  function renderAngle(){
+    if(!current)return;
+    var key=current.prompt+"|"+angle.toFixed(2)+"|"+mode;
+    var img=document.getElementById("assetImg");
+    if(cache[key]){img.src=cache[key];return;}
+    if(window.Forge3D.state.generating)return;
+    var url=window.Forge3D.renderPresetThumb(current.prompt,angle,
+      mode==="wire"?"wire":null);
+    if(url){cache[key]=url;img.src=url;}
+  }
+  function stopTurn(){
+    if(turnTimer)clearInterval(turnTimer);
+    turnTimer=null;
+    var b=document.getElementById("assetTurntable");
+    if(b)b.textContent="▶ Turntable";
+  }
+  function openAsset(card){
+    var prompt=card.getAttribute("data-prompt");
+    var name=card.querySelector("h4").textContent;
+    var parsed=window.Forge3D.parsePrompt(prompt);
+    var decision=parsed&&parsed.type?
+      window.Forge3D.adaptiveBudgetFor(parsed,prompt):null;
+    current={prompt:prompt,name:name,card:card};
+    angle=0;mode="colour";stopTurn();
+    document.getElementById("assetName").textContent=name;
+    document.getElementById("assetPrompt").textContent=prompt;
+    var tris=decision?decision.budget:100000;
+    document.getElementById("assetBadges").innerHTML=
+      "<span>"+(decision?decision.category:"Asset")+"</span>"+
+      "<span class='gold'>"+fmt(tris)+" triangles · Auto</span>"+
+      "<span>GLB</span><span>OBJ</span><span>PNG</span>"+
+      "<span class='gold'>Quality est. "+card.dataset.quality+"/100</span>"+
+      "<span>FREE</span>";
+    var rows=[
+      ["Category",decision?decision.category:"Asset"],
+      ["Auto triangles",fmt(tris)+" ("+(decision?decision.range:"")+" range)"],
+      ["Manual override","Up to 10,000,000 (1 crore)"],
+      ["LOD plan","LOD0 "+fmt(tris)+" · LOD1 "+fmt(tris/2)+" · LOD2 "+
+        fmt(tris/4)+" · LOD3 "+fmt(tris/10)+" · LOD4 "+fmt(tris/33)],
+      ["Formats","GLB (game-ready) · OBJ · PNG · WebM video"],
+      ["Textures","PBR material colours · no UV map yet"],
+      ["Rigged / animated",parsed&&parsed.type&&parsed.type.id==="scene"?
+        "Camera + animatic motion · Director/Movie ready":
+        "Pose states · auto-rig in Blender/Mixamo"],
+      ["Licence","Original procedural asset · commercial use in your game"],
+      ["Price","Free · unlimited · no login"]
+    ];
+    document.getElementById("assetSpecs").innerHTML=rows.map(function(r){
+      return "<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>";
+    }).join("");
+    var cardImg=card.querySelector(".gthumb-img");
+    var img=document.getElementById("assetImg");
+    img.alt=name+" — rendered 3D preview";
+    if(cardImg&&cardImg.src&&cardImg.style.display!=="none")img.src=cardImg.src;
+    modal.hidden=false;
+    document.body.style.overflow="hidden";
+    setTimeout(renderAngle,60);
+  }
+  function closeAsset(){
+    stopTurn();
+    modal.hidden=true;
+    document.body.style.overflow="";
+  }
+  cards.forEach(function(card){
+    var thumb=card.querySelector(".gthumb");
+    var title=card.querySelector("h4");
+    if(thumb)thumb.addEventListener("click",function(){openAsset(card);});
+    if(title)title.addEventListener("click",function(){openAsset(card);});
+  });
+  document.getElementById("assetClose").addEventListener("click",closeAsset);
+  modal.addEventListener("click",function(e){if(e.target===modal)closeAsset();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!modal.hidden)closeAsset();
+  });
+  document.getElementById("assetTurntable").addEventListener("click",function(){
+    if(turnTimer){stopTurn();return;}
+    this.textContent="■ Stop turntable";
+    turnTimer=setInterval(function(){angle+=0.65;renderAngle();},900);
+    angle+=0.65;renderAngle();
+  });
+  document.getElementById("assetWire").addEventListener("click",function(){
+    mode="wire";renderAngle();
+  });
+  document.getElementById("assetColour").addEventListener("click",function(){
+    mode="colour";renderAngle();
+  });
+  function loadPrompt(focusOnly){
+    if(!current)return;
+    var prompt=document.getElementById("prompt");
+    prompt.value=current.prompt;
+    prompt.dispatchEvent(new Event("input",{bubbles:true}));
+    closeAsset();
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(focusOnly){prompt.focus();prompt.select();}
+  }
+  document.getElementById("assetRemix").addEventListener("click",function(){
+    loadPrompt(true);
+  });
+  document.getElementById("assetGenerate").addEventListener("click",function(){
+    loadPrompt(false);
+    document.getElementById("generateBtn").click();
+  });
+  document.getElementById("assetDownload").addEventListener("click",function(){
+    loadPrompt(false);
+    document.getElementById("generateBtn").click();
+    var tries=0;
+    var wait=setInterval(function(){
+      tries++;
+      if(!window.Forge3D.state.generating||tries>240){
+        clearInterval(wait);
+        if(tries<=240)document.getElementById("dlGlb").click();
+      }
+    },500);
+  });
+})();
+window.ForgeTabs={activate:activateTab};
 })();
 </script>
 </body>
