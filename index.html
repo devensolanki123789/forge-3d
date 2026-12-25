@@ -123,6 +123,39 @@ textarea#storyPrompt:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
 .msg.error{background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.4);color:#fecaca}
 .msg.info{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.32);color:#cffafe}
 .msg.ok{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35);color:#d1fae5}
+/* internet research card + server status */
+.prompt-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.prompt-head .flabel{margin:0}
+.server-pill{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);
+  border:1px solid var(--line);background:rgba(7,12,9,.8);border-radius:99px;padding:6px 11px;white-space:nowrap}
+.server-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8fa38d;margin-right:6px}
+.server-pill.on{color:#a8f5c2;border-color:rgba(46,230,107,.5)}
+.server-pill.on .dot{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.server-pill.off{color:#fde68a;border-color:rgba(212,175,55,.5)}
+.server-pill.off .dot{background:var(--accent2)}
+.research-card{display:none;margin-top:12px;border:1px solid rgba(62,230,196,.35);border-radius:14px;
+  background:linear-gradient(180deg,rgba(10,26,22,.92),rgba(8,16,13,.94));padding:13px 14px;text-align:left}
+.research-card.show{display:block}
+.research-card .rc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;
+  font-weight:900;letter-spacing:.09em;color:var(--cyan);text-transform:uppercase}
+.research-card .rc-head .rc-src{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:700;font-size:12px}
+.research-card .rc-body{display:flex;gap:12px;margin-top:9px;align-items:flex-start}
+.research-card img.rc-thumb{width:74px;height:74px;object-fit:cover;border-radius:11px;flex:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.research-card h4{margin:0 0 4px;font-size:15.5px;font-weight:900;color:var(--text)}
+.research-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.research-card .rc-hint{margin-top:8px;color:var(--faint);font-size:12px;line-height:1.5}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rc-chip{font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(7,12,9,.85);
+  border:1px solid var(--line);border-radius:99px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px}
+.rc-chip b{color:#ffe9a8}
+.rc-chip .swatch{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none}
+.rc-loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px;font-weight:700}
+.rc-spin{width:17px;height:17px;flex:none;border-radius:50%;border:2.5px solid rgba(62,230,196,.25);
+  border-top-color:var(--cyan);animation:rcspin .8s linear infinite}
+@keyframes rcspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rc-spin{animation:none}}
+@media(max-width:640px){.research-card img.rc-thumb{width:58px;height:58px}.server-pill{margin-left:0}}
 
 /* options */
 .opt-group{margin-bottom:16px}
@@ -742,10 +775,318 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
 .asset-actions{display:grid;gap:9px;margin-top:16px}
 @media(max-width:760px){.asset-modal-grid{grid-template-columns:1fr}
   .asset-modal-card{padding:16px}}
+
+/* Action buttons live BELOW the viewport in one compact row —
+   nothing overlays the model any more. */
+.view-col{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%}
+.view-col .viewwrap{flex:1;width:100%;order:0}
+.view-col .view-actions{order:1}
+.view-col .view-hint{order:2}
+.view-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}
+.view-actions .reveal-btn{flex:1.5 1 170px;width:auto;margin:0;min-height:46px;
+  padding:10px 12px;font-size:12.5px;border-radius:12px}
+.view-actions .dl{flex:1 1 104px;min-width:0;min-height:46px;padding:10px 8px;
+  font-size:12.5px;border-radius:12px;letter-spacing:.02em}
+.view-actions .dl.glb{flex:1.4 1 150px}
+.view-hint{font-size:11.5px;color:var(--faint);text-align:center;margin:0}
+@media(max-width:1020px){
+  .hero-grid .view-col{order:4}
+  .view-col .viewwrap{height:52svh;max-height:580px;flex:none}
+}
+@media(max-width:760px){
+  .view-col .viewwrap{height:50svh}
+  .view-actions .reveal-btn{flex:1 1 100%}
+  .view-actions .dl{flex:1 1 40%}
+  .stat-chips span{font-size:10.5px;padding:4px 7px}
+}
+
+/* ================= Forge Studio shell (Tripo-quality, original design) =================
+   Left sidebar nav · top bar · centre viewport · right creation panel ·
+   bottom model strip · mobile bottom nav. Flat neutral dark panels,
+   one lime accent, hairline borders. */
+:root{--bg:#0c0c0e;--bg2:#111114;--panel:#16161a;--panel2:#1c1c21;--line:#26262d;
+  --text:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;--accent:#a3e635;--accent2:#a3e635;
+  --cyan:#a3e635;--green:#a3e635;--radius:14px;--sidebar:224px;--topbar:56px}
+body{background:var(--bg);padding-left:var(--sidebar)}
+::selection{background:rgba(163,230,53,.35)}
+a{color:var(--accent)}
+/* ---- left sidebar ---- */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);z-index:70;
+  display:flex;flex-direction:column;gap:4px;padding:16px 12px;
+  background:#101013;border-right:1px solid var(--line)}
+.sidebar .logo{padding:2px 8px 16px;font-size:16px}
+.sidebar .logo .mark{background:var(--accent);color:#141a05;border-radius:8px}
+.sidebar .logo em{color:var(--accent)}
+.side-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--faint);
+  text-transform:uppercase;padding:10px 10px 6px}
+.side-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  border:none;background:transparent;color:var(--muted);font-weight:600;font-size:14px;
+  padding:10px;border-radius:10px;min-height:44px}
+.side-btn svg{width:19px;height:19px;flex:none}
+.side-btn:hover{color:var(--text);background:var(--panel2)}
+.side-btn.on{color:var(--text);background:#232329}
+.side-btn.on svg{color:var(--accent)}
+.side-spacer{flex:1}
+.side-credits{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}
+.side-credits b{display:flex;align-items:center;gap:8px;font-size:15px}
+.side-credits b svg{width:18px;height:18px;color:var(--accent)}
+.side-credits p{margin:6px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.side-user{display:flex;align-items:center;gap:10px;padding:12px 8px 2px}
+.side-user .avatar{width:32px;height:32px;border-radius:50%;background:#2a2f1a;color:var(--accent);
+  display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.side-user b{display:block;font-size:13.5px}
+.side-user span{font-size:12px;color:var(--faint)}
+/* ---- top bar ---- */
+.nav{height:var(--topbar);padding:0 18px;gap:14px;background:rgba(12,12,14,.92);
+  border-bottom:1px solid var(--line)}
+.nav .logo{display:none}
+.top-tabs{display:none}
+.topbar-title{font-weight:700;font-size:15px;white-space:nowrap}
+.topbar-title span{color:var(--faint);font-weight:600}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.credits-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:var(--panel);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;
+  min-height:40px;color:var(--text)}
+.credits-pill svg{width:16px;height:16px;color:var(--accent)}
+.credits-pill small{color:var(--faint);font-weight:600}
+.icon-btn{width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel);color:var(--muted);display:grid;place-items:center;padding:0}
+.icon-btn:hover{color:var(--text);border-color:#3a3a42}
+.icon-btn svg{width:18px;height:18px}
+.free-badge{display:none}
+/* ---- studio layout: viewport centre, creation panel right ---- */
+.hero{padding:0;background:var(--bg)}
+.hero-grid{max-width:none;margin:0;display:grid;gap:0;
+  grid-template-columns:minmax(0,1fr) 372px;align-items:stretch;
+  min-height:calc(100svh - var(--topbar))}
+.hero-copy{order:2;display:flex;flex-direction:column;justify-content:flex-start;
+  background:#101013;border-left:1px solid var(--line);padding:18px;gap:14px;
+  max-height:calc(100svh - var(--topbar));overflow-y:auto;position:sticky;top:var(--topbar)}
+.hero .kicker,.hero h1,.hero-sub,.trust-row{display:none}
+.view-col{order:1;padding:18px;gap:12px;min-width:0}
+.viewwrap{flex:1;min-height:0;border-radius:16px;border-color:var(--line);
+  background:radial-gradient(720px 460px at 50% 30%,#1b1b20 0%,#101013 68%);
+  box-shadow:none}
+.viewwrap.clay{background:radial-gradient(720px 460px at 50% 30%,#f2f3f5 0%,#cfd2d8 75%)}
+.model-name{font-size:16px}
+.stat-chips span{background:rgba(16,16,19,.82);border-color:var(--line)}
+/* viewport floating tools */
+.view-tools{position:absolute;right:14px;top:64px;z-index:4;display:flex;
+  flex-direction:column;gap:8px}
+.view-tools button{width:40px;height:40px;min-height:40px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(18,18,22,.88);color:var(--muted);
+  display:grid;place-items:center;padding:0}
+.view-tools button:hover{color:var(--text)}
+.view-tools button.on{color:#141a05;background:var(--accent);border-color:transparent}
+.view-tools svg{width:18px;height:18px}
+/* download row under viewport */
+.view-actions{gap:8px}
+.view-actions .dl,.view-actions .reveal-btn{min-height:46px;border-radius:11px;font-size:13px}
+.dl.glb{background:var(--accent);color:#141a05;box-shadow:none}
+.dl.alt{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.reveal-btn{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.reveal-btn:hover{border-color:#3a3a42;filter:none}
+/* ---- right creation panel ---- */
+.panel-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);
+  border:1px solid var(--line);border-radius:12px;padding:4px}
+.panel-tabs button{border:none;background:transparent;color:var(--muted);font-weight:700;
+  font-size:14px;padding:10px;border-radius:9px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.panel-tabs button svg{width:17px;height:17px}
+.panel-tabs button.on{background:#26262d;color:var(--text)}
+#promptCard{background:transparent;border:none;box-shadow:none;padding:0;border-radius:0}
+#promptCard .flabel{font-size:14px;color:var(--text);font-weight:700}
+.server-pill{background:var(--panel);border-color:var(--line)}
+.server-pill.on{color:#d9f99d;border-color:rgba(163,230,53,.45)}
+.server-pill.on .dot{background:var(--accent);box-shadow:none}
+textarea#prompt{background:var(--bg2);border-color:var(--line);border-radius:12px;min-height:104px}
+textarea#prompt:focus{border-color:#4d5a2a;box-shadow:0 0 0 3px rgba(163,230,53,.14)}
+.slot-chip{background:var(--bg2);border-color:var(--line)}
+.slot-chip b{color:var(--accent)}
+.chip{background:var(--panel);border-color:var(--line);min-height:38px}
+.chip:hover{border-color:#3a3a42;color:var(--text)}
+.research-card{background:var(--panel);border-color:var(--line)}
+.research-card .rc-head{color:var(--accent)}
+.rc-chip{background:var(--bg2)}
+.rc-chip b{color:#d9f99d}
+/* model settings rows (HD / texture / topology) */
+.model-settings{border-top:1px solid var(--line);padding-top:6px;display:grid}
+.set-row{display:flex;align-items:center;gap:12px;padding:13px 2px;
+  border-bottom:1px solid #1e1e24}
+.set-row .set-text{flex:1;min-width:0}
+.set-row b{display:block;font-size:14px;font-weight:700}
+.set-row span{font-size:12.5px;color:var(--faint);line-height:1.45;display:block;margin-top:2px}
+.switch{width:48px;height:28px;min-height:28px;flex:none;border-radius:99px;border:none;
+  background:#33333b;position:relative;padding:0;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+  border-radius:50%;background:#e4e4e7;transition:left .15s}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"]::after{left:23px;background:#141a05}
+.topo-seg{display:flex;background:var(--bg2);border:1px solid var(--line);
+  border-radius:10px;padding:3px;gap:3px;flex:none}
+.topo-seg button{border:none;background:transparent;color:var(--muted);font-weight:700;
+  font-size:13px;padding:8px 14px;border-radius:8px;min-height:38px}
+.topo-seg button.on{background:#26262d;color:var(--text)}
+.generate{background:var(--accent);color:#141a05;box-shadow:none;border-radius:12px;
+  min-height:54px;font-size:15.5px;letter-spacing:.02em}
+.generate:hover{filter:brightness(1.06)}
+.generate .gen-credits{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;
+  font-weight:800;background:rgba(20,26,5,.16);border-radius:99px;padding:4px 10px}
+.generate .gen-credits svg{width:14px;height:14px}
+.image3d{display:none;background:transparent;border:1.5px dashed #33333b;border-radius:14px;
+  margin-top:0;flex-direction:column;align-items:stretch;text-align:center;padding:26px 18px}
+.image3d.show{display:flex}
+.image3d img{width:100%;height:180px;margin:0 auto}
+.image3d .i3d-actions{justify-content:center}
+.smallbtn{background:var(--panel2);border-color:var(--line);border-radius:10px}
+.smallbtn:hover{border-color:#3a3a42}
+/* ---- bottom model strip ---- */
+.model-strip{border-top:1px solid var(--line);padding-top:12px}
+.model-strip-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.model-strip-head b{font-size:13.5px}
+.model-strip-head span{font-size:12.5px;color:var(--faint)}
+.strip-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.strip-item{flex:0 0 132px;border:1px solid var(--line);background:var(--panel);
+  border-radius:12px;overflow:hidden;padding:0;text-align:left;color:var(--text)}
+.strip-item:hover{border-color:#3a3a42}
+.strip-item img{width:100%;height:78px;object-fit:cover;display:block;background:#17171c}
+.strip-item .sn{font-size:12.5px;font-weight:700;padding:8px 10px 9px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-empty{color:var(--faint);font-size:13px;border:1.5px dashed #2c2c34;
+  border-radius:12px;padding:18px;text-align:center;width:100%}
+/* ---- workspace below studio ---- */
+.tabbar{display:none}
+.section{max-width:1180px;padding:36px 28px}
+.card,.bible-card,.price-card,.faq details,.cap-card,.ws-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:none;backdrop-filter:none}
+.card h3,.bible-card h4,.ws-panel h4{color:var(--text)}
+.seg{background:var(--bg2);border-color:var(--line)}
+.seg button.on{background:#26262d;color:var(--text)}
+.budget-presets button{background:var(--bg2);border-color:var(--line)}
+.budget-presets button.on{background:var(--accent);color:#141a05}
+.budget-presets button.on small{color:rgba(20,26,5,.7)}
+.budget-slider{accent-color:var(--accent)}
+.toggle{background:var(--bg2);border-color:var(--line)}
+.toggle.on{border-color:#4d5a2a}
+.toggle.on .dot{background:var(--accent);box-shadow:none}
+.mode-grid button{background:var(--bg2);border-color:var(--line)}
+.mode-grid button.on{background:var(--accent);color:#141a05}
+.mode-grid button.on small{color:rgba(20,26,5,.7)}
+.shot-card{background:var(--bg2);border-color:var(--line)}
+.shot-card:hover{transform:none;border-color:#3a3a42}
+.shot-card .shot-no{background:var(--accent);color:#141a05}
+.adaptive-note,.adaptive-decision{background:#171b10;border-color:rgba(163,230,53,.3)}
+.adaptive-note b,.adaptive-decision b{color:#d9f99d}
+.quality-total{border-color:var(--line);background:var(--bg2)}
+.quality-total b{color:var(--accent)}
+.quality-row .fill,.beat-row .fill,.progress .fill{background:var(--accent)}
+.report-stat,.lod-item{background:var(--bg2);border-color:var(--line)}
+.lod-item b{color:var(--accent)}
+/* gallery cards with hover reveal */
+.gallery{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.gcard{background:var(--panel);border-color:var(--line);border-radius:16px}
+.gcard:hover{transform:translateY(-3px);border-color:#3a3a42}
+.gthumb{height:190px}
+.gcard:hover .gthumb img.gthumb-img{transform:scale(1.05)}
+.gcard button{border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  opacity:.92;transition:opacity .15s,background .15s}
+.gcard:hover button{background:var(--accent);color:#141a05;border-color:transparent;opacity:1}
+.gcard .gmeta span{color:#d9f99d;border-color:rgba(163,230,53,.35);background:rgba(163,230,53,.08)}
+.gcard .gmeta span.gold{color:var(--muted);border-color:var(--line);background:var(--bg2)}
+.market-tools input,.market-tools select{background:var(--bg2);border-color:var(--line)}
+.market-tools input:focus{border-color:#4d5a2a;box-shadow:0 0 0 3px rgba(163,230,53,.14)}
+.market-cats button{background:var(--panel);border-color:var(--line)}
+.market-cats button.on{background:var(--accent);color:#141a05}
+.asset-modal-card{background:#141418;border-color:var(--line)}
+.asset-badges span{background:var(--accent);color:#141a05}
+.asset-badges span.gold{background:#26262d;color:var(--text)}
+.hist-item{background:var(--panel);border-color:var(--line)}
+.hist-item:hover{border-color:#3a3a42}
+.ws-nav button{background:var(--panel);border-color:var(--line)}
+.ws-nav button:hover,.ws-nav button.on{background:#26262d;color:var(--text)}
+.ws-nav button:hover small,.ws-nav button.on small{color:var(--faint)}
+.ws-asset,.ws-tl-shot,.ws-queue-row,.ws-chat-msg{background:var(--bg2);border-color:var(--line)}
+.ws-chat-msg.user{background:#1a2010}
+.ws-chat-msg b{color:#d9f99d}
+.ws-viewport{background:#101013;border-color:var(--line)}
+.price-card.hot{border-color:#4d5a2a;background:var(--panel)}
+.price-card .tag{background:var(--accent);color:#141a05}
+.price-card.hot .pbtn{background:var(--accent);color:#141a05}
+footer{border-top:1px solid var(--line)}
+footer .flogo em{color:var(--accent)}
+/* ---- tablet / mobile ---- */
+@media(max-width:1180px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 336px}
+}
+@media(max-width:1020px){
+  body{padding-left:0;padding-bottom:calc(72px + var(--bottom-pad))}
+  .sidebar{display:none}
+  .nav{padding:0 14px}
+  .nav .logo{display:flex}
+  .topbar-title{display:none}
+  .hero-grid{display:flex;flex-direction:column;min-height:0}
+  .view-col{order:1;padding:14px 14px 4px}
+  .view-col .viewwrap{height:52svh;max-height:560px;flex:none}
+  .hero-copy{order:2;border-left:none;border-top:1px solid var(--line);
+    max-height:none;overflow:visible;position:static;padding:16px 14px 22px}
+  .strip-row{flex-wrap:wrap;overflow-x:visible}
+  .strip-item{flex:1 1 30%;min-width:104px}
+  /* bottom nav */
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:fixed;top:auto;
+    left:0;right:0;bottom:0;z-index:65;padding:8px 8px calc(8px + var(--bottom-pad));
+    background:rgba(14,14,17,.96);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line)}
+  .tabbar button{border:none;background:transparent;color:var(--faint);font-weight:700;
+    font-size:11px;padding:7px 2px;border-radius:10px;min-height:52px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .tabbar button svg{width:21px;height:21px}
+  .tabbar button.on{background:transparent;color:var(--text);box-shadow:none}
+  .tabbar button.on svg{color:var(--accent)}
+  .section{padding:28px 16px}
+}
+@media(max-width:760px){
+  .view-col .viewwrap{height:48svh}
+  .view-tools{top:56px;right:10px}
+  .view-actions .reveal-btn{flex:1 1 100%}
+  .view-actions .dl{flex:1 1 40%}
+  .credits-pill small{display:none}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .gthumb{height:130px}
+  .gcard .gbody{padding:12px}
+  .gcard p{display:none}
+}
+@media(prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+
+/* studio shell fixes */
+.nav .top-tabs{display:none}
+.model-strip{order:3}
+.view-tools{top:168px}
+#promptCard .generate{letter-spacing:.02em}
+@media(max-width:1020px){
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-grid .view-col{order:1}
+  .view-tools{top:150px}
+}
 </style>
 </head>
 <body>
 
+<aside class="sidebar" aria-label="Forge navigation">
+  <a class="logo" href="#top" aria-label="Forge 3D home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg></span>FORGE<em>3D</em></a>
+  <div class="side-label">Create</div>
+  <button type="button" class="side-btn on" data-tab="generate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg>Text to 3D</button>
+  <button type="button" class="side-btn" data-tab="scenes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Gallery</button>
+  <button type="button" class="side-btn" data-tab="movie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Movie Studio</button>
+  <button type="button" class="side-btn" data-tab="director"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="m3.5 5.5 17-2 0.6 4-17 2Z"/><path d="m8 4.8 2.5 3.4M13.5 4.2 16 7.6"/></svg>Director</button>
+  <button type="button" class="side-btn" data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>My Models</button>
+  <div class="side-label">Workspace</div>
+  <button type="button" class="side-btn" data-open-settings><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+  <div class="side-spacer"></div>
+  <div class="side-credits"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>Unlimited credits</b>
+    <p>Every generation and download is free — no credits are ever deducted.</p></div>
+  <div class="side-user"><span class="avatar">F</span><div><b>Forge Studio</b><span>Free plan</span></div></div>
+</aside>
 <header class="nav">
   <a class="logo" href="#top" aria-label="Forge 3D home">
     <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg></span>
@@ -758,6 +1099,11 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
     <button type="button" data-tab="director">Director</button>
     <button type="button" data-tab="library">Library</button>
   </nav>
+  <div class="topbar-title">Studio <span>/ Text to 3D</span></div>
+  <div class="topbar-actions">
+    <span class="credits-pill" title="Forge is free and unlimited"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>&infin; <small>credits</small></span>
+    <button type="button" class="icon-btn" data-open-settings aria-label="Open generation settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+  </div>
   <span class="free-badge">FREE · UNLIMITED</span>
 </header>
 
@@ -766,20 +1112,39 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
   <div class="hero-copy">
     <span class="kicker">TEXT TO 3D · SCENES · FILMS · NO LOGIN</span>
     <h1>Describe it.<br><span class="grad">Forge it in 3D.</span></h1>
-    <p class="hero-sub">A subject plus a place becomes a composed scene — a ninja standing on a snowy mountain, not a grey figure on a grid. Models, characters and cinematic scenes, built in your browser with adaptive triangle budgets and free GLB export.</p>
+    <p class="hero-sub">Say anything — Forge researches it on the internet first, then builds it in 3D. A subject plus a place becomes a composed scene, and no prompt ever fails to match. Adaptive triangle budgets and free GLB export, no login.</p>
+    <div class="panel-tabs" role="tablist" aria-label="Creation mode">
+      <button type="button" role="tab" id="modePromptTab" class="on" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text to 3D</button>
+      <button type="button" role="tab" id="modeImageTab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 4-4 4 4"/></svg>Image to 3D</button>
+    </div>
 <div class="card" id="promptCard">
       
-      <label class="flabel" for="prompt">What would you like to create?</label>
-      <textarea id="prompt" maxlength="220" placeholder="Describe a model or a scene — e.g. A ninja on a mountain">A ninja on a mountain</textarea>
+      <div class="prompt-head">
+        <label class="flabel" for="prompt">What would you like to create?</label>
+        <span class="server-pill" id="serverPill" role="status"><span class="dot"></span>Research server…</span>
+      </div>
+      <textarea id="prompt" maxlength="220" placeholder="Describe anything — Forge researches it on the internet, then builds it. E.g. Dr doom, elephant, purple flying teapot">A ninja on a mountain</textarea>
       <div class="slot-chips" id="slotChips" aria-label="Prompt slots"></div>
       <div class="slot-warn" id="slotWarn" role="status"></div>
       <div class="chips" id="chips" aria-label="Preset prompts"></div>
-      <button class="generate" id="generateBtn" type="button" title="Build the 3D model from your prompt (Ctrl+Enter)">
+      <div class="model-settings" aria-label="Model settings">
+        <div class="set-row"><div class="set-text"><b>HD model</b><span>Ultra detail curves and denser forms</span></div>
+          <button type="button" class="switch" id="hdToggle" role="switch" aria-checked="false" aria-label="HD model"></button></div>
+        <div class="set-row"><div class="set-text"><b>Texture · PBR</b><span>Glossy PBR material finish in colour mode</span></div>
+          <button type="button" class="switch" id="pbrToggle" role="switch" aria-checked="false" aria-label="Texture PBR finish"></button></div>
+        <div class="set-row"><div class="set-text"><b>Topology</b><span>Preview the mesh as solid or wireframe</span></div>
+          <div class="topo-seg" id="topoSeg" aria-label="Topology preview">
+            <button type="button" data-topo="solid" class="on">Solid</button>
+            <button type="button" data-topo="wire">Wire</button>
+          </div></div>
+      </div>
+      <button class="generate" id="generateBtn" type="button" title="Build the 3D model — Ctrl+Enter">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg>
-        GENERATE
+        Generate model <span class="gen-credits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>&infin; free</span>
       </button>
       <div class="msg" id="promptMsg" role="status"></div>
-      <p class="hint">Subject + place composes a scene: <b>ninja on a mountain</b>, girl on a beach, robot in a forest. Or one model: red superbike, japanese girl in a red dress, vintage camera. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to generate.</p>
+      <div class="research-card" id="researchCard" aria-live="polite"></div>
+      <p class="hint"><b>Any prompt works.</b> Forge first researches it on the internet (what it is, colours, key parts), then builds the model from that spec — <b>Dr doom</b>, elephant, giraffe, guitar, purple flying teapot with wings. Subject + place composes a scene: ninja on a mountain. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to generate.</p>
     </div>
 
         <div class="image3d" id="image3dCard">
@@ -794,8 +1159,9 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
         </div>
       </div>
     </div>
-    <div class="trust-row"><span><b>17+</b> model types</span><span><b>GLB · OBJ · PNG</b> export</span><span><b>Auto → 10M</b> triangles</span><span><b>₹0</b> unlimited</span></div>
+    <div class="trust-row"><span><b>Any prompt</b> — never “could not match”</span><span><b>Internet research</b> before every build</span><span><b>GLB · OBJ · PNG</b> export</span><span><b>₹0</b> unlimited</span></div>
   </div>
+<div class="view-col">
 <div class="viewwrap" id="viewwrap">
       <canvas id="gl" aria-label="3D model preview. Drag to rotate, pinch or scroll to zoom."></canvas>
       <div class="view-top">
@@ -810,6 +1176,12 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
           <span>seed <b id="statSeed">–</b></span>
         </div>
       </div>
+      <div class="view-tools" aria-label="Viewport tools">
+        <button type="button" id="toolRotate" class="on" title="Auto-rotate" aria-label="Toggle auto-rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></button>
+        <button type="button" id="toolWire" title="Wireframe preview" aria-label="Toggle wireframe preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></button>
+        <button type="button" id="toolShot" title="Download PNG snapshot" aria-label="Download PNG snapshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <button type="button" id="toolFull" title="Fullscreen viewport" aria-label="Fullscreen viewport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
       <div class="subtitle" id="subtitle"></div>
       <div class="fade-overlay" id="fadeOverlay"></div>
       <div class="progress" id="progress">
@@ -821,27 +1193,31 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
         </div>
       </div>
       <div class="gl-error" id="glError"><p><b>The 3D preview could not load.</b><br>WebGL appears to be disabled or unsupported in this browser. Refresh the page, or open it in another browser.</p></div>
-      <div class="view-bottom">
-        <button class="reveal-btn" id="revealBtn" type="button">▶ REVEAL — WIREFRAME → RENDERED</button>
-        <div class="dl-row">
-          <button class="dl glb" id="dlGlb" type="button" title="Download a game-ready GLB at the full triangle budget">↓ DOWNLOAD GLB</button>
-          <button class="dl alt" id="dlObj" type="button">↓ OBJ</button>
-          <button class="dl alt" id="dlPng" type="button">↓ PNG</button>
-          <button class="dl alt" id="dlVideo" type="button" title="Record the viewport as a video clip">● RECORD VIDEO</button>
-        </div>
-        <div class="view-hint">Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</div>
-      </div>
     </div>
+    <div class="view-actions">
+      <button class="reveal-btn" id="revealBtn" type="button">▶ REVEAL — WIREFRAME → RENDERED</button>
+      <button class="dl glb" id="dlGlb" type="button" title="Download a game-ready GLB at the full triangle budget">↓ DOWNLOAD GLB</button>
+      <button class="dl alt" id="dlObj" type="button">↓ OBJ</button>
+      <button class="dl alt" id="dlPng" type="button">↓ PNG</button>
+      <button class="dl alt" id="dlVideo" type="button" title="Record the viewport as a video clip">● RECORD VIDEO</button>
+    </div>
+    <p class="view-hint">Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</p>
+    <div class="model-strip" aria-label="Recent models">
+      <div class="model-strip-head"><b>Recent models</b><span>Click a model to reload it in the viewport</span></div>
+      <div class="strip-row" id="stripRow"><div class="strip-empty">Your generated models will appear here.</div></div>
+    </div>
+
+</div>
 
      </div>
 </section>
 
 <nav class="tabbar" role="tablist" aria-label="Workspace sections">
-  <button type="button" role="tab" data-tab="generate" class="on" aria-selected="true">Generate</button>
-  <button type="button" role="tab" data-tab="scenes" aria-selected="false">Scenes</button>
-  <button type="button" role="tab" data-tab="movie" aria-selected="false">Movie</button>
-  <button type="button" role="tab" data-tab="director" aria-selected="false">Director</button>
-  <button type="button" role="tab" data-tab="library" aria-selected="false">Library</button>
+  <button type="button" role="tab" data-tab="generate" class="on" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5M12 12.5v9"/></svg>Create</button>
+  <button type="button" role="tab" data-tab="scenes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Gallery</button>
+  <button type="button" role="tab" data-tab="movie" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Movie</button>
+  <button type="button" role="tab" data-tab="director" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="m3.5 5.5 17-2 0.6 4-17 2Z"/><path d="m8 4.8 2.5 3.4M13.5 4.2 16 7.6"/></svg>Director</button>
+  <button type="button" role="tab" data-tab="library" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Models</button>
 </nav>
 
 <main>
@@ -982,7 +1358,7 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
 </section>
 <section class="tab-panel" id="panel-scenes" data-panel="scenes">
 <section class="section" id="gallery">
-  <h2>Model marketplace</h2>
+  <h2>Gallery</h2>
   <p class="sub">Every card is rendered from the real 3D model — hover for a turntable, open a card for the spec sheet, or remix the prompt in one click. Free GLB, OBJ and PNG, no credits.</p>
   <div class="market-tools">
     <input id="marketSearch" type="search" placeholder="Search models and scenes…" aria-label="Search models and scenes" />
@@ -1273,7 +1649,8 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
       <h3>Working in this build</h3>
       <p>Checked through the live interface, automated audits and generation tests.</p>
       <ul>
-        <li><b>Character prompt routing</b> — girl, woman, boy, man, astronaut, superhero and animal prompts generate matching stylised characters; unknown prompts ask for a clearer subject instead of silently making a crystal.</li>
+        <li><b>Internet research server</b> — every Generate first researches the prompt online (Wikipedia + DuckDuckGo via the live Forge server) and shows what it found; the researched subject, category, colours and traits drive the build.</li>
+        <li><b>Universal prompt engine</b> — any prompt generates: “Dr doom”, elephant, giraffe, guitar, a purple flying teapot with wings, or something invented. Dedicated builders, researched categories and a universal builder cover everything — there is no “could not match”, even if the server is offline.</li>
         <li><b>Adaptive Triangle Intelligence</b> — Auto sizes tiny props, simple props, detailed props, hero props, characters, creatures and scenes differently; manual override reaches 10 million.</li>
         <li><b>Geometry report</b> — triangles, vertices, source parts, merged draw calls, LOD0–LOD4 targets, estimated GLB size and asset metadata.</li>
         <li><b>Director planning</b> — classification, Creative Bible, identity-locked characters, storyboard shot records, QA, continuity and preview-first animatic workflow.</li>
@@ -1318,7 +1695,7 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
       <ul>
         <li>Unlimited model generation</li>
         <li>GLB, OBJ and PNG downloads</li>
-        <li>17+ model types — superbike, camera, hypercar, turret and more</li>
+        <li>Any prompt — internet research + universal builder, never “could not match”</li>
         <li>Adaptive Triangle Intelligence by asset type, importance and camera — manual override to 10M (1 crore), with LOD preview</li>
         <li>Cinematic scene mode, Director Mode films and video recording (WebM)</li>
         <li>Clay, clay + wireframe and colour preview modes</li>
@@ -1347,7 +1724,7 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
   <div class="faq">
     <details>
       <summary>How is this different from Meshy?</summary>
-      <p>Meshy charges credits to generate models and usually requires a paid plan to download them. Forge is a procedural generator that runs entirely in your browser — so generation is unlimited, downloads are free, and no login is needed. The trade-off: Forge models are stylised, game-ready shapes rather than photorealistic AI models.</p>
+      <p>Meshy charges credits to generate models and usually requires a paid plan to download them. Forge researches your prompt on the internet through its own free server, then builds the model procedurally in your browser — so generation is unlimited, downloads are free, and no login is needed. The trade-off: Forge models are stylised, game-ready shapes rather than photorealistic AI models.</p>
     </details>
     <details>
       <summary>Where can I use a GLB file?</summary>
@@ -1355,7 +1732,7 @@ textarea#prompt{min-height:74px;font-size:17px;border-radius:14px}
     </details>
     <details>
       <summary>What should I write in the prompt?</summary>
-      <p>Name a character, creature, object or scene. Characters include girl, woman, boy, man, ninja, astronaut, original superhero, tactical agent and robot. Add a place to compose a scene — “A ninja on a mountain”, “a girl on a beach”, “a robot in a forest”, “an astronaut on an island”; animals include cat, dog, rabbit, panda, elephant, fox and more. Objects include superbike, camera, hypercar, race car, searchlight turret, rifle, sniper, pistol, sports coupe, container, crate, sword, knife, building and tree. For characters, add outfit and colour (red dress, blue hoodie, green saree, kimono, uniform or jacket), hairstyle and hair colour, glasses or a hat, a pose such as standing, waving, dancing or jumping, and an expression such as smiling. For example: <i>“A japanese girl wearing red dress”</i>. Switch to Colour render mode to see the final colours, and check the geometry report for the Auto triangle decision.</p>
+      <p>Name a character, creature, object or scene. Characters include girl, woman, boy, man, ninja, astronaut, original superhero, armored hooded villain, tactical agent and robot — hero and villain names work too, so “Dr doom”, “Batman”, “Iron Man” or “Thanos” each generate an original character in that spirit, as do words like villain, armored, hooded, cape and mask. Add a place to compose a scene — “A ninja on a mountain”, “a girl on a beach”, “a robot in a forest”, “an astronaut on an island”; animals include cat, dog, rabbit, panda, elephant, fox and more. Objects include superbike, camera, hypercar, race car, searchlight turret, rifle, sniper, pistol, sports coupe, container, crate, sword, knife, building and tree. For characters, add outfit and colour (red dress, blue hoodie, green saree, kimono, uniform or jacket), hairstyle and hair colour, glasses or a hat, a pose such as standing, waving, dancing or jumping, and an expression such as smiling. For example: <i>“A japanese girl wearing red dress”</i>. Switch to Colour render mode to see the final colours, and check the geometry report for the Auto triangle decision.</p>
     </details>
     <details>
       <summary>What is Clay + Wireframe mode?</summary>
@@ -1410,7 +1787,7 @@ window.addEventListener("error",function(e){
 
 /* ================= State ================= */
 var state={
-  style:"auto", detail:"high", finish:"matte", renderMode:"claywire",
+  style:"auto", detail:"high", finish:"matte", renderMode:"colour",
   autoRotate:!window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   generating:false, exporting:false,
   budget:180000, budgetMode:"auto", manualBudget:100000, adaptiveDecision:null, lodPreview:true, exportArmed:false, shake:false, recording:false,
@@ -1464,7 +1841,7 @@ function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt
 
 /* ================= Prompt parsing ================= */
 var TYPES=[
- {id:"scene",label:"Cinematic Scene",keys:["titan","dinosaur","spiked dinosaur","giant warrior","jungle battle","battle scene","cinematic scene","vs dinosaur","dino battle","train","locomotive","flower field","horse","stallion","green valley","throne","villain","megacity","flying vehicles","castle","stone giant","medieval","orbital station","space station","colonnade","sunken city","temple statue","jeep","knight meadow","castle cliff","train assembly","dark ai megacity","holographic ai","little girl","robot and","robot girl","glowing flower","aura robot","ruined futuristic city"]},
+ {id:"scene",label:"Cinematic Scene",keys:["titan","dinosaur","spiked dinosaur","giant warrior","jungle battle","battle scene","cinematic scene","vs dinosaur","dino battle","train","locomotive","flower field","horse","stallion","green valley","throne","megacity","flying vehicles","castle","stone giant","medieval","orbital station","space station","colonnade","sunken city","temple statue","jeep","knight meadow","castle cliff","train assembly","dark ai megacity","holographic ai","little girl","robot and","robot girl","glowing flower","aura robot","ruined futuristic city"]},
  {id:"racecar",label:"Race Car",keys:["race car","racecar","gt3","track car","racing car","touring car"]},
  {id:"hypercar",label:"Hypercar",keys:["hypercar","supercar","hyper car"]},
  {id:"motorcycle",label:"Superbike",keys:["motorcycle","motorbike","superbike","sports bike","bike"]},
@@ -1473,7 +1850,8 @@ var TYPES=[
  {id:"female",label:"Female Character",keys:["girl","woman","lady","female","princess","queen","actress","sister","mother","daughter","heroine"]},
  {id:"male",label:"Male Character",keys:["boy","man","male","gentleman","prince","king","actor","brother","father","son"]},
  {id:"astronaut",label:"Astronaut",keys:["astronaut","spaceman","cosmonaut"]},
- {id:"superhero",label:"Superhero",keys:["superhero","super hero","caped hero"]},
+ {id:"superhero",label:"Superhero",keys:["superhero","super hero","super-hero","caped hero","masked hero","armored hero","armoured hero","batman","superman","spider-man","spiderman","iron man","hulk","thor","captain america","captain marvel","wonder woman","black panther","doctor strange","scarlet witch","black widow","deadpool","wolverine","aquaman","shazam","green lantern","daredevil","ghost rider","moon knight","avenger"]},
+ {id:"villain",label:"Armored Hooded Villain",keys:["dr doom","doctor doom","doom","supervillain","super villain","villain","villainess","dark lord","armored","armoured","hooded","masked","caped","cloaked","thanos","joker","venom","loki","magneto","darkseid","lex luthor","green goblin","harley quinn","catwoman","darth vader","voldemort"]},
  {id:"animal",label:"Animal",keys:["cat","dog","rabbit","bunny","bear","fox","panda","elephant","lion","tiger","deer","wolf","penguin","owl"]},
  {id:"artifact",label:"Crystal Artifact",keys:["crystal","artifact","gemstone","magic gem"]},
  {id:"ninja",label:"Ninja",keys:["ninja","shinobi","samurai"]},
@@ -1512,20 +1890,59 @@ var PLACES=[
  {id:"city",label:"City",prep:"in a",landscape:false,re:/\b(city|street|urban)\b/},
  {id:"snow",label:"Snow",prep:"in the",landscape:true,re:/\b(in the snow|snowy|snowfield|winter)\b/}
 ];
+/* Known hero / villain names and character traits always generate a
+   character — an original design in that spirit, never a failed match.
+   Names are checked before generic man/woman so "iron man",
+   "spider-man" and "wonder woman" become heroes, not plain people. */
+var VILLAIN_NAME_RE=/\b(dr\.?\s*doom|doctor\s+doom|doom|doomsday|thanos|the\s+joker|joker|venom|carnage|loki|magneto|darkseid|lex\s+luthor|luthor|green\s+goblin|harley\s+quinn|catwoman|poison\s+ivy|bane|riddler|two-?face|ultron|red\s+skull|mysterio|doctor\s+octopus|dr\.?\s*octopus|doc\s+ock|kang\s+the\s+conqueror|sinestro|black\s+adam|deathstroke|deadshot|scarecrow|moriarty|voldemort|darth\s+vader|darth\s+maul|kylo\s+ren|palpatine|sauron|saruman|skeletor|shredder|megatron|frieza|madara|obito|aizen|muzan|sukuna|itachi)\b/;
+var HERO_NAME_RE=/\b(batman|superman|superwoman|supergirl|superboy|spider-?man|spider-?gwen|iron\s+man|the\s+hulk|hulk|thor|captain\s+america|captain\s+marvel|wonder\s+woman|black\s+panther|doctor\s+strange|dr\.?\s*strange|scarlet\s+witch|black\s+widow|hawkeye|deadpool|wolverine|aquaman|shazam|green\s+lantern|green\s+arrow|daredevil|punisher|ghost\s+rider|moon\s+knight|ant-?man|the\s+flash|cyborg|beast\s+boy|nightwing|batgirl|robin|miles\s+morales|peter\s+parker|tony\s+stark|steve\s+rogers|bruce\s+wayne|clark\s+kent|avengers?|justice\s+league|x-?men|fantastic\s+four|goku|naruto|luffy|saitama|deku|tanjiro|gojo|kakashi|vegeta)\b/;
 function characterTypeFor(t){
-  if(/\b(girl|woman|lady|female|princess|queen|actress|sister|mother|daughter|heroine)\b/.test(t))
-    return {id:"female",label:"Female Character"};
-  if(/\b(boy|man|male|gentleman|prince|king|actor|brother|father|son)\b/.test(t))
-    return {id:"male",label:"Male Character"};
-  var nm=t.match(/\b(ninja|shinobi|samurai|warrior)\b/);
+  /* "Dr doom" / "doom" — the armored hooded villain in a green cloak */
+  if(/\b(dr\.?\s*doom|doctor\s+doom|doom)\b/.test(t))
+    return {id:"villain",label:"Armored Hooded Villain"};
+  if(VILLAIN_NAME_RE.test(t))
+    return {id:"villain",label:"Original Villain Character"};
+  if(HERO_NAME_RE.test(t))
+    return {id:"superhero",label:"Original Superhero"};
+  if(/\b(supervillain|super\s+villain|villain|villainess|dark\s+lord|evil\s+overlord|overlord|antagonist|nemesis)\b/.test(t))
+    return {id:"villain",label:"Original Villain Character"};
+  if(/\b(superhero|super\s+hero|super-hero|superheroine|caped\s+hero|masked\s+hero|armored\s+hero|armoured\s+hero|hero)\b/.test(t))
+    return {id:"superhero",label:"Superhero"};
+  var nm=t.match(/\b(ninja|shinobi|samurai|warrior|assassin)\b/);
   if(nm)return {id:"ninja",label:nm[1].charAt(0).toUpperCase()+nm[1].slice(1)};
   if(/\b(astronaut|spaceman|cosmonaut)\b/.test(t))
     return {id:"astronaut",label:"Astronaut"};
-  if(/superhero|super hero/.test(t))
-    return {id:"superhero",label:"Superhero"};
   if(/\b(cat|dog|rabbit|bunny|bear|fox|panda|elephant|lion|tiger|deer|wolf|penguin|owl)\b/.test(t))
     return {id:"animal",label:"Animal"};
+  /* Character traits: armored / hooded / masked / cloaked figures and
+     capes or masks on their own are characters, not failed matches. */
+  if(/\b(armored|armoured|hooded|masked|cloaked|armor|armour)\b/.test(t))
+    return {id:"villain",label:/\bknight\b/.test(t)?"Armored Knight":"Armored Hooded Villain"};
+  if(/\b(cape|caped|cloak|mask)\b/.test(t)){
+    if(/\b(dark|evil|green|black|hood|villain)\b/.test(t))
+      return {id:"villain",label:"Armored Hooded Villain"};
+    return {id:"superhero",label:"Superhero"};
+  }
+  if(/\b(knight|gladiator|barbarian|viking|spartan|paladin|crusader|swordsman|archer|mercenary)\b/.test(t))
+    return {id:"villain",label:/\bknight\b/.test(t)?"Armored Knight":"Armored Character"};
+  if(/\b(wizard|witch|warlock|sorcerer|sorceress|mage|necromancer|druid|shaman|monk|mystic)\b/.test(t))
+    return {id:"villain",label:"Hooded Character"};
+  if(/\b(demon|devil|vampire|werewolf|zombie|ghost|monster|alien|mutant|superhuman|metahuman)\b/.test(t))
+    return {id:"villain",label:"Original Villain Character"};
+  if(/\b(angel|goddess|god)\b/.test(t))
+    return {id:"superhero",label:"Original Superhero"};
+  if(/\b(girl|woman|lady|female|princess|queen|actress|sister|mother|daughter|heroine|grandma|grandmother|aunt)\b/.test(t))
+    return {id:"female",label:"Female Character"};
+  if(/\b(boy|man|male|gentleman|prince|king|actor|brother|father|son|grandpa|grandfather|uncle|guy|dude|kid|child|teenager)\b/.test(t))
+    return {id:"male",label:"Male Character"};
+  if(/\b(dark\s+figure|mysterious\s+figure|hooded\s+figure|masked\s+figure|figure|stranger|wanderer)\b/.test(t))
+    return {id:"villain",label:"Armored Hooded Villain"};
+  if(/\b(person|human|character|someone|pirate|cowboy|detective|scientist|doctor|dr|professor|captain|general|colonel|officer|guard|guardian|champion|fighter|boxer|wrestler|teacher|student|chef|farmer|pilot|engineer|artist|musician|singer|dancer|hunter|lord|sir|master|friend|visitor|traveler|traveller)\b/.test(t))
+    return {id:"male",label:"Character"};
   return null;
+}
+function isCharacterLikeBrief(t){
+  return !!characterTypeFor(t);
 }
 function subjectTypeFor(t){
   var c=characterTypeFor(t);
@@ -1538,12 +1955,13 @@ function subjectTypeFor(t){
   }
   return null;
 }
-function isKnownScenePrompt(t){
-  return /robot and|robot girl|little girl|glowing flower|aura robot|cinematic scene|battle scene|megacity|titan|dinosaur|throne|villain|orbital|castle|medieval|train|locomotive|horse|stallion|knight meadow|flower field|colonnade|sunken|temple statue|dark ai|holographic ai|ruined futuristic city|flying vehicles|space station|stone giant/.test(t);
+function isKnownSceneBrief(t){
+  /* a lone "villain" is a character; "villain on a throne" stays a scene */
+  return /robot and|robot girl|little girl|glowing flower|aura robot|cinematic scene|battle scene|megacity|titan|dinosaur|throne|orbital|castle|medieval|train|locomotive|horse|stallion|knight meadow|flower field|colonnade|sunken|temple statue|dark ai|holographic ai|ruined futuristic city|flying vehicles|space station|stone giant/.test(t);
 }
 function composeInfo(prompt){
   var t=" "+String(prompt||"").toLowerCase()+" ";
-  if(isKnownScenePrompt(t))return null;
+  if(isKnownSceneBrief(t))return null;
   if(/desert eagle/.test(t))t=t.replace(/desert eagle/g,"pistol");
   var place=null;
   for(var i=0;i<PLACES.length;i++){
@@ -1563,7 +1981,7 @@ function composeInfo(prompt){
                  :(place.label+" Landscape")
   };
 }
-function parsePrompt(text){
+function parseBrief(text){
   var t=" "+text.toLowerCase()+" ";
   var colors=[],found=[];
   Object.keys(COLOR_WORDS).forEach(function(w){
@@ -1587,7 +2005,7 @@ function parsePrompt(text){
     return base;
   }
   var type=null;
-  if(!isKnownScenePrompt(t))type=characterTypeFor(t);
+  if(!isKnownSceneBrief(t))type=characterTypeFor(t);
   if(!type){
     var sceneType=TYPES[0];
     for(var j=0;j<sceneType.keys.length;j++){
@@ -1597,6 +2015,194 @@ function parsePrompt(text){
   if(!type)type=subjectTypeFor(t);
   base.type=type;
   return base;
+}
+
+/* ================= Internet research server + universal prompts =================
+   Every Generate first asks the live Forge server to research the prompt
+   (Wikipedia + DuckDuckGo). The returned modelSpec (subject, category,
+   colours, traits) drives the build. If the server is unreachable, the
+   built-in universal engine below still builds a model — a prompt can
+   never "could not match" again. */
+var FORGE_SERVER="https://dainty-jalebi-bffc9a.netlify.app";
+var researchCache={};
+function titleCase(s){
+  return String(s||"").replace(/\s+/g," ").trim().replace(/\b\w/g,function(c){return c.toUpperCase();});
+}
+function fetchJSON(url,timeoutMs){
+  return new Promise(function(resolve){
+    var done=false;
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)try{ctrl.abort();}catch(e){} finish(null);},timeoutMs||9000);
+    function finish(v){if(done)return;done=true;clearTimeout(timer);resolve(v);}
+    try{
+      fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+        if(!r.ok){finish(null);return;}
+        return r.json().then(finish,function(){finish(null);});
+      },function(){finish(null);});
+    }catch(e){finish(null);}
+  });
+}
+async function researchBrief(prompt){
+  var key=prompt.toLowerCase().trim();
+  if(researchCache[key])return researchCache[key];
+  var data=await fetchJSON(FORGE_SERVER+"/api/research?q="+encodeURIComponent(prompt),10000);
+  if(data&&data.modelSpec)researchCache[key]=data;
+  return data||null;
+}
+async function checkServerHealth(){
+  var pill=$("serverPill");if(!pill)return;
+  var h=await fetchJSON(FORGE_SERVER+"/api/health",7000);
+  if(h&&h.ok){
+    pill.className="server-pill on";
+    pill.innerHTML='<span class="dot"></span>Server online · internet research on';
+  }else{
+    pill.className="server-pill off";
+    pill.innerHTML='<span class="dot"></span>Server offline · built-in engine on';
+  }
+}
+function showResearchLoading(prompt){
+  var card=$("researchCard");if(!card)return;
+  card.className="research-card show";
+  card.innerHTML='<div class="rc-loading"><span class="rc-spin"></span>'+
+    'Researching “'+escHtml(prompt)+'” on the internet…</div>';
+}
+function renderResearchCard(prompt,research,builtLabel){
+  var card=$("researchCard");if(!card)return;
+  card.className="research-card show";
+  if(!research){
+    card.innerHTML='<div class="rc-head">Built-in universal engine</div>'+
+      '<p style="margin-top:8px">The research server could not be reached, so Forge designed '+
+      '<b style="color:var(--text)">'+escHtml(builtLabel||titleCase(prompt))+'</b> from your words alone. '+
+      'Any prompt still generates — try again in a moment for live internet research.</p>';
+    return;
+  }
+  var spec=research.modelSpec||{};
+  var wiki=research.wikipedia||null;
+  var ddg=research.duckduckgo||{};
+  var title=(wiki&&wiki.title)||ddg.heading||titleCase(spec.subject||prompt);
+  var extract=(wiki&&(wiki.description?wiki.description+". ":"")+(wiki.extract||""))||ddg.abstract||"";
+  if(extract.length>300)extract=extract.slice(0,297).replace(/\s+\S*$/,"")+"…";
+  var chips="";
+  if(spec.category)chips+='<span class="rc-chip"><b>TYPE</b> '+escHtml(spec.category)+'</span>';
+  (spec.colors||[]).slice(0,4).forEach(function(c){
+    var hex=COLOR_WORDS[String(c).toLowerCase()];
+    chips+='<span class="rc-chip">'+(hex?'<span class="swatch" style="background:#'+
+      ("000000"+hex.toString(16)).slice(-6)+'"></span>':'')+escHtml(c)+'</span>';
+  });
+  (spec.traits||[]).slice(0,6).forEach(function(tr){
+    chips+='<span class="rc-chip">'+escHtml(tr)+'</span>';
+  });
+  if(builtLabel)chips+='<span class="rc-chip"><b>BUILDING</b> '+escHtml(builtLabel)+'</span>';
+  var src="";
+  if(wiki&&/^https:\/\/en\.wikipedia\.org\//.test(wiki.url||""))
+    src='<a class="rc-src" href="'+escHtml(wiki.url)+'" target="_blank" rel="noopener">Wikipedia ↗</a>';
+  var thumb="";
+  if(wiki&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(wiki.thumbnail||""))
+    thumb='<img class="rc-thumb" src="'+escHtml(wiki.thumbnail)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()" />';
+  var body;
+  if(research.found&&extract){
+    body='<div class="rc-body">'+thumb+'<div><h4>'+escHtml(title)+'</h4><p>'+escHtml(extract)+'</p></div></div>';
+  }else{
+    body='<div class="rc-body"><div><h4>'+escHtml(titleCase(spec.subject||prompt))+'</h4>'+
+      '<p>No exact web page for this one — Forge designed an original model from your words'+
+      (spec.category?' as a <b style="color:var(--text)">'+escHtml(spec.category)+'</b>':'')+
+      ((spec.traits&&spec.traits.length)?' with '+escHtml(spec.traits.join(", ")):'')+'.</p></div></div>';
+  }
+  card.innerHTML='<div class="rc-head">🌐 Internet research'+src+'</div>'+body+
+    (chips?'<div class="rc-chips">'+chips+'</div>':'')+
+    (spec.buildHint?'<p class="rc-hint">'+escHtml(spec.buildHint)+'</p>':'');
+}
+/* Keyword dictionary for everything the dedicated builders do not cover.
+   Order matters: specific subjects before generic ones. */
+var UNIVERSAL_KINDS=[
+ [/helicopter|chopper/,"helicopter","Helicopter"],
+ [/rocket|spaceship|space ship|ufo|flying saucer|satellite|space shuttle/,"rocket","Rocket"],
+ [/airplane|aeroplane|jet plane|fighter jet|\bplane\b|aircraft|glider|hot air balloon/,"aircraft","Aircraft"],
+ [/submarine/,"submarine","Submarine"],
+ [/sailboat|yacht|\bboat\b|\bship\b|pirate ship|speedboat|canoe|kayak/,"boat","Boat"],
+ [/bicycle|\bbike\b|cycle|scooter|skateboard/,"bicycle","Bicycle"],
+ [/truck|bus|\bvan\b|tractor|ambulance|fire truck|pickup|auto rickshaw|rickshaw/,"vehicle","Vehicle"],
+ [/dragon|wyvern/,"dragon","Dragon"],
+ [/unicorn|pegasus/,"unicorn","Unicorn"],
+ [/giraffe/,"giraffe","Giraffe"],
+ [/zebra|horse|pony|donkey|camel|kangaroo|hippo|rhino|buffalo|cow|goat|sheep|pig|monkey|gorilla|cheetah|leopard|jaguar|hyena|raccoon|squirrel|mouse|rat|hamster|koala|sloth|otter|beaver|moose|reindeer|llama|alpaca|yak|boar|antelope|gazelle|lemur|chimpanzee|orangutan|baboon|meerkat|hedgehog|porcupine|skunk|ferret|mink|lynx|cougar|panther|baboon|warthog|aardvark|platypus|armadillo|wombat|tapir|okapi|quokka|capybara/,"creature","Animal"],
+ [/shark|whale|dolphin|\bfish\b|octopus|squid|jellyfish|seahorse|stingray|goldfish|koi|clownfish|angelfish|piranha|eel|starfish|seal|walrus|narwhal|orca|manta/,"fish","Sea Creature"],
+ [/eagle|falcon|hawk|parrot|peacock|flamingo|ostrich|kiwi|toucan|hummingbird|butterfly|moth|bee|wasp|dragonfly|ladybug|firefly|\bbird\b|crow|raven|sparrow|pigeon|duck|swan|goose|chicken|rooster|turkey|bat\b/,"bird","Bird"],
+ [/snake|cobra|python|viper|anaconda|lizard|gecko|chameleon|crocodile|alligator|turtle|tortoise|frog|toad|salamander|axolotl/,"reptile","Reptile"],
+ [/spider|scorpion|crab|lobster|shrimp|snail|ant\b|beetle|caterpillar|centipede|mantis|grasshopper|cricket/,"bug","Bug"],
+ [/guitar|violin|cello|ukulele|banjo|sitar|veena|harp|piano|keyboard instrument|drum|trumpet|saxophone|flute|clarinet|trombone|harmonica|accordion|tabla|dhol|veena/,"instrument","Musical Instrument"],
+ [/teapot|kettle|coffee pot|\bcup\b|mug|bottle|flask|jar|vase|jug|pitcher|glass of|wine glass|bucket|pot\b/,"vessel","Vessel"],
+ [/chair|sofa|couch|armchair|stool|bench/,"chair","Chair"],
+ [/table|desk|bookshelf|shelf|cabinet|wardrobe|dresser/,"table","Furniture"],
+ [/bed|mattress|pillow|blanket/,"bed","Bed"],
+ [/lamp|lantern|candle|chandelier|torch|bulb/,"lamp","Lamp"],
+ [/phone|smartphone|iphone|laptop|computer|monitor|\btv\b|television|tablet|headphone|earbud|speaker|console|controller|keyboard|mouse\b|printer|fridge|refrigerator|washing machine|microwave|oven|fan\b|air conditioner|\bac\b|watch|smartwatch|clock/,"gadget","Gadget"],
+ [/shoe|sneaker|boot|sandal|slipper|heel/,"shoe","Shoe"],
+ [/hat|cap\b|helmet|turban|crown|tiara/,"hat","Hat"],
+ [/glasses|sunglasses|goggles|spectacles/,"glasses","Glasses"],
+ [/backpack|\bbag\b|handbag|purse|suitcase|luggage|briefcase/,"bag","Bag"],
+ [/hammer|\baxe\b|pickaxe|shovel|saw\b|wrench|screwdriver|drill/,"tool","Tool"],
+ [/shield|bow and arrow|\bbow\b|spear|lance|trident|mace|staff|wand|scepter|sceptre/,"weapon2","Weapon"],
+ [/flower|rose|tulip|sunflower|lotus|lily|daisy|orchid|bouquet/,"flower","Flower"],
+ [/mushroom|cactus|bonsai|bamboo|palm|fern|succulent|plant\b/,"plant","Plant"],
+ [/cake|pizza|burger|sandwich|ice cream|donut|doughnut|cupcake|apple|banana|orange\b|mango|pineapple|strawberry|watermelon|grapes|lemon|peach|pear|cherry|avocado|carrot|pumpkin|bread|cookie|chocolate|candy|lollipop/,"food","Food"],
+ [/bridge|lighthouse|windmill|tent|igloo|pyramid|statue|fountain|gate|arch|dome|pagoda|mosque|temple|church|cathedral|palace|fort\b|dam\b|stadium|hospital|school|museum|library|airport|station\b|mall\b|hotel|restaurant|cafe|shop\b|store\b|farm|barn|greenhouse/,"structure","Structure"],
+ [/planet|moon|sun\b|star\b|asteroid|meteor|comet|galaxy|earth|mars|jupiter|saturn|venus|mercury|neptune|uranus|pluto/,"celestial","Celestial Body"],
+ [/heart|love/,"heart","Heart"],
+ [/book|notebook|diary|scroll|map\b|letter|envelope/,"book","Book"],
+ [/gift|present|balloon|umbrella|kite|chess|dice|ball\b|football|basketball|cricket bat|\bbat\b|tennis|golf|trophy|medal|key\b|lock\b|ring\b|necklace|bracelet|diamond|gem\b|pearl|coin|money|gold bar|treasure|egg\b|feather|leaf\b|shell\b|bone|skull|pumpkin|christmas tree|snowman|santa/,"prop","Prop"],
+ [/mountain|volcano|waterfall|rainbow|cloud|island|beach|desert|forest|jungle|lake|river|ocean|sea\b|valley|canyon|glacier|cave/,"landscape","Landscape"]
+];
+function universalKindFor(t){
+  if(/cricket/.test(t))return {kind:"prop",label:"Cricket Bat"};
+  if(/computer mouse/.test(t))return {kind:"gadget",label:"Computer Mouse"};
+  for(var i=0;i<UNIVERSAL_KINDS.length;i++)
+    if(UNIVERSAL_KINDS[i][0].test(t))return {kind:UNIVERSAL_KINDS[i][1],label:UNIVERSAL_KINDS[i][2]};
+  return {kind:"object",label:"Original Model"};
+}
+function universalTypeFor(prompt,research){
+  var spec=(research&&research.modelSpec)||{};
+  var t=" "+String(prompt||"").toLowerCase()+" "+String(spec.subject||"").toLowerCase()+" ";
+  var cat=String(spec.category||"").toLowerCase();
+  /* researched category routes to a dedicated builder when it clearly fits */
+  if(/villain|antagonist/.test(cat))return {id:"villain",label:"Original Villain Character"};
+  if(/hero|superhero/.test(cat))return {id:"superhero",label:"Original Superhero"};
+  if(/robot|android|mech/.test(cat))return {id:"robot",label:"Battle Robot"};
+  if(/ninja|samurai|warrior/.test(cat))return {id:"ninja",label:"Warrior"};
+  if(/astronaut/.test(cat))return {id:"astronaut",label:"Astronaut"};
+  if(/building|structure|architecture/.test(cat)&&!/bridge|lighthouse|windmill|tent|pyramid|statue|fountain|pagoda|mosque|temple|church|palace/.test(t))
+    return {id:"building",label:"City Building"};
+  if(/vehicle|car\b/.test(cat)&&!/truck|bus|van|tractor|boat|ship|plane|jet|helicopter|rocket|bicycle|train/.test(t))
+    return {id:"car",label:"Sports Coupe"};
+  if(/weapon/.test(cat)&&/sword|blade|katana/.test(t))return {id:"sword",label:"Sword"};
+  if(/weapon|gun|firearm/.test(cat)&&!/hammer|axe|bow|spear|shield|staff|wand|trident/.test(t))
+    return {id:"rifle",label:"Assault Rifle"};
+  var u=universalKindFor(t);
+  var subject=titleCase(spec.subject||prompt);
+  var label=(subject&&subject.length<=42)?subject:u.label;
+  return {id:"universal",label:label,kind:u.kind};
+}
+/* Fold the research spec into the parsed prompt. Dedicated builders keep
+   their signature colours (green cloak, grey elephant); researched
+   colours drive models that only exist because of the research. */
+function applyResearchToParsed(parsed,prompt,research){
+  parsed.research=research||null;
+  parsed.spec=(research&&research.modelSpec)||null;
+  parsed.traits=(parsed.spec&&parsed.spec.traits)||[];
+  var wasNull=!parsed.type;
+  if(!parsed.type)parsed.type=universalTypeFor(prompt,research);
+  if(parsed.type.id==="animal"){
+    var am=(" "+prompt.toLowerCase()+" "+String((parsed.spec&&parsed.spec.subject)||"").toLowerCase()+" ")
+      .match(/\b(elephant|cat|dog|rabbit|bunny|bear|fox|panda|lion|tiger|deer|wolf|penguin|owl)\b/);
+    if(am)parsed.type={id:"animal",label:titleCase(am[1])};
+  }
+  if(wasNull&&parsed.spec&&parsed.spec.colors&&parsed.spec.colors.length&&!parsed.colors.length){
+    parsed.spec.colors.forEach(function(c){
+      var hex=COLOR_WORDS[String(c).toLowerCase()];
+      if(hex&&parsed.colors.indexOf(hex)<0)parsed.colors.push(hex);
+    });
+  }
+  return parsed;
 }
 
 /* ================= Adaptive Triangle Intelligence =================
@@ -1625,8 +2231,10 @@ var ADAPTIVE_BASE={
   ninja:{budget:185000,category:"Character",floor:90000,cap:220000},
   astronaut:{budget:190000,category:"Character",floor:90000,cap:220000},
   superhero:{budget:210000,category:"Character",floor:100000,cap:220000},
+  villain:{budget:215000,category:"Character",floor:100000,cap:220000},
   robot:{budget:200000,category:"Character / creature",floor:100000,cap:320000},
   animal:{budget:180000,category:"Creature",floor:100000,cap:340000},
+  universal:{budget:140000,category:"Researched model",floor:70000,cap:320000},
   scene:{budget:750000,category:"Cinematic scene",floor:350000,cap:1400000}
 };
 function roundAdaptiveBudget(n){
@@ -1700,7 +2308,7 @@ function buildGeometryReport(cur,processed,baseTris,materials){
   var roles={};
   (materials||[]).forEach(function(m){roles[m.userData.role||"paint"]=true;});
   var roleCount=Object.keys(roles).length;
-  var decision=cur.adaptiveDecision||adaptiveBudgetFor(parsePrompt(cur.prompt),cur.prompt);
+  var decision=cur.adaptiveDecision||adaptiveBudgetFor(parseBrief(cur.prompt),cur.prompt);
   var ratio=decision?cur.budget/Math.max(1,decision.budget):1;
   var category=decision?decision.category:"Asset";
   var visualBase={scene:78,Character:72,"Character / creature":73,Creature:70,
@@ -1719,7 +2327,7 @@ function buildGeometryReport(cur,processed,baseTris,materials){
     (processed.parts>=40?4:0)-(cur.budget/Math.max(1,baseTris)>8?6:0)));
   var materialScore=clampScore(Math.min(82,52+Math.min(22,processed.entries.length*1.15)+roleCount*2));
   var animationBase=cur.typeId==="scene"?74:
-    (["female","male","agent","ninja","astronaut","superhero"].indexOf(cur.typeId)>-1?66:
+    (["female","male","agent","ninja","astronaut","superhero","villain"].indexOf(cur.typeId)>-1?66:
     (cur.typeId==="animal"?58:(cur.typeId==="robot"?62:
     (["car","motorcycle","hypercar","racecar"].indexOf(cur.typeId)>-1?38:30))));
   if(/\b(waving|dancing|jumping|fight|gallop|running|pose|smile|expression)\b/i.test(cur.prompt))
@@ -1756,7 +2364,7 @@ function buildGeometryReport(cur,processed,baseTris,materials){
     format:"GLB / OBJ / PNG / WebM",scale:"Approximate metres",
     dimensions:dims.map(function(n){return n.toFixed(2);}).join(" × ")+" m",
     rigged:cur.typeId==="scene"?"No — camera and animatic motion":
-      (["female","male","agent","ninja","astronaut","superhero","animal","robot"].indexOf(cur.typeId)>-1?
+      (["female","male","agent","ninja","astronaut","superhero","villain","animal","robot"].indexOf(cur.typeId)>-1?
         "No — pose and expression states only":"No"),
     uvTextures:"No UV map · material colours only",
     seed:cur.seed
@@ -1860,7 +2468,8 @@ function makePalette(parsed,style,rng){
     racecar:[0xd92b2b,0x171a20],turret:[0x9aa0a8,0xf26419],
     knife:[0x2a2e36,0xd92b2b],building:[0x3b465c,0xffb300],tree:[0x2e7d43,0x7a4a21],scene:[0x4d8f3a,0xd92b2b],
     artifact:[0x7c3aed,0x22d3ee],ninja:[0x14161c,0xd92b2b],female:[0xd92b2b,0xf2c40d],male:[0x2563eb,0x171a20],
-    astronaut:[0xe8ecf2,0xf26419],superhero:[0x2563eb,0xd92b2b],animal:[0xf26419,0xffffff]};
+    astronaut:[0xe8ecf2,0xf26419],superhero:[0x2563eb,0xd92b2b],villain:[0x1e6b3a,0xd9a41c],animal:[0xf26419,0xffffff],
+    universal:[0x0d9488,0xf2c40d]};
   var d=defaults[parsed.type?parsed.type.id:"artifact"]||defaults.artifact;
   primary=parsed.colors.length?parsed.colors[0]:d[0];
   accent=parsed.colors.length>1?parsed.colors[1]:d[1];
@@ -5285,7 +5894,7 @@ function buildComposeScene(g,M,P,rng){
   var bb=new THREE.Box3().setFromObject(sub);
   var size=bb.getSize(new THREE.Vector3());
   var targetH={female:1.9,male:1.9,ninja:2.75,agent:1.95,astronaut:1.95,
-    superhero:2.0,animal:1.35,robot:2.1}[info.subjectId]||1.7;
+    superhero:2.0,villain:2.05,animal:1.35,robot:2.1}[info.subjectId]||1.7;
   var scale=targetH/Math.max(0.01,size.y);
   if(vehicle)scale=Math.min(3.6/Math.max(0.01,size.x),1.7/Math.max(0.01,size.y));
   scale=Math.min(scale,3.4/Math.max(0.01,size.x),3.4/Math.max(0.01,size.z));
@@ -5600,10 +6209,50 @@ function buildAstronaut(g,M,P,rng){
   return "Astronaut · white EVA suit · gold visor · life-support backpack · waving glove";
 }
 function buildSuperhero(g,M,P,rng){
-  var suit=mat(P.primary,"paint",{roughness:0.55});
-  var suitD=mat(P.primaryDark,"paint",{roughness:0.65});
-  var capeM=mat(P.accent,"paint",{roughness:0.8});
-  var skinM=mat(0xc98d64,"skin",{roughness:0.65});
+  var t=" "+CURRENT_PROMPT.toLowerCase()+" ";
+  /* Named heroes shift the suit colours only — the design stays original.
+     An explicit colour in the prompt always wins. */
+  var suitColor=P.primary,capeColor=P.accent,skinColor=0xc98d64;
+  var explicitColor=/\b(red|crimson|black|blue|cyan|gold|golden|green|white|purple|violet|orange|pink|silver|grey|gray|brown|yellow|teal)\b/.test(t);
+  if(!explicitColor){
+    var named=/\bbatman\b/.test(t)?[0x232830,0x14161c]:
+      /\bspider-?(man|gwen)\b/.test(t)?[0xc21725,0x1d3a8a]:
+      /\biron man\b/.test(t)?[0xa81e1e,0xd9a41c]:
+      /\bhulk\b/.test(t)?[0x4a2a6e,0x2c2f36]:
+      /\bthor\b/.test(t)?[0x8d97a5,0xc21725]:
+      /\bcaptain america\b/.test(t)?[0x1d4a8a,0xc21725]:
+      /\bwonder woman\b/.test(t)?[0xa81e32,0xd9a41c]:
+      /\bblack panther\b/.test(t)?[0x171a20,0xb9c2cf]:
+      /\b(doctor|dr\.?) strange\b/.test(t)?[0x1d3a6e,0xa81e32]:
+      /\bscarlet witch\b/.test(t)?[0x8a1420,0x3a0a12]:
+      /\bblack widow\b/.test(t)?[0x1c1f26,0xc21725]:
+      /\bdeadpool\b/.test(t)?[0xa81e1e,0x1c1f26]:
+      /\bwolverine\b/.test(t)?[0xf2c40d,0x1d4a8a]:
+      /\baquaman\b/.test(t)?[0x0d7a6e,0xd9a41c]:
+      /\bshazam\b/.test(t)?[0xc21725,0xf2c40d]:
+      /\bgreen lantern\b/.test(t)?[0x1e8a4a,0x14161c]:
+      /\bthe flash\b/.test(t)?[0xc21725,0xf2c40d]:
+      /\bdaredevil\b/.test(t)?[0x6e1420,0x1c1f26]:
+      /\bghost rider\b/.test(t)?[0x1c1f26,0xf26419]:
+      /\bmoon knight\b/.test(t)?[0xe8ecf2,0x8d97a5]:
+      /\bant-?man\b/.test(t)?[0xa81e1e,0xb9c2cf]:
+      /\bcyborg\b/.test(t)?[0x6e7887,0x22d3ee]:
+      /\b(goku|naruto)\b/.test(t)?[0xf26419,0x1d4a8a]:
+      /\bluffy\b/.test(t)?[0xc21725,0x1d4a8a]:
+      /\bsaitama\b/.test(t)?[0xf2c40d,0xc21725]:
+      /\bdeku\b/.test(t)?[0x1e6b3a,0xc21725]:
+      /\bnightwing\b/.test(t)?[0x1c1f26,0x2563eb]:null;
+    if(named){suitColor=named[0];capeColor=named[1];}
+    if(/\bhulk\b/.test(t))skinColor=0x3f9e4d;
+  }
+  var armored=/\b(armored|armoured|iron man|cyborg|black panther|thor|armor|armour)\b/.test(t);
+  var hooded=/\b(hooded|doctor strange|dr\.? strange|green arrow)\b/.test(t);
+  var masked=/\b(masked|mask|spider-?man|deadpool|black panther|batman|daredevil)\b/.test(t);
+  var noCape=/\b(spider-?man|iron man|hulk|deadpool|wolverine|black panther|the flash|captain america|wonder woman|black widow|daredevil|ant-?man|cyborg|goku|naruto|luffy|saitama|deku)\b/.test(t)&&!/\bcape\b/.test(t);
+  var suit=mat(suitColor,"paint",{roughness:armored?0.35:0.55,metalness:armored?0.75:0.08});
+  var suitD=mat(shade(suitColor,0.62),"paint",{roughness:0.65,metalness:armored?0.6:0.08});
+  var capeM=mat(capeColor,"paint",{roughness:0.8});
+  var skinM=mat(skinColor,"skin",{roughness:0.65});
   [-1,1].forEach(function(sd){
     limb(g,[sd*0.13,0.92,0],[sd*0.20,0.48,0],0.085,suit);
     limb(g,[sd*0.20,0.48,0],[sd*0.22,0.12,0.02],0.07,suit);
@@ -5614,9 +6263,28 @@ function buildSuperhero(g,M,P,rng){
   cyl(g,0.24,0.27,0.12,mat(0xd4af37,"paint",{metalness:0.55,roughness:0.35}),0,1.00,0,0,0,0,28);
   tor(g,0.13,0.035,mat(0xd4af37,"paint",{metalness:0.6,roughness:0.3}),0,1.38,0.235);
   sph(g,0.075,mat(0x22d3ee,"glow",{emissive:0x22d3ee,emissiveIntensity:2}),0,1.38,0.25);
-  /* cape */
-  box(g,0.62,1.05,0.05,capeM,0,1.02,-0.30,0.22,0,0);
-  box(g,0.50,0.70,0.04,mat(shade(P.accent,0.75),"paint",{roughness:0.85}),0,0.78,-0.42,0.34,0,0);
+  /* cape / cloak */
+  if(!noCape){
+    box(g,0.62,1.05,0.05,capeM,0,1.02,-0.30,0.22,0,0);
+    box(g,0.50,0.70,0.04,mat(shade(capeColor,0.75),"paint",{roughness:0.85}),0,0.78,-0.42,0.34,0,0);
+  }
+  if(armored){
+    var plate=mat(0xb9c2cf,"metal",{roughness:0.32,metalness:0.9});
+    [-1,1].forEach(function(sd){
+      sph(g,0.16,plate,sd*0.35,1.56,0,1.05,0.85,1.0);               /* pauldrons */
+      box(g,0.20,0.30,0.05,plate,sd*0.15,1.36,0.24,0,sd*0.16,sd*-0.14);
+      box(g,0.15,0.34,0.05,plate,sd*0.21,0.30,0.10,0.05,0,0);       /* shin guards */
+    });
+  }
+  if(/\bcaptain america\b/.test(t)){
+    cyl(g,0.34,0.34,0.05,mat(0xc21725,"paint",{roughness:0.4,metalness:0.5}),-0.56,1.12,0.22,Math.PI/2,0,0,36);
+    cyl(g,0.24,0.24,0.055,mat(0xe8ecf2,"paint",{roughness:0.4,metalness:0.5}),-0.56,1.12,0.225,Math.PI/2,0,0,36);
+    cyl(g,0.14,0.14,0.06,mat(0x1d4a8a,"paint",{roughness:0.4,metalness:0.5}),-0.56,1.12,0.23,Math.PI/2,0,0,36);
+  }
+  if(/\bthor\b/.test(t)){
+    cyl(g,0.035,0.035,0.42,mat(0x6d4a2a,"wood",{roughness:0.85}),0.58,2.12,0.08,0,0,0.5,16);
+    rbox(g,0.30,0.17,0.17,0.03,mat(0x8d97a5,"metal",{roughness:0.35,metalness:0.9}),0.68,2.30,0.08,0,0,0.5);
+  }
   [-1,1].forEach(function(sd){
     sph(g,0.115,suit,sd*0.34,1.52,0);
     var hand=sd>0?[0.58,1.98,0.08]:[-0.48,1.05,0.10];
@@ -5626,12 +6294,146 @@ function buildSuperhero(g,M,P,rng){
     sph(g,0.075,capeM,hand[0],hand[1],hand[2]);
   });
   cyl(g,0.06,0.07,0.15,skinM,0,1.66,0);
-  sph(g,0.205,skinM,0,1.86,0,0.94,1.05,0.94);
-  sph(g,0.215,suitD,0,1.95,-0.03,1.0,0.82,0.98);
+  if(hooded){
+    sph(g,0.28,capeM,0,1.92,-0.07,1.02,1.12,1.02);
+    cone(g,0.15,0.46,mat(shade(capeColor,0.7),"paint",{roughness:0.9}),0,1.98,-0.32,1.15,0,0);
+    tor(g,0.225,0.04,capeM,0,1.90,0.05,0.18,0,0);
+  }
+  sph(g,0.205,masked?suit:skinM,0,1.86,0,0.94,1.05,0.94);
+  if(!hooded)sph(g,0.215,suitD,0,1.95,-0.03,1.0,0.82,0.98);
   box(g,0.30,0.09,0.05,suitD,0,1.90,0.165);
   [-1,1].forEach(function(sd){sph(g,0.028,mat(0xffffff,"glow",{emissive:0xffffff,emissiveIntensity:1.4}),sd*0.08,1.90,0.20);});
-  tor(g,0.04,0.011,mat(0x8a4a3a,"paint"),0,1.735,0.185,0,0,Math.PI,Math.PI);
-  return "Original superhero · cape · glowing chest emblem · heroic raised-fist pose";
+  if(!masked)tor(g,0.04,0.011,mat(0x8a4a3a,"paint"),0,1.735,0.185,0,0,Math.PI,Math.PI);
+  return "Original superhero"+(armored?" · armored":"")+(hooded?" · hooded cloak":noCape?"":" · cape")+
+    (masked?" · mask":"")+" · glowing chest emblem · heroic raised-fist pose";
+}
+/* Original armored hooded villain — green cloak and cape, riveted metal
+   mask and plate armor, gold cloak clasps, glowing eyes. This is what
+   "Dr doom", "villain", "hooded", "masked" and "armored" prompts build.
+   Named villains only shift the cloak colour; the design stays original. */
+function buildVillain(g,M,P,rng){
+  var t=" "+CURRENT_PROMPT.toLowerCase()+" ";
+  var cloakColor=P.primary;
+  var namedCloak=/\bjoker\b/.test(t)?0x5b2a86:/\bthanos\b/.test(t)?0x4a2a6e:
+    /\b(venom|catwoman)\b/.test(t)?0x171a20:/\bcarnage\b/.test(t)?0x8a1420:
+    /\bmagneto\b/.test(t)?0x7a1e2e:/\bdarkseid\b/.test(t)?0x2c3a5c:
+    /\bharley quinn\b/.test(t)?0xa81e32:/\bdarth vader\b/.test(t)?0x14161c:
+    /\bvoldemort\b/.test(t)?0x1c2a22:null;
+  var explicitColor=/\b(red|crimson|black|blue|cyan|gold|golden|green|white|purple|violet|orange|pink|silver|grey|gray|brown|yellow|teal)\b/.test(t);
+  if(namedCloak!==null&&!explicitColor)cloakColor=namedCloak;
+  var cloak=mat(cloakColor,"paint",{roughness:0.88});
+  var cloakD=mat(shade(cloakColor,0.62),"paint",{roughness:0.92});
+  var cloakL=mat(shade(cloakColor,1.3),"paint",{roughness:0.85});
+  var steel=mat(0xb9c2cf,"metal",{roughness:0.30,metalness:0.92});
+  var steelD=mat(0x6e7887,"metal",{roughness:0.42,metalness:0.88});
+  var steelDD=mat(0x3c434e,"metal",{roughness:0.48,metalness:0.85});
+  var gold=mat(0xd9a41c,"metal",{roughness:0.32,metalness:0.85});
+  var glow=mat(0x0a1f12,"glow",{emissive:0x2ee66b,emissiveIntensity:2.2,roughness:0.4});
+  var dark=mat(0x101216,"paint",{roughness:0.9});
+  var knight=/\bknight\b/.test(t);
+  /* cape — broad tapered cloak falling behind the armor to the ground */
+  var cape=cone(g,0.66,1.82,cloakD,0,0.94,-0.34,0.10,0,0);
+  cape.scale.set(1.12,1,0.52);
+  var capeIn=cone(g,0.56,1.66,cloak,0,0.98,-0.28,0.10,0,0);
+  capeIn.scale.set(1.05,1,0.46);
+  [-1,1].forEach(function(sd){
+    /* cloak side panels sweeping from the shoulders */
+    box(g,0.30,1.30,0.05,cloak,sd*0.44,0.92,-0.16,0.14,sd*-0.30,sd*0.10);
+    box(g,0.22,1.05,0.04,cloakD,sd*0.52,0.78,-0.24,0.20,sd*-0.42,sd*0.14);
+  });
+  /* armored legs + boots */
+  [-1,1].forEach(function(sd){
+    limb(g,[sd*0.15,0.96,0],[sd*0.20,0.54,0.02],0.105,steelD);      /* thigh */
+    sph(g,0.115,steel,sd*0.20,0.52,0.05,1,0.92,1);                    /* knee cop */
+    cone(g,0.045,0.16,gold,sd*0.20,0.52,0.16,Math.PI/2,0,0);
+    limb(g,[sd*0.20,0.52,0.02],[sd*0.22,0.14,0.02],0.088,steel);      /* greave */
+    box(g,0.15,0.36,0.05,steelD,sd*0.215,0.32,0.10,0.05,0,0);         /* shin plate */
+    rbox(g,0.17,0.11,0.36,0.035,steelDD,sd*0.22,0.055,0.07);          /* sabaton */
+    cone(g,0.055,0.20,steel,sd*0.22,0.055,0.30,Math.PI/2,0,0);
+    tor(g,0.105,0.022,gold,sd*0.21,0.20,0.02,Math.PI/2,0,0);
+  });
+  /* tunic skirt under the cuirass */
+  var skirt=cone(g,0.40,0.52,cloak,0,0.86,0);
+  skirt.scale.set(1,1,0.82);
+  tor(g,0.335,0.028,gold,0,0.63,0,Math.PI/2,0,0);
+  /* cuirass — riveted plate torso */
+  sph(g,0.34,steel,0,1.34,0,1.08,1.12,0.82);
+  sph(g,0.30,steelD,0,1.10,0.02,1.02,0.85,0.78);
+  [-1,1].forEach(function(sd){
+    sph(g,0.17,steel,sd*0.16,1.46,0.16,1.05,0.85,0.62);               /* pectorals */
+    box(g,0.20,0.045,0.03,gold,sd*0.16,1.30,0.27,0,sd*0.18,sd*-0.22);
+  });
+  for(var ab=0;ab<3;ab++)
+    box(g,0.30-ab*0.03,0.055,0.035,steelD,0,1.16-ab*0.11,0.235-ab*0.012,0.10,0,0);
+  cyl(g,0.315,0.335,0.11,steelDD,0,1.00,0,0,0,0,32);                  /* belt */
+  rbox(g,0.16,0.13,0.05,0.02,gold,0,1.00,0.30);
+  sph(g,0.045,glow,0,1.00,0.335);
+  tor(g,0.085,0.020,gold,0,1.44,0.285);
+  sph(g,0.052,glow,0,1.44,0.295);                                     /* chest gem */
+  for(var rv=0;rv<8;rv++){
+    var ra=rv/8*Math.PI*2;
+    sph(g,0.018,steelDD,Math.cos(ra)*0.30,1.58,Math.sin(ra)*0.24);
+  }
+  /* pauldrons + arms — one gauntlet raised, crackling with green energy */
+  [-1,1].forEach(function(sd){
+    sph(g,0.20,steel,sd*0.40,1.56,0,1.05,0.88,1.0);
+    sph(g,0.165,steelD,sd*0.42,1.47,0,1.05,0.8,1.0);
+    tor(g,0.175,0.024,gold,sd*0.41,1.50,0,0,0,sd*0.5);
+    cone(g,0.05,0.20,steel,sd*0.52,1.74,-0.02,0,0,sd*-0.45);
+    var hand=sd>0?[0.66,1.98,0.22]:[-0.54,0.92,0.14];
+    var elbow=sd>0?[0.58,1.58,0.10]:[-0.52,1.26,0.06];
+    limb(g,[sd*0.40,1.54,0],elbow,0.095,steelD);                       /* rerebrace */
+    limb(g,elbow,hand,0.105,steel);                                    /* vambrace */
+    cyl(g,0.125,0.105,0.16,steelD,hand[0],hand[1]-(sd>0?0.10:-0.02),hand[2],sd>0?0.3:0,0,sd*0.25,24);
+    sph(g,0.095,steelDD,hand[0],hand[1],hand[2],0.9,1.1,0.95);        /* gauntlet */
+    for(var f=0;f<4;f++)
+      cone(g,0.022,0.11,steel,hand[0]-0.055+f*0.037,hand[1]+(sd>0?0.13:-0.12),hand[2]+0.03,sd>0?0:Math.PI,0,(f-1.5)*0.16);
+  });
+  sph(g,0.085,glow,0.66,2.20,0.24);                                   /* energy orb */
+  tor(g,0.15,0.016,glow,0.66,2.20,0.24,Math.PI/2.4,0.4,0);
+  tor(g,0.19,0.012,glow,0.66,2.20,0.24,Math.PI/1.8,-0.5,0.3);
+  /* shoulder mantle + gold cloak clasps and chain */
+  var mantle=cone(g,0.46,0.42,cloak,0,1.66,-0.04);
+  mantle.scale.set(1.15,1,0.85);
+  [-1,1].forEach(function(sd){
+    cyl(g,0.075,0.075,0.035,gold,sd*0.27,1.62,0.24,Math.PI/2.3,0,0,24);
+    sph(g,0.032,glow,sd*0.27,1.62,0.275);
+  });
+  tor(g,0.27,0.018,gold,0,1.60,0.16,Math.PI/2.25,0,0,Math.PI);
+  /* hood — deep cowl framing the mask (a knight gets a plume instead) */
+  cyl(g,0.10,0.13,0.18,steelDD,0,1.74,0);                             /* gorget */
+  if(knight){
+    sph(g,0.235,steel,0,1.96,-0.02,0.96,1.05,0.98);
+    box(g,0.07,0.34,0.30,cloak,0,2.24,-0.04,0.25,0,0);                /* plume */
+    box(g,0.05,0.26,0.22,cloakL,0,2.20,0.06,0.35,0,0);
+  }else{
+    sph(g,0.295,cloak,0,1.98,-0.075,1.02,1.12,1.02);
+    sph(g,0.255,cloakD,0,1.94,-0.045,0.98,1.08,0.98);
+    cone(g,0.16,0.52,cloakD,0,2.02,-0.34,1.15,0,0);                   /* hood point */
+    tor(g,0.235,0.045,cloakL,0,1.96,0.055,0.18,0,0);                   /* hood rim */
+    [-1,1].forEach(function(sd){
+      box(g,0.13,0.52,0.05,cloak,sd*0.25,1.66,0.10,0.08,sd*-0.18,sd*0.08);
+    });
+  }
+  /* riveted metal mask */
+  sph(g,0.215,steel,0,1.95,0.02,0.92,1.08,0.95);
+  rbox(g,0.30,0.40,0.10,0.045,steel,0,1.93,0.155);
+  box(g,0.32,0.07,0.06,steelD,0,2.08,0.19,0.18,0,0);                  /* brow ridge */
+  [-1,1].forEach(function(sd){
+    box(g,0.11,0.028,0.025,dark,sd*0.082,2.005,0.215,0,0,sd*-0.18);   /* eye slits */
+    sph(g,0.026,glow,sd*0.082,2.005,0.225,1.5,0.62,0.5);              /* glowing eyes */
+    sph(g,0.075,steelD,sd*0.155,1.86,0.14,0.75,1.15,0.7);             /* cheek guards */
+    sph(g,0.016,steelDD,sd*0.13,2.13,0.20);
+    sph(g,0.016,steelDD,sd*0.14,1.76,0.19);
+  });
+  box(g,0.055,0.20,0.05,steelD,0,1.93,0.225,0.10,0,0);                /* nose guard */
+  for(var gr=0;gr<5;gr++)
+    box(g,0.020,0.11,0.025,dark,-0.07+gr*0.035,1.775,0.21);           /* mouth grille */
+  box(g,0.22,0.035,0.04,steelD,0,1.715,0.185);
+  sph(g,0.030,gold,0,2.16,0.17);
+  var cloakName=cloakColor===0x1e6b3a?"green":
+    (Object.keys(COLOR_WORDS).filter(function(k){return COLOR_WORDS[k]===cloakColor;})[0]||"dark");
+  return "Original armored hooded villain · "+cloakName+" cloak and cape · riveted metal mask and plate armor · gold clasps · glowing eyes";
 }
 function buildAnimal(g,M,P,rng){
   var t=CURRENT_PROMPT.toLowerCase();
@@ -5639,7 +6441,7 @@ function buildAnimal(g,M,P,rng){
     /panda/.test(t)?"panda":/elephant/.test(t)?"elephant":/penguin/.test(t)?"penguin":
     /owl/.test(t)?"owl":/fox/.test(t)?"fox":/lion/.test(t)?"lion":/tiger/.test(t)?"tiger":
     /deer/.test(t)?"deer":/wolf/.test(t)?"wolf":"bear";
-  var bodyColor={cat:0xf2a65a,dog:0xb98a5a,rabbit:0xe8e2da,panda:0xf2f2f2,elephant:0x9aa4b4,
+  var bodyColor={cat:0xf2a65a,dog:0xb98a5a,rabbit:0xe8e2da,panda:0xf2f2f2,elephant:0x7e8a99,
     penguin:0x2c3444,owl:0x8a6a4a,fox:0xe86a2e,lion:0xd9a45a,tiger:0xe8862e,deer:0xb98a5e,
     wolf:0x7a828e,bear:0x7a5230}[kind];
   var cm=t.match(/\b(red|blue|green|pink|purple|black|white|orange|yellow)\b/);
@@ -5665,7 +6467,8 @@ function buildAnimal(g,M,P,rng){
   var big=kind==="elephant"||kind==="bear"||kind==="lion";
   var bodyY=big?0.78:0.58;
   sph(g,big?0.52:0.40,body,0,bodyY,0,1.25,0.92,0.88);
-  sph(g,big?0.40:0.30,cream,0.08,bodyY-0.10,0.10,1.1,0.8,0.8);
+  sph(g,big?0.40:0.30,kind==="elephant"?mat(0x93a1b1,"paint",{roughness:0.9}):cream,
+    0.08,bodyY-0.10,0.10,1.1,0.8,0.8);
   [[-0.34,-0.20],[0.34,-0.20],[-0.34,0.20],[0.34,0.20]].forEach(function(c){
     cap(g,big?0.11:0.075,bodyY-0.22,body,c[0],bodyY/2,c[1]);
     sph(g,big?0.12:0.085,dark,c[0],0.07,c[1]+0.03,1,0.65,1.25);
@@ -5698,10 +6501,31 @@ function buildAnimal(g,M,P,rng){
       sph(g,0.075,mat(0x1c1f26,"paint"),headX+0.19,headY+0.09,sd*0.13,0.7,1.2,1);
     });
   }else if(kind==="elephant"){
-    [-1,1].forEach(function(sd){sph(g,0.26,dark,headX-0.16,headY+0.02,sd*0.30,0.45,1.15,1.0);});
-    cap(g,0.075,0.42,body,headX+0.34,headY-0.28,0,0.25,0,0.15);
-    cap(g,0.06,0.30,body,headX+0.42,headY-0.62,0,-0.3,0,-0.2);
-    [-1,1].forEach(function(sd){cone(g,0.035,0.30,cream,headX+0.30,headY-0.20,sd*0.13,0,0,-1.15);});
+    /* big flapping ears with pale inner ear */
+    [-1,1].forEach(function(sd){
+      sph(g,0.30,dark,headX-0.18,headY+0.04,sd*0.32,0.42,1.22,1.05);
+      sph(g,0.23,mat(0xc4a9a4,"paint",{roughness:0.9}),headX-0.10,headY+0.02,sd*0.36,0.36,1.05,0.9);
+    });
+    /* long curved trunk: tapering segments with wrinkle rings */
+    cap(g,0.095,0.34,body,headX+0.32,headY-0.22,0,0,0,0.28);
+    cap(g,0.078,0.34,body,headX+0.44,headY-0.52,0,0,0,0.10);
+    cap(g,0.060,0.30,body,headX+0.48,headY-0.80,0,0,0,-0.28);
+    sph(g,0.062,dark,headX+0.42,headY-0.97,0);
+    for(var tri=0;tri<4;tri++)
+      tor(g,0.082-tri*0.008,0.014,dark,headX+0.38+tri*0.035,headY-0.36-tri*0.17,0,Math.PI/2,0,0);
+    /* ivory tusks curving forward */
+    [-1,1].forEach(function(sd){
+      cone(g,0.042,0.42,cream,headX+0.34,headY-0.24,sd*0.15,0,0,-1.25);
+      cone(g,0.028,0.24,cream,headX+0.52,headY-0.34,sd*0.15,0,0,-1.65);
+    });
+    /* toenails, leg wrinkles, tail with tuft */
+    [[-0.34,-0.20],[0.34,-0.20],[-0.34,0.20],[0.34,0.20]].forEach(function(c){
+      tor(g,0.115,0.016,dark,c[0],0.30,c[1],Math.PI/2,0,0);
+      [-0.06,0,0.06].forEach(function(off){
+        sph(g,0.032,cream,c[0]+0.10,0.05,c[1]+off,1,0.7,1);});
+    });
+    cap(g,0.035,0.44,dark,-0.66,bodyY-0.10,0,0,0,0.35);
+    sph(g,0.07,mat(0x2c3440,"paint"),-0.74,bodyY-0.36,0,0.8,1.25,0.8);
   }else if(kind==="lion"){
     for(var i=0;i<12;i++){
       var a=i/12*Math.PI*2;
@@ -5719,7 +6543,917 @@ function buildAnimal(g,M,P,rng){
   if(kind==="tiger"){
     for(var s2=0;s2<5;s2++)box(g,0.07,0.42,0.62,mat(0x2c1c12,"paint"),-0.34+s2*0.19,bodyY+0.16,0,0,0,0.25);
   }
+  if(kind==="elephant")
+    return "elephant · grey body · big ears · long trunk · ivory tusks · pillar legs with toenails";
   return kind+" · stylised animal · friendly face · four legs and tail details";
+}
+
+/* ================= Universal builder =================
+   Builds any researched subject the dedicated builders do not cover,
+   reusing the same geometry helpers and materials. Kind comes from the
+   prompt + research spec; traits (wings, horns, crown, wheels, glow…)
+   are attached on top, so "purple flying teapot with wings" really flies. */
+var CURRENT_SPEC=null;
+function buildUniversal(g,M,P,rng){
+  var spec=CURRENT_SPEC||{};
+  var t=" "+CURRENT_PROMPT.toLowerCase()+" "+String(spec.subject||"").toLowerCase()+" ";
+  var traits=((spec.traits||[]).join(" ")+" "+t).toLowerCase();
+  var kind=universalKindFor(t).kind;
+  var prim=M.primary,primD=M.primaryDark,primL=M.primaryLight,acc=M.accent;
+  var gold=mat(0xd9a41c,"metal",{roughness:0.32,metalness:0.85});
+  var cream=mat(0xfff6e8,"paint",{roughness:0.85});
+  var eyeM=mat(0x1c1410,"paint",{roughness:0.3});
+  function eyes(x,y,z,spread,r){
+    [-1,1].forEach(function(sd){
+      sph(g,r||0.045,eyeM,x,y,z+sd*(spread||0.13));
+      sph(g,(r||0.045)*0.35,mat(0xffffff,"paint"),x+0.02,y+0.02,z+sd*(spread||0.13));
+    });
+  }
+  function wheels(y,z,r,xs){
+    (xs||[-0.42,0.42]).forEach(function(x){[-1,1].forEach(function(sd){
+      cyl(g,r,r,0.09,M.rubber,x,y,sd*z,Math.PI/2,0,0);
+      cyl(g,r*0.55,r*0.55,0.10,M.metal,x,y,sd*z,Math.PI/2,0,0);
+    });});
+  }
+  function wingPair(y,z,s,mt){
+    [-1,1].forEach(function(sd){
+      var w=sph(g,0.34,mt||primL,0,y,sd*(z||0.42),1.15,0.16,1.5*(s||1));
+      w.rotation.x=sd*-0.38;w.rotation.y=sd*0.25;
+      var w2=sph(g,0.24,mt||prim,-0.08,y+0.10,sd*((z||0.42)+0.22),1.0,0.14,1.25*(s||1));
+      w2.rotation.x=sd*-0.55;w2.rotation.y=sd*0.35;
+    });
+  }
+  function quadruped(bodyY,bodyR,headX,headY,legR,mt){
+    sph(g,bodyR,mt||prim,0,bodyY,0,1.3,0.92,0.88);
+    sph(g,bodyR*0.78,cream,0.06,bodyY-bodyR*0.28,0.06,1.1,0.75,0.8);
+    [[-0.34,-0.20],[0.34,-0.20],[-0.34,0.20],[0.34,0.20]].forEach(function(c){
+      cap(g,legR,Math.max(0.12,bodyY-0.24),mt||prim,c[0],bodyY/2,c[1]);
+      sph(g,legR*1.15,primD,c[0],0.06,c[1]+0.03,1,0.6,1.3);
+    });
+    sph(g,bodyR*0.68,mt||prim,headX,headY,0);
+    sph(g,bodyR*0.42,cream,headX+bodyR*0.42,headY-bodyR*0.18,0,1.05,0.8,0.9);
+    sph(g,0.045,mat(0x2c1c16,"paint"),headX+bodyR*0.72,headY-0.02,0);
+    eyes(headX+bodyR*0.42,headY+bodyR*0.22,0,bodyR*0.34,0.042);
+    cap(g,0.045,0.34,mt||prim,-bodyR*1.25,bodyY+0.16,0,0,0,0.95);
+    sph(g,0.07,acc,-bodyR*1.62,bodyY+0.40,0);
+  }
+  var note="";
+  if(kind==="aircraft"){
+    cap(g,0.30,1.15,M.white,0,0.78,0,0,0,Math.PI/2);
+    cone(g,0.30,0.55,prim,0.95,0.78,0,0,0,-Math.PI/2);
+    sph(g,0.20,M.glass,0.52,0.94,0,1.25,0.72,0.9);
+    box(g,0.55,0.07,1.95,prim,-0.05,0.72,0,0,0,0.04);
+    [-1,1].forEach(function(sd){
+      box(g,0.42,0.06,0.62,primD,-0.78,0.92,sd*0.30,sd*0.15,0,0);
+      cyl(g,0.13,0.15,0.42,M.metalDark,-0.02,0.52,sd*0.62,0,0,Math.PI/2);
+      cyl(g,0.10,0.10,0.06,M.dark,0.20,0.52,sd*0.62,0,0,Math.PI/2);
+      for(var wi=0;wi<5;wi++)sph(g,0.035,M.glass,0.42-wi*0.22,0.90,sd*0.285);
+    });
+    box(g,0.40,0.55,0.07,acc,-0.82,1.08,0,0,0,-0.25);
+    box(g,1.35,0.10,0.34,prim,0,0.62,0);
+    note="aircraft · fuselage, swept wings, twin engines, cockpit and windows";
+  }else if(kind==="helicopter"){
+    sph(g,0.46,prim,0.12,0.82,0,1.3,0.95,0.92);
+    sph(g,0.32,M.glass,0.48,0.90,0,0.95,0.85,0.9);
+    cap(g,0.09,0.85,primD,-0.72,0.92,0,0,0,Math.PI/2-0.12);
+    box(g,0.06,0.42,0.30,acc,-1.28,1.02,0);
+    cyl(g,0.05,0.05,0.22,M.metalDark,0.05,1.32,0);
+    box(g,2.15,0.035,0.13,M.metalDark,0.05,1.46,0);
+    box(g,0.13,0.035,2.15,M.metalDark,0.05,1.46,0);
+    box(g,0.04,0.55,0.09,M.metalDark,-1.30,1.02,0.10);
+    [-1,1].forEach(function(sd){
+      cap(g,0.035,0.95,M.metal,0.05,0.16,sd*0.34,0,0,Math.PI/2);
+      cap(g,0.03,0.30,M.metal,0.38,0.32,sd*0.30,sd*0.5,0,0.3);
+      cap(g,0.03,0.30,M.metal,-0.28,0.32,sd*0.30,sd*0.5,0,-0.3);
+    });
+    note="helicopter · glass cockpit, main + tail rotors, skids";
+  }else if(kind==="rocket"){
+    var ufo=/ufo|saucer/.test(t);
+    if(ufo){
+      sph(g,0.85,M.metal,0,0.78,0,1,0.34,1);
+      sph(g,0.42,M.glass,0,1.02,0,1,0.75,1);
+      tor(g,0.82,0.055,M.glow,0,0.70,0,Math.PI/2,0,0);
+      for(var li=0;li<8;li++){var la=li/8*Math.PI*2;
+        sph(g,0.055,M.glowWarm,Math.cos(la)*0.68,0.62,Math.sin(la)*0.68);}
+      cone(g,0.30,0.55,M.glow,0,0.28,0,Math.PI,0,0);
+      note="flying saucer · glass dome, glowing rim lights, light beam";
+    }else{
+      cyl(g,0.34,0.38,1.25,M.white,0,0.95,0);
+      cone(g,0.34,0.62,prim,0,1.88,0);
+      tor(g,0.36,0.045,acc,0,0.48,0,Math.PI/2,0,0);
+      sph(g,0.15,M.glass,0,1.28,0.30);
+      tor(g,0.16,0.03,gold,0,1.28,0.32);
+      for(var fi=0;fi<3;fi++){var fa=fi/3*Math.PI*2;
+        var fin=box(g,0.06,0.52,0.34,prim,Math.cos(fa)*0.40,0.42,Math.sin(fa)*0.40);
+        fin.rotation.y=-fa;}
+      cone(g,0.20,0.55,M.glowWarm,0,0.10,0,Math.PI,0,0);
+      note="rocket · nose cone, porthole, fins and flame";
+    }
+  }else if(kind==="boat"||kind==="submarine"){
+    if(kind==="submarine"){
+      cap(g,0.36,1.15,prim,0,0.62,0,0,0,Math.PI/2);
+      rbox(g,0.42,0.34,0.30,0.08,primD,0.18,1.08,0);
+      cap(g,0.035,0.30,M.metal,0.28,1.38,0,0,0,-0.5);
+      box(g,0.05,0.44,0.62,primD,-0.95,0.62,0);
+      box(g,0.05,0.62,0.10,primD,-0.95,0.62,0);
+      [-1,1].forEach(function(sd){for(var pi=0;pi<4;pi++)
+        sph(g,0.055,M.glow,0.45-pi*0.30,0.68,sd*0.35);});
+      note="submarine · hull, conning tower, periscope, glowing portholes";
+    }else{
+      var hull=rbox(g,1.75,0.42,0.62,0.10,prim,0,0.34,0);
+      cone(g,0.31,0.62,prim,1.08,0.34,0,0,0,-Math.PI/2).scale.set(1,1,0.95);
+      box(g,1.80,0.09,0.68,M.wood,0,0.58,0);
+      rbox(g,0.62,0.42,0.48,0.06,M.white,-0.28,0.84,0);
+      box(g,0.50,0.20,0.50,M.glass,-0.28,0.92,0);
+      cyl(g,0.035,0.045,1.25,M.woodDark,0.42,1.20,0);
+      var sail=cone(g,0.52,1.05,cream,0.20,1.22,0.02);
+      sail.scale.set(0.85,1,0.08);sail.rotation.z=0.18;
+      var sail2=cone(g,0.34,0.78,acc,0.66,1.08,-0.02);
+      sail2.scale.set(0.8,1,0.08);sail2.rotation.z=-0.15;
+      [-1,1].forEach(function(sd){for(var qi=0;qi<4;qi++)
+        sph(g,0.05,gold,-0.62+qi*0.38,0.38,sd*0.32);});
+      note="boat · hull, cabin, mast and sails, brass portholes";
+    }
+  }else if(kind==="bicycle"){
+    [-0.62,0.62].forEach(function(x){
+      tor(g,0.34,0.035,M.rubber,x,0.36,0);
+      cyl(g,0.05,0.05,0.08,M.metal,x,0.36,0,Math.PI/2,0,0);
+      for(var si=0;si<6;si++){var sa=si/6*Math.PI;
+        box(g,0.66,0.016,0.016,M.steel,x,0.36,0,0,0,sa);}
+    });
+    cap(g,0.035,0.72,prim,0.02,0.62,0,0,0,1.15);
+    cap(g,0.035,0.62,prim,-0.18,0.60,0,0,0,0.55);
+    cap(g,0.035,0.55,prim,0.34,0.66,0,0,0,-0.65);
+    rbox(g,0.34,0.07,0.20,0.03,M.woodDark,-0.34,0.94,0);
+    cap(g,0.03,0.52,M.metal,0.60,0.98,0,Math.PI/2,0,0);
+    cyl(g,0.11,0.11,0.05,M.metalDark,-0.02,0.38,0.05,Math.PI/2,0,0);
+    note="bicycle · spoked wheels, frame, seat and handlebar";
+  }else if(kind==="vehicle"){
+    var truck=/truck|bus|van|ambulance|pickup/.test(t);
+    rbox(g,1.85,0.52,0.82,0.09,prim,0,0.58,0);
+    rbox(g,truck?1.15:0.85,0.62,0.78,0.08,primL,truck?-0.28:0.42,1.12,0);
+    box(g,truck?0.95:0.68,0.34,0.80,M.glass,truck?-0.28:0.42,1.20,0);
+    if(/tractor/.test(t)){cyl(g,0.05,0.05,0.55,M.metalDark,0.62,1.15,0.22);}
+    [-1,1].forEach(function(sd){
+      sph(g,0.075,M.glowWarm,0.94,0.62,sd*0.28);
+      box(g,1.86,0.09,0.05,acc,0,0.40,sd*0.42);
+    });
+    wheels(0.30,0.42,0.30,[-0.62,0.62]);
+    note="vehicle · body, glass cabin, lights and wheels";
+  }else if(kind==="dragon"||kind==="unicorn"||kind==="giraffe"||kind==="creature"){
+    var giraffe=kind==="giraffe"||/giraffe/.test(t);
+    var dragon=kind==="dragon",unicorn=kind==="unicorn";
+    quadruped(giraffe?0.86:0.66,giraffe?0.46:0.48,giraffe?0.72:0.60,giraffe?1.62:0.94,0.085);
+    if(giraffe){
+      cap(g,0.13,0.72,prim,0.62,1.28,0,0,0,-0.42);
+      [-1,1].forEach(function(sd){
+        cap(g,0.03,0.20,primD,0.66,1.92,sd*0.11,0,0,sd*0.15);
+        sph(g,0.055,primD,0.63,2.04,sd*0.13);
+        sph(g,0.09,prim,0.60,1.80,sd*0.20,0.55,1,0.9);
+      });
+      for(var gi=0;gi<9;gi++)
+        sph(g,0.09,primD,-0.45+rng()*0.95,0.72+rng()*0.42,(rng()>0.5?1:-1)*0.40,1,1,0.35);
+      note="giraffe · long neck, ossicones, spots, four legs";
+    }else if(dragon){
+      cap(g,0.15,0.42,prim,0.52,1.05,0,0,0,-0.55);
+      [-1,1].forEach(function(sd){
+        cone(g,0.06,0.34,gold,0.52,1.32,sd*0.14,0,0,0.7);
+        cone(g,0.05,0.20,cream,0.86,0.82,sd*0.10,Math.PI,0,0);
+      });
+      wingPair(1.02,0.34,1.25,primD);
+      for(var di=0;di<5;di++)cone(g,0.07,0.22,acc,-0.45+di*0.24,1.08-Math.abs(di-2)*0.05,0);
+      cone(g,0.10,0.42,M.glowWarm,1.02,0.86,0,0,0,-Math.PI/2);
+      note="dragon · horns, great wings, back spikes, fire breath";
+    }else if(unicorn){
+      cone(g,0.055,0.44,gold,0.78,1.30,0,0,0,-0.35);
+      [-1,1].forEach(function(sd){cone(g,0.07,0.22,primL,0.50,1.22,sd*0.15,0,0,sd*0.2);});
+      for(var ui=0;ui<5;ui++)sph(g,0.13,acc,0.44-ui*0.09,1.18-ui*0.13,0,0.8,1.1,0.55);
+      if(/pegasus|wing/.test(traits))wingPair(0.92,0.36,1.0,cream);
+      note="unicorn · golden horn, rainbow mane, gentle face";
+    }else{
+      [-1,1].forEach(function(sd){
+        if(/zebra/.test(t)){for(var zi=0;zi<4;zi++)
+          box(g,0.08,0.62,0.04,M.dark,-0.40+zi*0.26,0.72,sd*0.43,0,0,0.2);}
+        sph(g,0.10,prim,0.50,1.22,sd*0.18,0.6,1.1,0.9);
+      });
+      if(/kangaroo/.test(t)){
+        sph(g,0.20,cream,0.42,0.52,0,0.8,1,0.85);
+        sph(g,0.13,primL,0.48,0.66,0);
+      }
+      if(/monkey|gorilla|chimpanzee|orangutan|baboon|lemur/.test(t)){
+        cap(g,0.05,0.55,prim,0.30,0.55,0.52,0.9,0,0.5);
+        cap(g,0.05,0.55,prim,0.30,0.55,-0.52,-0.9,0,0.5);
+      }
+      note="animal · body, head, ears, four legs and tail";
+    }
+  }else if(kind==="fish"){
+    var octo=/octopus|squid|jellyfish/.test(t);
+    if(octo){
+      sph(g,0.46,prim,0,1.05,0,1,1.12,1);
+      eyes(0.34,1.12,0,0.18,0.055);
+      for(var oi=0;oi<8;oi++){var oa=oi/8*Math.PI*2;
+        cap(g,0.065,0.55,primL,Math.cos(oa)*0.34,0.48,Math.sin(oa)*0.34,
+          Math.sin(oa)*0.55,0,-Math.cos(oa)*0.55);
+        sph(g,0.075,acc,Math.cos(oa)*0.52,0.16,Math.sin(oa)*0.52);}
+      note="sea creature · round head, eight curling tentacles";
+    }else{
+      sph(g,0.50,prim,0,0.72,0,1.45,0.82,0.62);
+      sph(g,0.38,cream,0.10,0.56,0,1.35,0.7,0.58);
+      var tail=cone(g,0.34,0.55,primD,-0.88,0.76,0,0,0,Math.PI/2);
+      tail.scale.set(1,1,0.22);
+      cone(g,0.20,0.42,primD,-0.05,1.18,0).scale.set(1,1,0.25);
+      [-1,1].forEach(function(sd){
+        var fin=cone(g,0.16,0.42,acc,0.18,0.52,sd*0.36,sd*1.15,0,0.5);
+        fin.scale.set(1,1,0.3);
+        sph(g,0.055,eyeM,0.52,0.86,sd*0.24);
+        sph(g,0.02,mat(0xffffff,"paint"),0.55,0.90,sd*0.26);
+      });
+      if(/shark/.test(t))for(var ti2=0;ti2<5;ti2++)
+        cone(g,0.03,0.11,cream,0.66,0.58,-0.12+ti2*0.06,Math.PI,0,0);
+      if(/seahorse/.test(t)){tor(g,0.22,0.07,prim,-0.45,0.35,0,0,0,0,4.2);}
+      note="sea creature · streamlined body, tail and fins";
+    }
+  }else if(kind==="bird"){
+    var butterfly=/butterfly|moth/.test(t);
+    if(butterfly){
+      cap(g,0.09,0.55,M.dark,0,0.78,0,0,0,Math.PI/2-0.25);
+      sph(g,0.14,M.dark,0.42,0.92,0);
+      eyes(0.50,0.98,0,0.08,0.04);
+      [-1,1].forEach(function(sd){
+        var bw=sph(g,0.42,prim,-0.02,1.02,sd*0.48,1.15,0.10,1.05);
+        bw.rotation.x=sd*-0.5;
+        var bw2=sph(g,0.30,acc,-0.38,0.82,sd*0.42,1.0,0.10,0.95);
+        bw2.rotation.x=sd*-0.35;
+        sph(g,0.09,cream,0.05,1.12,sd*0.62,1,0.35,1);
+        cap(g,0.018,0.30,M.dark,0.52,1.18,sd*0.09,sd*0.6,0,-0.7);
+        sph(g,0.04,acc,0.62,1.36,sd*0.18);
+      });
+      note="butterfly · patterned wings, antennae, slender body";
+    }else{
+      sph(g,0.42,prim,0,0.66,0,1.2,0.95,0.9);
+      sph(g,0.30,cream,0.14,0.58,0.08,1.05,0.85,0.8);
+      sph(g,0.27,primL,0.46,1.02,0);
+      cone(g,0.09,0.30,mat(0xf2a41c,"paint"),0.76,0.98,0,0,0,-Math.PI/2);
+      eyes(0.60,1.12,0,0.14,0.045);
+      wingPair(0.82,0.34,0.95,primD);
+      var bt=box(g,0.48,0.05,0.34,acc,-0.62,0.72,0,0,0,0.35);
+      [-1,1].forEach(function(sd){
+        cap(g,0.03,0.34,mat(0xf2a41c,"paint"),0.05,0.20,sd*0.16);
+        box(g,0.22,0.04,0.10,mat(0xf2a41c,"paint"),0.10,0.03,sd*0.16);
+      });
+      if(/peacock/.test(t))for(var pf=0;pf<7;pf++){
+        var pa=(pf-3)*0.32;
+        cap(g,0.025,0.62,prim,-0.72,1.05,Math.sin(pa)*0.55,pa,0,0.55);
+        sph(g,0.09,M.glow,-0.98,1.42,Math.sin(pa)*0.78,0.7,1,0.35);}
+      note="bird · beak, wings, tail feathers, perched legs";
+    }
+  }else if(kind==="reptile"){
+    if(/turtle|tortoise/.test(t)){
+      sph(g,0.55,prim,0,0.52,0,1.2,0.72,1.05);
+      sph(g,0.46,primD,0,0.62,0,1.15,0.62,1.0);
+      for(var si2=0;si2<5;si2++)sph(g,0.11,acc,-0.38+si2*0.20,0.92,(si2%2?0.18:-0.18),1,0.4,1);
+      sph(g,0.20,primL,0.78,0.48,0);
+      eyes(0.90,0.56,0,0.10,0.04);
+      [[-0.48,-0.48],[0.48,-0.48],[-0.48,0.48],[0.48,0.48]].forEach(function(c){
+        sph(g,0.16,primL,c[0],0.16,c[1],1.25,0.45,0.8);});
+      note="turtle · patterned shell, head and flippers";
+    }else if(/frog|toad|axolotl/.test(t)){
+      sph(g,0.44,prim,0,0.48,0,1.1,0.85,1);
+      sph(g,0.32,cream,0.12,0.38,0.06,1,0.75,0.85);
+      [-1,1].forEach(function(sd){
+        sph(g,0.13,prim,0.28,0.88,sd*0.22);
+        sph(g,0.085,mat(0xffffff,"paint"),0.34,0.94,sd*0.22);
+        sph(g,0.045,eyeM,0.40,0.96,sd*0.22);
+        sph(g,0.20,primD,-0.36,0.30,sd*0.42,1.2,0.6,0.7);
+        cap(g,0.055,0.30,primL,0.38,0.22,sd*0.30,sd*0.4,0,0.2);
+      });
+      note="frog · big eyes, round belly, jumping legs";
+    }else{
+      for(var ni=0;ni<9;ni++){
+        var nx=-0.85+ni*0.20,nz=Math.sin(ni*0.95)*0.30;
+        sph(g,0.17-Math.abs(ni-4)*0.012,ni%2?prim:primL,nx,0.20+ni*0.045,nz);
+      }
+      sph(g,0.20,prim,0.92,0.66,0.05,1.2,0.85,0.95);
+      eyes(1.02,0.76,0.05,0.11,0.04);
+      box(g,0.22,0.025,0.05,mat(0xd92b2b,"paint"),1.18,0.60,0.05);
+      if(/cobra/.test(t)){var hood=sph(g,0.34,primD,0.68,0.72,0,0.55,1.25,1.15);}
+      note="snake · coiled S-curve body, raised head, forked tongue";
+    }
+  }else if(kind==="bug"){
+    sph(g,0.40,prim,0,0.62,0,1.15,0.85,1);
+    sph(g,0.26,primD,0.48,0.70,0);
+    eyes(0.62,0.82,0,0.13,0.05);
+    for(var bi=0;bi<4;bi++)[-1,1].forEach(function(sd){
+      cap(g,0.035,0.55,M.dark,-0.30+bi*0.22,0.36,sd*0.52,sd*1.05,0,(bi-1.5)*0.28);
+    });
+    [-1,1].forEach(function(sd){
+      cap(g,0.02,0.34,M.dark,0.62,1.02,sd*0.12,sd*0.7,0,-0.8);
+      sph(g,0.045,acc,0.76,1.22,sd*0.24);
+    });
+    if(/crab|lobster/.test(t))[-1,1].forEach(function(sd){
+      sph(g,0.20,acc,0.72,0.52,sd*0.52,1.1,0.8,0.8);
+      cone(g,0.09,0.28,acc,0.92,0.60,sd*0.58,0,0,-1.1);});
+    if(/snail/.test(t)){tor(g,0.30,0.13,acc,-0.25,0.82,0,0,0,0,5.2);}
+    note="bug · segmented body, jointed legs, antennae";
+  }else if(kind==="instrument"){
+    if(/piano|keyboard/.test(t)){
+      rbox(g,1.55,0.22,0.62,0.05,M.dark,0,0.78,0);
+      box(g,1.38,0.05,0.30,M.white,0,0.92,0.14);
+      for(var ki=0;ki<14;ki++)box(g,0.045,0.06,0.17,M.dark,-0.62+ki*0.095,0.95,0.06);
+      rbox(g,1.55,0.55,0.10,0.04,prim,0,1.12,-0.26,-0.18,0,0);
+      [[-0.68,-0.22],[0.68,-0.22],[-0.68,0.22],[0.68,0.22]].forEach(function(c){
+        cyl(g,0.045,0.045,0.68,M.woodDark,c[0],0.34,c[1]);});
+      note="piano · keys, raised lid, turned legs";
+    }else if(/drum|tabla|dhol/.test(t)){
+      cyl(g,0.52,0.52,0.55,prim,0,0.55,0);
+      cyl(g,0.54,0.54,0.07,cream,0,0.86,0);
+      tor(g,0.52,0.035,gold,0,0.84,0,Math.PI/2,0,0);
+      tor(g,0.52,0.035,gold,0,0.28,0,Math.PI/2,0,0);
+      [-1,1].forEach(function(sd){
+        cap(g,0.025,0.55,M.wood,sd*0.34,1.18,0.10,0.5,0,sd*0.65);
+        sph(g,0.055,cream,sd*0.55,1.40,0.24);});
+      note="drum · shell, drumhead, hoops and sticks";
+    }else if(/trumpet|saxophone|flute|clarinet|trombone|harmonica/.test(t)){
+      cap(g,0.07,0.85,gold,0,0.85,0,0,0,Math.PI/2);
+      cone(g,0.24,0.42,gold,0.68,0.85,0,0,0,-Math.PI/2);
+      for(var vi=0;vi<3;vi++){cyl(g,0.055,0.055,0.24,gold,-0.18+vi*0.20,1.02,0);
+        sph(g,0.05,cream,-0.18+vi*0.20,1.17,0);}
+      tor(g,0.20,0.045,gold,-0.30,0.62,0,0,0,0,Math.PI);
+      note="brass instrument · valves, tubing and flared bell";
+    }else{
+      sph(g,0.46,prim,-0.28,0.62,0,1.05,1.15,0.42);
+      sph(g,0.36,primL,0.10,0.92,0,0.95,1.05,0.40);
+      cyl(g,0.15,0.15,0.06,M.dark,-0.05,0.78,0.20,Math.PI/2,0,0);
+      box(g,0.85,0.13,0.07,M.woodDark,0.62,1.22,0,0,0,0.42);
+      rbox(g,0.30,0.17,0.08,0.03,M.wood,1.06,1.42,0,0,0,0.42);
+      for(var sti=0;sti<4;sti++)
+        box(g,1.25,0.012,0.012,M.steel,0.28,0.98+sti*0.035,0.22,0,0,0.42);
+      note="string instrument · curved body, sound hole, neck and strings";
+    }
+  }else if(kind==="vessel"){
+    if(/bottle|flask/.test(t)){
+      cyl(g,0.30,0.34,0.85,M.glass,0,0.48,0);
+      cyl(g,0.27,0.30,0.62,prim,0,0.36,0);
+      cyl(g,0.11,0.20,0.38,M.glass,0,1.08,0);
+      cyl(g,0.12,0.12,0.14,acc,0,1.32,0);
+      box(g,0.36,0.30,0.03,cream,0,0.52,0.32);
+      note="bottle · glass body, liquid, neck, cap and label";
+    }else if(/cup|mug|glass of|wine glass/.test(t)){
+      cyl(g,0.34,0.27,0.58,prim,0,0.42,0);
+      cyl(g,0.30,0.30,0.05,mat(0x4a2c14,"paint"),0,0.70,0);
+      tor(g,0.20,0.045,primD,0.42,0.44,0,0,0,-0.4,Math.PI*1.25);
+      cyl(g,0.46,0.50,0.05,cream,0,0.05,0);
+      note="cup · handle, drink surface and saucer";
+    }else{
+      sph(g,0.48,prim,0,0.58,0,1.1,0.92,1);
+      cyl(g,0.30,0.36,0.12,primD,0,1.02,0);
+      sph(g,0.10,acc,0,1.14,0);
+      cone(g,0.13,0.55,primD,0.58,0.72,0,0,0,-1.05);
+      sph(g,0.075,primD,0.82,0.92,0);
+      tor(g,0.27,0.05,primD,-0.52,0.66,0,0,0,0.5,Math.PI*1.3);
+      tor(g,0.40,0.035,acc,0,0.34,0,Math.PI/2,0,0);
+      cyl(g,0.52,0.56,0.05,cream,0,0.05,0);
+      note="teapot · round body, spout, handle, lid and saucer";
+    }
+  }else if(kind==="chair"||kind==="table"||kind==="bed"||kind==="lamp"){
+    if(kind==="chair"){
+      rbox(g,0.78,0.16,0.72,0.06,prim,0,0.55,0);
+      rbox(g,0.78,0.85,0.15,0.06,prim,-0.34,1.05,0,0,0,0.10);
+      rbox(g,0.62,0.62,0.08,0.04,acc,-0.28,1.08,0,0,0,0.10);
+      [-1,1].forEach(function(sd){
+        rbox(g,0.62,0.10,0.12,0.04,M.woodDark,0.02,0.82,sd*0.40);
+        cyl(g,0.04,0.04,0.30,M.woodDark,0.28,0.66,sd*0.40);});
+      [[-0.30,-0.30],[0.30,-0.30],[-0.30,0.30],[0.30,0.30]].forEach(function(c){
+        cyl(g,0.045,0.035,0.50,M.woodDark,c[0],0.25,c[1]);});
+      note="chair · cushioned seat and back, armrests, wooden legs";
+    }else if(kind==="bed"){
+      rbox(g,1.85,0.28,1.05,0.07,M.wood,0,0.34,0);
+      rbox(g,1.75,0.20,0.95,0.07,M.white,0,0.56,0);
+      rbox(g,1.05,0.14,0.98,0.06,prim,0.32,0.68,0);
+      rbox(g,0.55,0.16,0.70,0.07,cream,-0.58,0.72,0,0,0,0.08);
+      rbox(g,0.14,0.95,1.05,0.06,M.woodDark,-0.95,0.72,0);
+      note="bed · frame, mattress, blanket and pillow";
+    }else if(kind==="lamp"){
+      cyl(g,0.30,0.36,0.09,M.metalDark,0,0.06,0);
+      cyl(g,0.04,0.04,0.85,M.metal,0,0.52,0);
+      cone(g,0.42,0.52,prim,0,1.18,0,Math.PI,0,0);
+      sph(g,0.15,M.glowWarm,0,1.02,0);
+      tor(g,0.40,0.025,acc,0,0.94,0,Math.PI/2,0,0);
+      note="lamp · weighted base, stem, shade and warm glowing bulb";
+    }else{
+      rbox(g,1.55,0.10,0.85,0.04,M.wood,0,0.82,0);
+      [[-0.68,-0.34],[0.68,-0.34],[-0.68,0.34],[0.68,0.34]].forEach(function(c){
+        cyl(g,0.05,0.04,0.78,M.woodDark,c[0],0.39,c[1]);});
+      box(g,1.30,0.16,0.06,prim,0,0.66,0.40);
+      sph(g,0.045,gold,0,0.66,0.45);
+      rbox(g,0.42,0.09,0.30,0.02,acc,-0.35,0.92,0,0,0.25,0);
+      cyl(g,0.11,0.09,0.20,primL,0.42,0.97,0.10);
+      note="table · wooden top, legs, drawer and objects on top";
+    }
+  }else if(kind==="gadget"){
+    if(/laptop|computer|monitor/.test(t)){
+      rbox(g,1.25,0.07,0.85,0.03,M.metalDark,0,0.10,0.08);
+      for(var kri=0;kri<4;kri++)for(var kci=0;kci<10;kci++)
+        box(g,0.085,0.02,0.085,M.dark,-0.50+kci*0.11,0.15,-0.12+kri*0.13);
+      var scr=rbox(g,1.25,0.85,0.06,0.03,M.metalDark,0,0.58,-0.36,-0.22,0,0);
+      box(g,1.12,0.72,0.02,M.glow,0,0.59,-0.32,-0.22,0,0);
+      note="laptop · keyboard deck and glowing screen";
+    }else if(/headphone|earbud/.test(t)){
+      tor(g,0.52,0.07,prim,0,0.78,0,0,0,0,Math.PI);
+      [-1,1].forEach(function(sd){
+        cyl(g,0.24,0.24,0.18,primD,sd*0.52,0.72,0,0,0,Math.PI/2);
+        cyl(g,0.17,0.17,0.20,acc,sd*0.52,0.72,0,0,0,Math.PI/2);});
+      note="headphones · headband and cushioned ear cups";
+    }else if(/watch|clock/.test(t)){
+      cyl(g,0.42,0.42,0.13,M.metalDark,0,0.85,0,Math.PI/2,0,0);
+      cyl(g,0.36,0.36,0.14,M.white,0,0.85,0,Math.PI/2,0,0);
+      box(g,0.045,0.26,0.03,M.dark,0,0.94,0.09,0,0,-0.5);
+      box(g,0.04,0.34,0.03,acc,0.08,0.90,0.09,0,0,1.15);
+      rbox(g,0.30,0.55,0.07,0.03,prim,0,1.42,0);
+      rbox(g,0.30,0.55,0.07,0.03,prim,0,0.28,0);
+      note="watch · round face, hands and strap";
+    }else if(/tv|television/.test(t)){
+      rbox(g,1.65,0.95,0.08,0.03,M.dark,0,0.92,0);
+      box(g,1.52,0.82,0.03,M.glow,0,0.92,0.05);
+      box(g,0.16,0.38,0.10,M.metalDark,0,0.28,0);
+      rbox(g,0.85,0.07,0.42,0.03,M.metalDark,0,0.06,0);
+      note="television · widescreen display on a stand";
+    }else{
+      rbox(g,0.58,1.18,0.09,0.05,M.dark,0,0.72,0);
+      box(g,0.50,1.04,0.025,M.glow,0,0.72,0.055);
+      sph(g,0.035,M.dark,0,1.24,0.06);
+      for(var ai=0;ai<4;ai++)rbox(g,0.09,0.09,0.02,0.02,ai%2?acc:cream,-0.16+ai*0.11,0.92,0.075);
+      note="smartphone · slim body, glowing screen, app icons";
+    }
+  }else if(kind==="shoe"||kind==="hat"||kind==="glasses"||kind==="bag"){
+    if(kind==="shoe"){
+      rbox(g,1.15,0.14,0.44,0.06,M.white,0,0.10,0);
+      box(g,1.16,0.06,0.45,acc,0,0.035,0);
+      sph(g,0.34,prim,0.28,0.30,0,1.35,0.72,0.68);
+      rbox(g,0.55,0.42,0.40,0.10,prim,-0.28,0.38,0,0,0,0.12);
+      for(var li2=0;li2<4;li2++)
+        box(g,0.05,0.035,0.30,M.white,0.02+li2*0.13,0.50-li2*0.045,0,0,0,-0.35);
+      note="sneaker · sole, toe box, heel collar and laces";
+    }else if(kind==="hat"){
+      if(/crown|tiara/.test(t)){
+        cyl(g,0.42,0.46,0.30,gold,0,0.55,0,0,0,0,24);
+        for(var ci2=0;ci2<8;ci2++){var ca=ci2/8*Math.PI*2;
+          cone(g,0.09,0.34,gold,Math.cos(ca)*0.40,0.86,Math.sin(ca)*0.40);
+          sph(g,0.055,ci2%2?acc:M.glow,Math.cos(ca)*0.44,0.55,Math.sin(ca)*0.44);}
+        tor(g,0.45,0.04,acc,0,0.42,0,Math.PI/2,0,0);
+        note="crown · golden points and jewels";
+      }else{
+        cyl(g,0.72,0.76,0.07,primD,0,0.42,0);
+        sph(g,0.44,prim,0,0.52,0,1,0.78,1);
+        tor(g,0.45,0.055,acc,0,0.48,0,Math.PI/2,0,0);
+        sph(g,0.09,acc,0.42,0.56,0.18);
+        note="hat · wide brim, domed crown and band";
+      }
+    }else if(kind==="glasses"){
+      [-1,1].forEach(function(sd){
+        tor(g,0.27,0.045,prim,sd*0.34,0.72,0);
+        cyl(g,0.24,0.24,0.025,M.glass,sd*0.34,0.72,0,Math.PI/2,0,0);
+        cap(g,0.03,0.62,primD,sd*0.62,0.78,-0.34,Math.PI/2,0,0);});
+      box(g,0.20,0.05,0.05,prim,0,0.82,0);
+      note="glasses · round lenses, bridge and temple arms";
+    }else{
+      rbox(g,0.78,0.95,0.46,0.12,prim,0,0.62,0);
+      rbox(g,0.66,0.55,0.14,0.07,primL,0,0.48,0.28);
+      box(g,0.80,0.12,0.48,acc,0,1.02,0);
+      tor(g,0.20,0.045,primD,0,1.22,0,0,0,0,Math.PI);
+      [-1,1].forEach(function(sd){
+        tor(g,0.26,0.05,primD,sd*0.30,0.78,-0.30,0,0.5,0,Math.PI*1.2);
+        sph(g,0.05,gold,sd*0.22,0.78,0.37);});
+      note="backpack · main body, front pocket, straps and handle";
+    }
+  }else if(kind==="tool"||kind==="weapon2"){
+    if(/shield/.test(t)){
+      cyl(g,0.58,0.58,0.10,prim,0,0.85,0,Math.PI/2,0,0,36);
+      tor(g,0.58,0.055,gold,0,0.85,0.04);
+      sph(g,0.17,gold,0,0.85,0.10,1,1,0.65);
+      box(g,0.14,0.92,0.05,acc,0,0.85,0.07);
+      box(g,0.92,0.14,0.05,acc,0,0.85,0.07);
+      note="shield · round face, golden rim and boss";
+    }else if(/bow/.test(t)){
+      tor(g,0.72,0.045,M.woodDark,0,0.92,0,0,0,-0.5,Math.PI*1.15);
+      cap(g,0.012,1.28,M.white,-0.30,0.92,0);
+      cap(g,0.025,1.05,M.wood,0.05,0.92,0.06,0,0,Math.PI/2);
+      cone(g,0.06,0.20,M.steel,0.66,0.92,0.06,0,0,-Math.PI/2);
+      box(g,0.16,0.20,0.02,acc,-0.52,0.92,0.06);
+      note="bow and arrow · curved limbs, string, fletched arrow";
+    }else if(/axe|pickaxe/.test(t)){
+      cap(g,0.05,1.05,M.wood,0,0.72,0,0,0,0.18);
+      var blade=cone(g,0.34,0.55,M.steel,0.30,1.28,0,0,0,-1.25);
+      blade.scale.set(1,1,0.28);
+      box(g,0.30,0.20,0.12,M.metalDark,-0.05,1.24,0);
+      note="axe · wooden haft and broad steel blade";
+    }else if(/spear|lance|trident|staff|wand|scepter|sceptre/.test(t)){
+      cap(g,0.04,1.45,M.woodDark,0,0.85,0);
+      if(/trident/.test(t))[-0.16,0,0.16].forEach(function(x){
+        cap(g,0.028,0.34,gold,x,1.78,0);cone(g,0.05,0.20,gold,x,2.02,0);});
+      else if(/staff|wand|scepter|sceptre/.test(t)){
+        sph(g,0.16,M.glow,0,1.78,0);
+        tor(g,0.24,0.035,gold,0,1.78,0,0.7,0.4,0);}
+      else cone(g,0.09,0.48,M.steel,0,1.82,0);
+      tor(g,0.07,0.025,gold,0,1.48,0,Math.PI/2,0,0);
+      note="polearm · long shaft with a shining head";
+    }else{
+      cap(g,0.055,1.0,M.wood,0,0.68,0,0,0,0.15);
+      rbox(g,0.62,0.24,0.24,0.05,M.metalDark,0.08,1.26,0);
+      box(g,0.14,0.20,0.20,M.steel,0.42,1.26,0);
+      note="hammer · wooden handle and heavy steel head";
+    }
+  }else if(kind==="flower"||kind==="plant"){
+    if(/mushroom/.test(t)){
+      cyl(g,0.20,0.28,0.62,cream,0,0.34,0);
+      sph(g,0.58,prim,0,0.78,0,1.15,0.62,1.15);
+      for(var mi=0;mi<7;mi++){var ma=rng()*Math.PI*2,mr=0.18+rng()*0.34;
+        sph(g,0.075,cream,Math.cos(ma)*mr,0.98-Math.abs(mr)*0.28,Math.sin(ma)*mr,1,0.45,1);}
+      note="mushroom · spotted cap on a thick stem";
+    }else if(/cactus|succulent/.test(t)){
+      cap(g,0.26,0.75,prim,0,0.78,0);
+      [-1,1].forEach(function(sd){
+        cap(g,0.13,0.34,primL,sd*0.42,0.92,0);
+        cap(g,0.12,0.26,primL,sd*0.34,0.68,0,0,0,Math.PI/2);});
+      sph(g,0.11,acc,0,1.42,0);
+      cyl(g,0.42,0.32,0.34,mat(0xb5651d,"paint"),0,0.18,0);
+      note="cactus · ribbed arms, flower on top, terracotta pot";
+    }else{
+      cyl(g,0.035,0.05,0.95,mat(0x2e7d43,"paint"),0,0.50,0,0,0,0.08);
+      sph(g,0.16,mat(0x2e7d43,"paint"),0.20,0.42,0.05,1.5,0.35,0.7);
+      sph(g,0.13,mat(0x2e7d43,"paint"),-0.18,0.66,-0.04,1.5,0.35,0.7);
+      for(var fi2=0;fi2<8;fi2++){var fa2=fi2/8*Math.PI*2;
+        var pet=sph(g,0.17,prim,Math.cos(fa2)*0.26,1.10+Math.sin(fa2)*0.26,0.06,1.15,0.72,0.35);
+        pet.rotation.z=fa2;}
+      sph(g,0.15,acc,0,1.10,0.12,1,1,0.65);
+      cyl(g,0.30,0.23,0.36,mat(0xb5651d,"paint"),0,0.18,0);
+      note="flower · layered petals, golden centre, leaves and pot";
+    }
+  }else if(kind==="food"){
+    if(/cake|cupcake|donut|doughnut/.test(t)){
+      cyl(g,0.58,0.58,0.34,prim,0,0.30,0);
+      cyl(g,0.44,0.44,0.30,primL,0,0.62,0);
+      cyl(g,0.46,0.46,0.09,cream,0,0.79,0);
+      for(var cdi=0;cdi<5;cdi++){var cda=cdi/5*Math.PI*2;
+        sph(g,0.07,mat(0xd92b2b,"paint"),Math.cos(cda)*0.32,0.88,Math.sin(cda)*0.32);}
+      [-0.16,0,0.16].forEach(function(x){
+        cyl(g,0.028,0.028,0.30,acc,x,1.0,0);
+        sph(g,0.045,M.glowWarm,x,1.20,0,0.7,1.3,0.7);});
+      cyl(g,0.72,0.76,0.06,M.white,0,0.06,0);
+      note="cake · two tiers, icing, cherries and candles";
+    }else if(/burger|sandwich/.test(t)){
+      sph(g,0.52,mat(0xe0a458,"paint"),0,0.78,0,1.1,0.62,1.1);
+      cyl(g,0.54,0.54,0.10,mat(0x7ac74f,"paint"),0,0.58,0);
+      cyl(g,0.50,0.50,0.14,mat(0x6d3b1e,"paint"),0,0.46,0);
+      cyl(g,0.52,0.52,0.07,mat(0xf2c40d,"paint"),0,0.36,0);
+      cyl(g,0.50,0.46,0.18,mat(0xe0a458,"paint"),0,0.22,0);
+      for(var sei=0;sei<8;sei++){var sea=rng()*Math.PI*2;
+        sph(g,0.035,cream,Math.cos(sea)*0.32,1.02,Math.sin(sea)*0.32,1,0.5,0.6);}
+      note="burger · bun, lettuce, patty, cheese, sesame seeds";
+    }else if(/pizza/.test(t)){
+      cyl(g,0.72,0.72,0.09,mat(0xe8b96a,"paint"),0,0.30,0);
+      cyl(g,0.64,0.64,0.05,mat(0xf2c40d,"paint"),0,0.36,0);
+      for(var ppi=0;ppi<7;ppi++){var ppa=rng()*Math.PI*2,ppr=rng()*0.44;
+        cyl(g,0.10,0.10,0.035,mat(0xb3122e,"paint"),Math.cos(ppa)*ppr,0.41,Math.sin(ppa)*ppr);}
+      for(var pbi=0;pbi<6;pbi++){var pba=rng()*Math.PI*2;
+        sph(g,0.055,mat(0x2e7d43,"paint"),Math.cos(pba)*0.40,0.42,Math.sin(pba)*0.40,1,0.4,1);}
+      cyl(g,0.82,0.86,0.05,M.wood,0,0.20,0);
+      note="pizza · golden crust, cheese, pepperoni and basil";
+    }else if(/ice cream/.test(t)){
+      cone(g,0.30,0.78,mat(0xd9a45a,"paint"),0,0.42,0,Math.PI,0,0);
+      sph(g,0.34,prim,0,0.98,0);
+      sph(g,0.27,cream,0.05,1.30,0);
+      sph(g,0.08,mat(0xd92b2b,"paint"),0.05,1.60,0);
+      cap(g,0.018,0.16,M.woodDark,0.08,1.72,0,0,0,-0.4);
+      note="ice cream · waffle cone, two scoops, cherry on top";
+    }else{
+      sph(g,0.46,prim,0,0.58,0,1,0.95,1);
+      sph(g,0.36,primL,-0.10,0.72,0.12,0.8,0.8,0.8);
+      cap(g,0.035,0.30,M.woodDark,0.04,1.12,0,0,0,-0.25);
+      sph(g,0.16,mat(0x2e7d43,"paint"),0.26,1.18,0,1.5,0.35,0.7);
+      note="fruit · glossy round body, stem and leaf";
+    }
+  }else if(kind==="structure"){
+    if(/lighthouse/.test(t)){
+      cyl(g,0.34,0.48,1.35,M.white,0,0.72,0);
+      cyl(g,0.40,0.44,0.34,prim,0,0.55,0);
+      cyl(g,0.35,0.38,0.34,prim,0,1.08,0);
+      cyl(g,0.30,0.30,0.30,M.glowWarm,0,1.56,0);
+      cone(g,0.42,0.40,M.dark,0,1.90,0);
+      cone(g,0.16,0.85,M.glow,0.62,1.56,0,0,0,-Math.PI/2).scale.set(1,1,0.5);
+      cyl(g,0.72,0.85,0.22,M.metalDark,0,0.11,0);
+      note="lighthouse · striped tower, glowing lamp room, light beam";
+    }else if(/windmill/.test(t)){
+      cyl(g,0.42,0.60,1.25,cream,0,0.66,0);
+      cone(g,0.55,0.50,prim,0,1.52,0);
+      for(var wbi=0;wbi<4;wbi++){var wba=wbi*Math.PI/2+0.4;
+        var wb=box(g,0.16,0.85,0.04,M.white,Math.cos(wba)*0.52,1.72+Math.sin(wba)*0.52,0.42);
+        wb.rotation.z=wba-Math.PI/2;}
+      sph(g,0.11,gold,0,1.72,0.46);
+      box(g,0.26,0.44,0.06,M.woodDark,0,0.34,0.52);
+      note="windmill · tapered tower, cap and four sails";
+    }else if(/bridge/.test(t)){
+      box(g,2.1,0.12,0.62,M.wood,0,0.72,0);
+      for(var bri=0;bri<7;bri++)box(g,0.07,0.42,0.06,M.woodDark,-0.95+bri*0.32,0.98,0.30);
+      for(var bri2=0;bri2<7;bri2++)box(g,0.07,0.42,0.06,M.woodDark,-0.95+bri2*0.32,0.98,-0.30);
+      box(g,2.1,0.07,0.07,prim,0,1.20,0.30);box(g,2.1,0.07,0.07,prim,0,1.20,-0.30);
+      tor(g,0.85,0.09,M.metalDark,0,0.30,0.30,0,0,0,Math.PI);
+      tor(g,0.85,0.09,M.metalDark,0,0.30,-0.30,0,0,0,Math.PI);
+      [-0.95,0.95].forEach(function(x){box(g,0.30,0.72,0.70,M.metalDark,x,0.36,0);});
+      note="bridge · deck, railings and twin arches";
+    }else if(/tent|igloo/.test(t)){
+      var tent=cone(g,0.85,1.05,prim,0,0.55,0);
+      tent.scale.set(1.15,1,0.9);
+      cone(g,0.34,0.62,M.dark,0.55,0.34,0.42,0.3,0,-0.25).scale.set(0.8,1,0.5);
+      cyl(g,0.03,0.03,0.42,M.woodDark,0,1.22,0);
+      box(g,0.34,0.20,0.03,acc,0.18,1.36,0);
+      cyl(g,1.0,1.1,0.08,mat(0x4d8f3a,"paint"),0,0.04,0);
+      note="tent · peaked canvas, dark doorway, flag on top";
+    }else if(/pyramid/.test(t)){
+      cone(g,1.05,1.25,mat(0xd9b878,"paint"),0,0.64,0,0,Math.PI/4,0).scale.set(1,1,1);
+      cone(g,0.30,0.36,gold,0,1.18,0,0,Math.PI/4,0);
+      box(g,0.30,0.44,0.08,M.dark,0,0.24,0.68);
+      cyl(g,1.25,1.35,0.08,mat(0xe3c98f,"paint"),0,0.04,0);
+      note="pyramid · sandstone slopes, golden capstone, entrance";
+    }else if(/statue/.test(t)){
+      rbox(g,0.72,0.55,0.72,0.05,M.metalDark,0,0.28,0);
+      cap(g,0.17,0.55,M.metal,0,1.02,0);
+      sph(g,0.19,M.metal,0,1.58,0);
+      cap(g,0.065,0.48,M.metal,0.34,1.30,0,0,0,-2.25);
+      cap(g,0.065,0.42,M.metal,-0.30,1.12,0,0,0,0.85);
+      sph(g,0.10,M.glow,0.58,1.62,0);
+      cone(g,0.30,0.62,M.metalDark,0,0.78,0);
+      note="statue · heroic figure on a stone pedestal, raised glowing orb";
+    }else{
+      rbox(g,1.15,1.05,0.95,0.06,prim,0,0.62,0);
+      cone(g,0.92,0.58,primD,0,1.42,0,0,Math.PI/4,0);
+      box(g,0.30,0.52,0.06,M.woodDark,0,0.38,0.50);
+      [-0.34,0.34].forEach(function(x){
+        box(g,0.26,0.30,0.05,M.glowWarm,x,0.82,0.50);
+        box(g,0.05,0.30,0.06,M.woodDark,x,0.82,0.51);});
+      cyl(g,0.09,0.11,0.42,M.metalDark,0.36,1.55,-0.18);
+      cyl(g,0.95,1.05,0.08,mat(0x4d8f3a,"paint"),0,0.04,0);
+      note="structure · walls, pitched roof, glowing windows, door";
+    }
+  }else if(kind==="celestial"){
+    if(/star|sun/.test(t)){
+      sph(g,0.46,M.glowWarm,0,0.95,0);
+      for(var sti2=0;sti2<10;sti2++){var sta=sti2/10*Math.PI*2;
+        var ray=cone(g,0.10,0.48,M.glowWarm,Math.cos(sta)*0.68,0.95+Math.sin(sta)*0.68,0);
+        ray.rotation.z=sta-Math.PI/2;}
+      note="star · glowing core with radiating rays";
+    }else{
+      sph(g,0.58,prim,0,0.92,0);
+      sph(g,0.40,primL,-0.16,1.08,0.22,0.9,0.7,0.7);
+      sph(g,0.24,acc,0.28,0.68,0.34,1,0.75,0.7);
+      for(var cri=0;cri<6;cri++){var cra=rng()*Math.PI*2;
+        sph(g,0.07,primD,Math.cos(cra)*0.50,0.92+Math.sin(cra)*0.42,0.30,1,1,0.4);}
+      if(/saturn|ring|planet/.test(t)){
+        var ring=tor(g,0.92,0.07,acc,0,0.92,0,Math.PI/2-0.42,0,0.18);
+        tor(g,1.08,0.035,cream,0,0.92,0,Math.PI/2-0.42,0,0.18);
+      }
+      sph(g,0.13,M.white,0.95,1.45,-0.25);
+      note="planet · banded sphere, craters, ring and small moon";
+    }
+  }else if(kind==="heart"){
+    [-1,1].forEach(function(sd){sph(g,0.34,prim,sd*0.27,1.12,0,1,1,0.72);});
+    cone(g,0.52,0.85,prim,0,0.62,0,Math.PI,0,0).scale.set(1,1,0.68);
+    sph(g,0.13,primL,-0.24,1.26,0.20,1,0.7,0.5);
+    note="heart · glossy twin lobes tapering to a point";
+  }else if(kind==="book"){
+    rbox(g,0.85,1.12,0.16,0.04,prim,0,0.68,0,0,0,0.06);
+    box(g,0.76,1.02,0.05,cream,0.03,0.68,0.09,0,0,0.06);
+    box(g,0.52,0.34,0.03,acc,0,0.92,0.13,0,0,0.06);
+    for(var bli=0;bli<4;bli++)box(g,0.56,0.035,0.02,M.metalDark,0,0.62-bli*0.11,0.13,0,0,0.06);
+    box(g,0.10,1.12,0.18,primD,-0.42,0.68,0,0,0,0.06);
+    note="book · coloured cover, title plate, page lines, spine";
+  }else if(kind==="landscape"){
+    cyl(g,1.05,1.18,0.16,mat(0x4d8f3a,"paint"),0,0.08,0);
+    cone(g,0.72,1.15,/volcano/.test(t)?M.metalDark:mat(0x6b7a8a,"paint"),-0.22,0.72,-0.12);
+    cone(g,0.30,0.42,M.white,-0.22,1.22,-0.12);
+    if(/volcano/.test(t))cone(g,0.20,0.55,M.glowWarm,-0.22,1.42,-0.12);
+    sph(g,0.42,mat(0x2e9e4f,"paint"),0.55,0.42,0.34,1.2,0.65,1);
+    cyl(g,0.05,0.07,0.42,M.woodDark,0.62,0.36,-0.34);
+    cone(g,0.30,0.62,mat(0x2e7d43,"paint"),0.62,0.82,-0.34);
+    sph(g,0.16,M.glowWarm,0.78,1.32,-0.42);
+    note="landscape · peak, green hills, pine tree and sun";
+  }else if(kind==="prop"){
+    if(/gift|present/.test(t)){
+      rbox(g,0.85,0.68,0.85,0.05,prim,0,0.42,0);
+      rbox(g,0.92,0.16,0.92,0.04,primL,0,0.82,0);
+      box(g,0.16,0.72,0.88,acc,0,0.46,0);box(g,0.88,0.72,0.16,acc,0,0.46,0);
+      tor(g,0.17,0.05,acc,-0.14,1.02,0,0,0,0.6);
+      tor(g,0.17,0.05,acc,0.14,1.02,0,0,0,-0.6);
+      note="gift box · ribbon cross and bow";
+    }else if(/balloon/.test(t)){
+      sph(g,0.48,prim,0,1.18,0,0.92,1.12,0.92);
+      cone(g,0.08,0.14,primD,0,0.62,0,Math.PI,0,0);
+      cap(g,0.014,0.55,M.white,0.05,0.32,0,0,0,0.18);
+      sph(g,0.14,primL,-0.20,1.38,0.30,0.8,1.1,0.5);
+      note="balloon · glossy envelope, knot and string";
+    }else if(/umbrella/.test(t)){
+      var umb=cone(g,0.85,0.42,prim,0,1.22,0);umb.scale.set(1,1,1);
+      for(var umi=0;umi<8;umi++){var uma=umi/8*Math.PI*2;
+        sph(g,0.07,acc,Math.cos(uma)*0.82,1.04,Math.sin(uma)*0.82);}
+      cap(g,0.03,1.0,M.metalDark,0,0.62,0);
+      tor(g,0.14,0.035,M.woodDark,0.10,0.16,0,0,0,0,Math.PI);
+      note="umbrella · scalloped canopy, shaft and curved handle";
+    }else if(/trophy|medal/.test(t)){
+      cyl(g,0.34,0.20,0.52,gold,0,1.02,0);
+      tor(g,0.20,0.045,gold,-0.40,1.06,0,0,0,0.4,Math.PI*1.2);
+      tor(g,0.20,0.045,gold,0.40,1.06,0,0,0,-0.4,Math.PI*1.2);
+      cyl(g,0.09,0.13,0.30,gold,0,0.62,0);
+      rbox(g,0.55,0.22,0.55,0.04,M.woodDark,0,0.34,0);
+      sph(g,0.11,M.glow,0,1.06,0.28);
+      note="trophy · golden cup, handles, stem and wooden base";
+    }else if(/key/.test(t)){
+      tor(g,0.28,0.07,gold,-0.52,0.92,0);
+      cap(g,0.055,0.85,gold,0.12,0.92,0,0,0,Math.PI/2);
+      box(g,0.10,0.26,0.07,gold,0.42,0.76,0);
+      box(g,0.10,0.18,0.07,gold,0.60,0.80,0);
+      sph(g,0.09,acc,-0.52,0.92,0.06);
+      note="key · golden bow, shaft and teeth";
+    }else if(/egg/.test(t)){
+      sph(g,0.46,prim,0,0.66,0,0.88,1.18,0.88);
+      tor(g,0.40,0.045,acc,0,0.72,0,Math.PI/2,0,0);
+      for(var egi=0;egi<6;egi++){var ega=egi/6*Math.PI*2;
+        sph(g,0.07,cream,Math.cos(ega)*0.38,0.48,Math.sin(ega)*0.38,1,1,0.5);}
+      cyl(g,0.42,0.48,0.10,M.wood,0,0.08,0);
+      note="decorated egg · patterned shell on a stand";
+    }else if(/snowman|santa/.test(t)){
+      sph(g,0.48,M.white,0,0.44,0,1,0.9,1);
+      sph(g,0.34,M.white,0,1.02,0);
+      sph(g,0.24,M.white,0,1.48,0);
+      cone(g,0.055,0.30,mat(0xf26419,"paint"),0,1.46,0.30,Math.PI/2,0,0);
+      [-1,1].forEach(function(sd){sph(g,0.032,eyeM,sd*0.09,1.58,0.21);});
+      cyl(g,0.26,0.28,0.07,M.dark,0,1.70,0);
+      cyl(g,0.19,0.19,0.26,M.dark,0,1.84,0);
+      tor(g,0.26,0.06,mat(0xd92b2b,"paint"),0,1.28,0,Math.PI/2,0,0);
+      [-1,1].forEach(function(sd){cap(g,0.03,0.48,M.woodDark,sd*0.48,1.10,0,0,0,sd*1.9);});
+      note="snowman · three snowballs, carrot nose, hat and scarf";
+    }else if(/cricket|bat|football|basketball|ball/.test(t)){
+      if(/cricket|\bbat\b/.test(t)){
+        rbox(g,0.34,1.05,0.09,0.04,mat(0xe3c98f,"paint"),0,0.72,0,0,0,0.22);
+        cap(g,0.045,0.48,M.dark,-0.16,1.42,0,0,0,0.22);
+        sph(g,0.17,mat(0xb3122e,"paint"),0.55,0.20,0.25);
+        tor(g,0.17,0.018,M.white,0.55,0.20,0.25,0.8,0.4,0);
+        note="cricket bat and red leather ball";
+      }else{
+        sph(g,0.52,prim,0,0.62,0);
+        tor(g,0.52,0.035,M.dark,0,0.62,0,Math.PI/2,0,0);
+        tor(g,0.52,0.035,M.dark,0,0.62,0,0,0,0);
+        tor(g,0.52,0.035,acc,0,0.62,0,0,Math.PI/2,0);
+        note="ball · panelled sphere with seams";
+      }
+    }else{
+      sph(g,0.48,prim,0,0.78,0,1,1.08,1);
+      tor(g,0.50,0.05,acc,0,0.78,0,Math.PI/2-0.5,0,0.3);
+      sph(g,0.14,M.glow,0,0.82,0.42);
+      cyl(g,0.34,0.44,0.18,M.metalDark,0,0.12,0);
+      note="original prop · sculpted form with glowing core";
+    }
+  }else{
+    /* truly unknown subject: an original sculptural model seeded by the
+       words themselves — body, crown feature, side pods, ring and base */
+    var pick=Math.floor(rng()*4);
+    if(pick===0)sph(g,0.52,prim,0,0.88,0,1,1.12,0.95);
+    else if(pick===1)rbox(g,0.85,1.05,0.80,0.14,prim,0,0.88,0,0,rng()*0.5,0);
+    else if(pick===2)cyl(g,0.42,0.55,1.05,prim,0,0.88,0);
+    else cone(g,0.58,1.25,prim,0,0.95,0);
+    sph(g,0.20,acc,0,1.62,0);
+    tor(g,0.62,0.045,gold,0,1.05,0,Math.PI/2-0.45,0,0.25);
+    [-1,1].forEach(function(sd){
+      sph(g,0.20,primL,sd*0.58,0.82,0,0.8,1.15,0.9);
+      sph(g,0.07,M.glow,sd*0.58,0.92,0.16);
+    });
+    sph(g,0.15,M.glow,0,0.95,0.46);
+    cyl(g,0.52,0.64,0.20,M.metalDark,0,0.14,0);
+    tor(g,0.56,0.035,acc,0,0.26,0,Math.PI/2,0,0);
+    note="original model designed from your words · sculpted body, orbit ring, glowing core";
+  }
+  /* researched / spoken traits attach to any kind */
+  if(/wing|flying|fly\b/.test(traits)&&!/aircraft|helicopter|dragon|bird|butterfly/.test(kind))
+    wingPair(1.02,0.42,1.45,cream);
+  if(/horn/.test(traits)&&!/unicorn|dragon|giraffe/.test(kind))
+    [-1,1].forEach(function(sd){cone(g,0.06,0.34,gold,0,1.62,sd*0.20,sd*0.45,0,0);});
+  if(/crown/.test(traits)&&kind!=="hat"){
+    cyl(g,0.24,0.27,0.16,gold,0,1.66,0,0,0,0,20);
+    for(var cri2=0;cri2<6;cri2++){var cra2=cri2/6*Math.PI*2;
+      cone(g,0.05,0.20,gold,Math.cos(cra2)*0.23,1.84,Math.sin(cra2)*0.23);}
+  }
+  if(/wheel/.test(traits)&&!/vehicle|bicycle/.test(kind))wheels(0.22,0.46,0.22,[-0.40,0.40]);
+  if(/propeller/.test(traits)){
+    box(g,1.15,0.05,0.12,M.metalDark,0.85,0.95,0);
+    box(g,0.12,1.15,0.05,M.metalDark,0.85,0.95,0);
+    sph(g,0.09,acc,0.88,0.95,0);
+  }
+  if(/glow|neon|magic|glowing/.test(traits))tor(g,0.72,0.03,M.glow,0,0.55,0,Math.PI/2,0,0);
+  if(/tail/.test(traits)&&!/creature|dragon|unicorn|giraffe|fish|bird/.test(kind))
+    cap(g,0.05,0.50,primD,-0.62,0.72,0,0,0,1.0);
+  var subj=titleCase(spec.subject||CURRENT_PROMPT);
+  return (subj?subj+" · ":"")+note+
+    (spec.category?" · researched type: "+spec.category:"");
+}
+
+/* Attribute composition for dedicated builders: "elephant with wings",
+   "cat with a crown", "robot with horns", "girl with a cape" — the spoken
+   (or researched) attribute is physically attached to the model, sized
+   from its bounding box. Returns the list of attributes added. */
+function attachAttributes(g,M,t,typeId){
+  var added=[];
+  g.updateMatrixWorld(true);
+  var bb=new THREE.Box3().setFromObject(g);
+  var size=bb.getSize(new THREE.Vector3());
+  var ctr=bb.getCenter(new THREE.Vector3());
+  var H=Math.max(size.y,0.5),top=bb.max.y;
+  var sideProfile=size.x>size.z*1.25; /* animal/vehicle: wings spread in Z */
+  var feather=mat(0xf4f7fb,"paint",{roughness:0.85});
+  var featherD=mat(0xc9d6e8,"paint",{roughness:0.9});
+  var gold=mat(0xd9a41c,"metal",{roughness:0.32,metalness:0.85});
+  function featherWing(sd){
+    /* three fanning rows of large feathers, swept up and back */
+    for(var row=0;row<3;row++){
+      var n=5-row;
+      for(var i=0;i<n;i++){
+        var f=i/(n-1||1);
+        var len=H*(0.95-row*0.20)*(0.72+f*0.45);
+        var ang=0.55+f*0.85-row*0.16; /* fan angle from body */
+        var along=Math.sin(ang)*len*0.52,up=Math.cos(ang)*len*0.52;
+        var fx,fy=top-H*0.30+up,fz;
+        if(sideProfile){fx=ctr.x-size.x*0.08-f*H*0.16;fz=sd*(size.z*0.30+along);}
+        else{fx=sd*(size.x*0.26+along);fz=ctr.z-size.z*0.42-f*H*0.10;}
+        var fe=sph(g,len*0.30,row%2?featherD:feather,fx,fy,fz,1,1,1);
+        if(sideProfile)fe.scale.set(0.34,1.55,0.62);
+        else fe.scale.set(0.62,1.55,0.34);
+        fe.rotation.set(sideProfile?sd*(ang-0.5):0,0,sideProfile?0:sd*-(ang-0.5));
+      }
+    }
+    sph(g,H*0.13,featherD,sideProfile?ctr.x-size.x*0.08:sd*size.x*0.26,
+      top-H*0.28,sideProfile?sd*size.z*0.30:ctr.z-size.z*0.42);
+  }
+  if(/\b(wings?|winged|flying|fly)\b/.test(t)&&!/aircraft|helicopter/.test(typeId)){
+    featherWing(-1);featherWing(1);added.push("large feather wings");
+  }
+  if(/\b(horns?|horned|antlers?)\b/.test(t)){
+    [-1,1].forEach(function(sd){
+      if(sideProfile)cone(g,H*0.05,H*0.34,gold,ctr.x+size.x*0.30,top+H*0.10,sd*H*0.14,sd*0.5,0,-0.35);
+      else cone(g,H*0.05,H*0.34,gold,sd*H*0.16,top+H*0.10,ctr.z,0,0,sd*-0.5);
+    });
+    added.push("horns");
+  }
+  if(/\bcrown\b/.test(t)){
+    var cx=sideProfile?ctr.x+size.x*0.30:ctr.x;
+    cyl(g,H*0.15,H*0.17,H*0.11,gold,cx,top+H*0.05,ctr.z,0,0,0,20);
+    for(var ci=0;ci<7;ci++){var ca=ci/7*Math.PI*2;
+      cone(g,H*0.035,H*0.15,gold,cx+Math.cos(ca)*H*0.145,top+H*0.16,ctr.z+Math.sin(ca)*H*0.145);
+      sph(g,H*0.028,M.glow,cx+Math.cos(ca)*H*0.17,top+H*0.05,ctr.z+Math.sin(ca)*H*0.17);}
+    added.push("golden crown");
+  }
+  if(/\b(cape|cloak)\b/.test(t)&&!/villain|superhero/.test(typeId)){
+    var cape=cone(g,H*0.42,H*0.95,M.accent,ctr.x,top-H*0.48,
+      sideProfile?ctr.z:ctr.z-size.z*0.55,0.12,0,0);
+    cape.scale.set(sideProfile?0.55:1.05,1,sideProfile?1.05:0.5);
+    if(sideProfile)cape.position.x=ctr.x-size.x*0.52;
+    added.push("flowing cape");
+  }
+  if(/\bhalo\b/.test(t)){
+    tor(g,H*0.20,H*0.028,M.glowWarm,sideProfile?ctr.x+size.x*0.30:ctr.x,
+      top+H*0.24,ctr.z,Math.PI/2-0.35,0,0);
+    added.push("glowing halo");
+  }
+  if(/\bpropeller\b/.test(t)){
+    var px=ctr.x+size.x*0.62,py=ctr.y+H*0.15;
+    box(g,H*0.06,H*0.95,H*0.10,M.metalDark,px,py,ctr.z);
+    box(g,H*0.06,H*0.10,H*0.95,M.metalDark,px,py,ctr.z);
+    sph(g,H*0.07,M.accent,px+H*0.04,py,ctr.z);
+    added.push("propeller");
+  }
+  if(/\bwheels?\b/.test(t)&&!/car|motorcycle|hypercar|racecar/.test(typeId)){
+    [-1,1].forEach(function(sd){[-0.32,0.32].forEach(function(fx){
+      cyl(g,H*0.16,H*0.16,H*0.07,M.rubber,ctr.x+fx*size.x,H*0.16,sd*(size.z*0.52),Math.PI/2,0,0);
+      cyl(g,H*0.08,H*0.08,H*0.08,M.metal,ctr.x+fx*size.x,H*0.16,sd*(size.z*0.52),Math.PI/2,0,0);
+    });});
+    added.push("wheels");
+  }
+  if(/\bspikes?\b/.test(t)){
+    for(var si=0;si<5;si++){
+      var sx=sideProfile?ctr.x-size.x*0.36+si*size.x*0.18:ctr.x;
+      var sz=sideProfile?ctr.z:ctr.z-size.z*0.40;
+      cone(g,H*0.05,H*0.20,M.accent,sx,top-H*0.06-Math.abs(si-2)*H*0.03,sz);
+    }
+    added.push("back spikes");
+  }
+  if(/\btail\b/.test(t)&&!/animal/.test(typeId)){
+    cap(g,H*0.04,H*0.42,M.primaryDark,
+      sideProfile?ctr.x-size.x*0.58:ctr.x,ctr.y,sideProfile?ctr.z:ctr.z-size.z*0.62,
+      sideProfile?0:0.9,0,sideProfile?1.0:0);
+    added.push("tail");
+  }
+  if(/\b(glowing|neon|magic)\b/.test(t)){
+    tor(g,Math.max(size.x,size.z)*0.62,H*0.022,M.glow,ctr.x,bb.min.y+H*0.10,ctr.z,Math.PI/2,0,0);
+    added.push("glowing ring");
+  }
+  return added;
 }
 
 var BUILDERS={
@@ -5732,7 +7466,8 @@ var BUILDERS={
   knife:function(g,M,P,r){return buildSword(g,M,P,r,"knife")},
   building:buildBuilding, tree:buildTree, artifact:buildArtifact, scene:buildScene,
   female:buildFemaleCharacter, male:buildMaleCharacter, astronaut:buildAstronaut,
-  superhero:buildSuperhero, animal:buildAnimal
+  superhero:buildSuperhero, villain:buildVillain, animal:buildAnimal,
+  universal:buildUniversal
 };
 
 /* ================= Triangle budget engine =================
@@ -5755,6 +7490,7 @@ function geoTris(geo){
 var CURRENT_PROMPT="";
 function buildBase(typeId,parsed,prompt,seed,density){
   CURRENT_PROMPT=prompt;
+  CURRENT_SPEC=(parsed&&parsed.spec)||null;
   var sg=densityToSegGree(density);
   SEG=sg.seg;GREE=sg.gree;
   MAT_SINK=[];
@@ -5763,6 +7499,12 @@ function buildBase(typeId,parsed,prompt,seed,density){
   var M=paletteMats(P);
   var group=new THREE.Group();
   var note=BUILDERS[typeId](group,M,P,rng)||"";
+  if(typeId!=="universal"&&typeId!=="scene"){
+    var attrText=" "+prompt.toLowerCase()+" "+
+      ((CURRENT_SPEC&&CURRENT_SPEC.traits)||[]).join(" ").toLowerCase()+" ";
+    var addedAttrs=attachAttributes(group,M,attrText,typeId);
+    if(addedAttrs.length)note+=" · with "+addedAttrs.join(" + ");
+  }
   var bb=new THREE.Box3().setFromObject(group);
   var ctr=bb.getCenter(new THREE.Vector3());
   group.position.x-=ctr.x;group.position.z-=ctr.z;group.position.y-=bb.min.y;
@@ -6068,7 +7810,15 @@ function initGL(){
     pedestal.add(contact);
   }catch(e){}
   resize();
-  window.addEventListener("resize",resize);
+  var resizeTimer=null;
+  window.addEventListener("resize",function(){
+    resize();
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      if(modelRoot&&state.current&&!state.recording&&!state.generating)
+        fitCamera(modelRoot,state.current.typeId==="scene");
+    },220);
+  });
   var fpsFrames=0,fpsLast=performance.now();
   (function loop(){
     requestAnimationFrame(loop);
@@ -6168,6 +7918,7 @@ function resize(){
   camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 function fitCamera(obj,isScene){
+  resize(); /* aspect must match the real canvas before framing */
   if(isScene){
     var dist=camera.aspect<0.8?19.5:13.8;
     var bb=new THREE.Box3().setFromObject(obj);
@@ -6186,8 +7937,10 @@ function fitCamera(obj,isScene){
   var maxDim=Math.max(size.x,size.y,size.z,0.4);
   var fitH=maxDim/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   var fitW=fitH/Math.max(camera.aspect,0.55);
-  var dist=Math.max(fitH,fitW)*1.30;
-  var dir=new THREE.Vector3(0.85,0.5,1.25).normalize();
+  /* generous margin: whole model (wings included) inside the frame,
+     never a zoomed-in blob filling the phone screen */
+  var dist=Math.max(fitH,fitW)*(camera.aspect<0.85?1.45:1.32);
+  var dir=new THREE.Vector3(0.92,0.40,1.30).normalize();
   camera.position.copy(center).add(dir.multiplyScalar(dist));
   controls.target.copy(center);
   camera.near=Math.max(0.02,dist/60);camera.far=dist*30;
@@ -6344,22 +8097,26 @@ async function generate(opts){
   setMsg("promptMsg","","info");
   var seed=parseInt($("seedInput").value,10);
   if(!isFinite(seed)||seed<1){seed=1+Math.floor(Math.random()*99999);$("seedInput").value=seed;}
-  var parsed=parsePrompt(prompt);
-  if(!parsed.type){
-    var low=" "+prompt.toLowerCase()+" ";
-    var sugg=[];
-    if(/dress|skirt|hair|beautiful|pretty/.test(low))sugg.push("a girl wearing a red dress");
-    if(/fly|cape|power/.test(low))sugg.push("an original superhero with a cape");
-    if(/space|moon|planet/.test(low))sugg.push("an astronaut");
-    if(/pet|cute|furry/.test(low))sugg.push("a cute orange cat");
-    sugg=sugg.concat(["a japanese girl wearing red dress","a boy in a blue hoodie waving",
-      "a red superbike","dark ai megacity","a robot and a little girl"]);
-    setMsg("promptMsg","I could not match \u201c"+prompt+"\u201d to a model type yet, so nothing was generated. "+
-      "Closest ideas: "+sugg.slice(0,4).join(" · ")+
-      ". Characters work too — try girl, woman, boy, man, astronaut, superhero, cat or dog with colours and outfits.","error");
-    $("prompt").classList.add("err");
-    return;
+  /* 1) Research the prompt on the internet via the live Forge server.
+        Internal regenerations (seed/budget/movie shots) reuse the cache
+        so they stay instant; a fresh Generate always researches. */
+  state.generating=true;setBusy(true);
+  var research=researchCache[prompt.toLowerCase().trim()]||null;
+  if(!research&&!opts.skipHistory){
+    setProgress(0.02,"Researching \u201c"+prompt+"\u201d on the internet…");
+    showResearchLoading(prompt);
+    research=await researchBrief(prompt);
   }
+  /* 2) Fold the research spec into the build. Whatever was said, a model
+        is always generated — dedicated builder, researched category, or
+        the universal engine. There is no "could not match" any more. */
+  var parsed=parseBrief(prompt);
+  if(!parsed.type&&isCharacterLikeBrief(" "+prompt.toLowerCase()+" ")){
+    parsed.type=characterTypeFor(" "+prompt.toLowerCase()+" ")||
+      {id:"villain",label:"Armored Hooded Villain"};
+  }
+  applyResearchToParsed(parsed,prompt,research);
+  if(!opts.skipHistory)renderResearchCard(prompt,research,parsed.type.label);
   var typeId=parsed.type.id;
   var decision=adaptiveBudgetFor(parsed,prompt);
   var target=state.budgetMode==="manual"?state.manualBudget:decision.budget;
@@ -6389,6 +8146,7 @@ async function generate(opts){
     var name=(parsed.type?parsed.type.label:"Crystal Artifact");
     state.current={prompt:prompt,seed:seed,style:state.style,detail:state.detail,
       finish:state.finish,renderMode:state.renderMode,typeId:typeId,name:name,
+      research:research,spec:parsed.spec,
       budget:target,budgetMode:state.budgetMode,adaptiveDecision:decision,
       lodPreview:state.lodPreview,
       previewTris:processed.tris,baseTris:baseTris,
@@ -6413,7 +8171,8 @@ async function generate(opts){
     }
     applyFinish();applyRenderMode();
     $("modelName").textContent=name;
-    $("modelSub").textContent=note;
+    $("modelSub").textContent=note+((research&&parsed.traits&&parsed.traits.length&&typeId!=="universal")
+      ?" · researched traits: "+parsed.traits.join(", "):"");
     $("statParts").textContent=processed.parts;
     $("statTris").textContent=fmtIN(processed.tris);
     $("statSeed").textContent=seed;
@@ -6522,7 +8281,11 @@ function updateExportButton(){
    merged by material, chunked with progress. Caller disposes entries. */
 async function buildFullRes(onProgress){
   var cur=state.current;
-  var parsed=parsePrompt(cur.prompt);
+  var parsed=parseBrief(cur.prompt);
+  /* rebuild the same researched model at full budget, spec included */
+  applyResearchToParsed(parsed,cur.prompt,cur.research||null);
+  if(!parsed.type||parsed.type.id!==cur.typeId)
+    parsed.type={id:cur.typeId,label:cur.name};
   var base=await buildForTarget(cur.typeId,parsed,cur.prompt,cur.seed,cur.budget,function(step){
     if(onProgress)onProgress(0.06,step);
   });
@@ -6641,7 +8404,7 @@ async function exportGLB(){
     var blob=glbBlobFromEntries(processed.entries,state.current.name);
     downloadBlob(blob,fileBase()+".glb");
     hideProgress();
-    setMsg("statusMsg","GLB downloaded — "+fmtIN(processed.tris)+" triangles ("+fmtShort(processed.tris)+
+    setMsg("promptMsg","GLB downloaded — "+fmtIN(processed.tris)+" triangles ("+fmtShort(processed.tris)+
       "), "+fmtMB(blob.size)+", "+processed.entries.length+" merged meshes. Import it into Unity, Godot, Unreal or Blender.","ok");
     if(processed.owned)disposeGroup(processed.group);
   }catch(err){
@@ -6698,7 +8461,7 @@ async function exportOBJ(){
     var blob=new Blob(parts,{type:"text/plain"});
     downloadBlob(blob,fileBase()+".obj");
     hideProgress();
-    setMsg("statusMsg","OBJ downloaded — "+fmtIN(processed.tris)+" triangles, "+fmtMB(blob.size)+".","ok");
+    setMsg("promptMsg","OBJ downloaded — "+fmtIN(processed.tris)+" triangles, "+fmtMB(blob.size)+".","ok");
     if(owned)disposeGroup(processed.group);
   }catch(err){
     hideProgress();
@@ -6725,7 +8488,7 @@ function exportPNG(){
     renderer.shadowMap.needsUpdate=true;
     renderer.render(scene,camera);
     if(blob){downloadBlob(blob,fileBase()+"-"+w+"x"+h+".png");
-      setMsg("statusMsg","PNG snapshot downloaded — "+w+"×"+h+
+      setMsg("promptMsg","PNG snapshot downloaded — "+w+"×"+h+
         (eff==="phone"?" (reel size)":" (4K PC render)")+", "+fmtMB(blob.size)+".","ok");}
   },"image/png");
 }
@@ -7180,22 +8943,26 @@ function parseCameraKeyword(t){
 }
 function parseSlots(prompt){
   var t=" "+prompt.toLowerCase()+" ";
-  var parsed=parsePrompt(prompt);
-  var subject=parsed.type?parsed.type.label:"—";
-  if(/\bgirl\b/.test(t)&&!/little girl|robot/.test(t))subject="Female Character";
+  var parsed=parseBrief(prompt);
+  var subject=parsed.type?parsed.type.label:universalTypeFor(prompt,null).label;
+  var charType=characterTypeFor(t);
+  if(charType&&(charType.id==="villain"||charType.id==="superhero")&&
+     !(parsed.type&&parsed.type.id==="scene"))subject=charType.label;
+  else if(/\bgirl\b/.test(t)&&!/little girl|robot/.test(t))subject="Female Character";
   else if(/\bwoman\b|\blady\b/.test(t))subject="Female Character";
   else if(/\bboy\b|\bman\b/.test(t))subject="Male Character";
   else if(/astronaut/.test(t))subject="Astronaut";
   else if(/superhero/.test(t))subject="Superhero";
-  else if(/\b(cat|dog|rabbit|panda|elephant|fox|bear)\b/.test(t))subject="Animal";
-  if(/\b(ninja|shinobi|samurai)\b/.test(t))subject="Ninja";
+  else if(/\b(cat|dog|rabbit|panda|elephant|fox|bear)\b/.test(t))
+    subject=titleCase(t.match(/\b(cat|dog|rabbit|panda|elephant|fox|bear)\b/)[1]);
+  if(/\b(ninja|shinobi|samurai)\b/.test(t)&&!(parsed.type&&parsed.type.id==="scene"))subject="Ninja";
   if(/titan/.test(t)&&/dinosaur/.test(t))subject="Titan vs Dinosaur";
-  else if(/train/.test(t))subject="Vintage Train + Girl";
-  else if(/horse/.test(t))subject="Horse";
-  else if(/throne|villain/.test(t))subject="Villain + Throne";
+  else if(/train/.test(t)&&parsed.type&&parsed.type.id==="scene")subject="Vintage Train + Girl";
+  else if(/horse/.test(t)&&parsed.type&&parsed.type.id==="scene")subject="Horse";
+  else if(/throne/.test(t))subject="Villain + Throne";
   else if(/megacity/.test(t))subject="Megacity";
-  else if(/jeep/.test(t))subject="Jeep vs Dinosaur";
-  else if(/knight/.test(t))subject="Knight";
+  else if(/jeep/.test(t)&&parsed.type&&parsed.type.id==="scene")subject="Jeep vs Dinosaur";
+  else if(/knight/.test(t)&&!/moon knight/.test(t)&&parsed.type&&parsed.type.id==="scene")subject="Knight";
   else if(/statue|temple/.test(t))subject="Temple Statue";
   else if(/orbital|station/.test(t))subject="Orbital Station";
   var action="—";
@@ -7921,7 +9688,7 @@ var STUDIO_AGENTS=[
 var directorState={mode:"director",plan:null,grade:"teal-orange",agents:{}};
 STUDIO_AGENTS.forEach(function(a){directorState.agents[a[0]]="idle";});
 
-function classifyDirectorPrompt(text){
+function classifyDirectorBrief(text){
   var t=" "+text.toLowerCase()+" ";
   var durSec=null,m;
   if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:minute|min)\b/))durSec=Math.round(parseFloat(m[1])*60);
@@ -8000,7 +9767,7 @@ var FLOWER_SHOTS=[
  ["Dawn over ruins","happy","Dawn; AURA stands tall beside the flower, heart bright","Narrator: In a broken world, one flower still blooms.","dolly-out","Extreme Wide Shot","24mm","Golden sunset","strings","aura robot kneel glowing flower in ruined futuristic city, happy emotion, wave pose, cinematic scene"]
 ];
 function buildDirectorPlan(text,benchmark){
-  var cls=classifyDirectorPrompt(text);
+  var cls=classifyDirectorBrief(text);
   if(benchmark){cls.durationSec=30;cls.format="9:16 vertical";cls.type="Animated short (benchmark)";
     cls.platform="YouTube Shorts / Reels";cls.characters=["robot"];cls.setting="Ruined futuristic city";}
   var templates=benchmark?FLOWER_SHOTS:ROBOT_GIRL_SHOTS;
@@ -8801,7 +10568,7 @@ var thumbRenderer=null;
 function renderPresetThumb(prompt,rotY,mode){
   try{
     if(typeof THREE==="undefined"||state.generating||state.exporting)return "";
-    var parsed=parsePrompt(prompt);
+    var parsed=parseBrief(prompt);
     if(!parsed.type)return "";
     if(!thumbRenderer){
       thumbRenderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
@@ -8867,6 +10634,7 @@ var PRESETS=[
  {label:"Japanese Girl — Red Dress",prompt:"A japanese girl wearing red dress, long black hair, smiling, standing",desc:"Stylised female character: red dress with skirt flare, long black hair, detailed face, heels. Change the colour, hairstyle, outfit or pose in the prompt.",hue:"linear-gradient(135deg,#3a0f1c,#8a1e38 55%,#1c0a12)",icon:'<circle cx="12" cy="5" r="2.6"/><path d="M12 8l-3.5 9h7zM9 21l1.5-4M15 21l-1.5-4M8.5 11l-2 2M15.5 11l2-2"/>'},
  {label:"Astronaut",prompt:"astronaut in white suit with gold visor waving",desc:"White EVA suit, gold visor, life-support backpack and chest controls.",hue:"linear-gradient(135deg,#101826,#2c4a6e 55%,#0a1018)",icon:'<circle cx="12" cy="8" r="4.5"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M9 8h6"/>'},
  {label:"Superhero",prompt:"original superhero with red cape, heroic pose",desc:"Original caped hero with a glowing chest emblem and raised fist.",hue:"linear-gradient(135deg,#141c3a,#2c4a9e 55%,#3a0f14)",icon:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'},
+ {label:"Armored Hooded Villain",prompt:"Dr doom",desc:"Original armored hooded villain: green cloak and cape, riveted metal mask and plate armor, gold clasps and glowing eyes. Hero and villain names work too — try Batman, Iron Man, Thanos or a masked villain.",hue:"linear-gradient(135deg,#0a1f12,#1e6b3a 55%,#241a06)",icon:'<path d="M12 3a6 6 0 0 1 6 6c0 5-2 9-6 12-4-3-6-7-6-12a6 6 0 0 1 6-6z"/><path d="M9 11h.01M15 11h.01M9.5 16h5"/>'},
  {label:"Superbike",prompt:"red superbike motorcycle, faired sports bike",desc:"Faired body, trellis frame, chain, exhaust and disc brakes — perfect for a dense wireframe.",hue:"linear-gradient(135deg,#2a0f14,#6e1420 55%,#14060a)",icon:'<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 10 9h5l3.5 8M10 9 8 6H5.5M15 9l1.5-3.5h2M8.5 17h6"/>'},
  {label:"Dark AI Megacity",prompt:"dark ai megacity, giant holographic ai face in sky, armored warrior, black luxury sports car, night fog, green gold cinematic lighting, crash zoom",desc:"Hero scene: a dark megacity, a giant holographic AI face in the sky, an armored warrior, a black luxury car, green and gold light.",hue:"linear-gradient(135deg,#05080e,#14301e 55%,#2b1f08)",icon:'<circle cx="12" cy="10" r="6"/><path d="M9 10h.01M15 10h.01M9 15c2 1.2 4 1.2 6 0M3 21l3-6M21 21l-3-6"/>'},
  {label:"Titan vs Dinosaur Jungle",prompt:"green titan fighting red warrior riding spiked dinosaur in lush jungle, cliffs, dust crater, god rays, cinematic action",desc:"Scene mode: a muscular titan, a warrior riding a spiked dinosaur, jungle, cliffs, god rays and dust — recordable as video.",hue:"linear-gradient(135deg,#12260f,#2e5c1e 55%,#0a1408)",icon:'<circle cx="7" cy="6" r="2.6"/><path d="M7 9v5M7 11l-3 2M7 11l3-2M7 14l-2.5 6M7 14l3 5M15 20c0-4 2-7 6-8l-1 3c-2 1-3 3-3 5M14 13l3-4 2 2"/>'},
@@ -8983,7 +10751,10 @@ function budgetToSlider(b){
 }
 function updateBudgetUI(){
   var promptEl=$("prompt");
-  var parsed=promptEl?parsePrompt(promptEl.value):null;
+  var parsed=promptEl?parseBrief(promptEl.value):null;
+  if(parsed&&promptEl.value.trim())
+    applyResearchToParsed(parsed,promptEl.value,
+      researchCache[promptEl.value.toLowerCase().trim()]||null);
   var decision=parsed&&parsed.type?adaptiveBudgetFor(parsed,promptEl.value):null;
   state.adaptiveDecision=decision;
   if(state.budgetMode==="manual")state.budget=state.manualBudget;
@@ -8996,7 +10767,7 @@ function updateBudgetUI(){
   var note=$("adaptiveBudgetNote");
   if(note){
     if(!decision){
-      note.textContent="Auto could not classify this prompt yet. Name a character, prop, vehicle, creature or scene and Forge will choose a budget; manual override remains available up to 10 million (1 crore).";
+      note.textContent="Type any prompt — Forge researches it and Auto chooses a triangle budget. Manual override remains available up to 10 million (1 crore).";
     }else if(state.budgetMode==="auto"){
       note.innerHTML="";
       var strong=document.createElement("b");
@@ -9221,13 +10992,15 @@ function init(){
   }
   resize();
   applyRenderTarget(false);
+  checkServerHealth();
   generate({instant:false});
   setTimeout(resize,350);
 }
 window.Forge3D={state:state,planSubdivision:planSubdivision,parseScene:parseScene,
-  buildDirectorPlan:buildDirectorPlan,classifyDirectorPrompt:classifyDirectorPrompt,directorState:directorState,
+  buildDirectorPlan:buildDirectorPlan,classifyDirectorPrompt:classifyDirectorBrief,directorState:directorState,
   estGlbBytes:estGlbBytes,estRamBytes:estRamBytes,setBudget:setBudget,setBudgetMode:setBudgetMode,
-  parsePrompt:parsePrompt,composeInfo:composeInfo,renderPresetThumb:renderPresetThumb,adaptiveBudgetFor:adaptiveBudgetFor,buildGeometryReport:buildGeometryReport,generate:generate};
+  parsePrompt:parseBrief,composeInfo:composeInfo,renderPresetThumb:renderPresetThumb,adaptiveBudgetFor:adaptiveBudgetFor,buildGeometryReport:buildGeometryReport,generate:generate,
+  researchPrompt:researchBrief,universalTypeFor:universalTypeFor,applyResearchToParsed:applyResearchToParsed,FORGE_SERVER:FORGE_SERVER};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
 })();
@@ -9635,7 +11408,7 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   document.getElementById("assetColour").addEventListener("click",function(){
     mode="colour";renderAngle();
   });
-  function loadPrompt(focusOnly){
+  function loadBrief(focusOnly){
     if(!current)return;
     var prompt=document.getElementById("prompt");
     prompt.value=current.prompt;
@@ -9645,14 +11418,14 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     if(focusOnly){prompt.focus();prompt.select();}
   }
   document.getElementById("assetRemix").addEventListener("click",function(){
-    loadPrompt(true);
+    loadBrief(true);
   });
   document.getElementById("assetGenerate").addEventListener("click",function(){
-    loadPrompt(false);
+    loadBrief(false);
     document.getElementById("generateBtn").click();
   });
   document.getElementById("assetDownload").addEventListener("click",function(){
-    loadPrompt(false);
+    loadBrief(false);
     document.getElementById("generateBtn").click();
     var tries=0;
     var wait=setInterval(function(){
@@ -9665,6 +11438,113 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   });
 })();
 window.ForgeTabs={activate:activateTab};
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+/* Prompt / Image tabs in the right panel */
+var promptCard=$("promptCard"),imageCard=$("image3dCard"),
+    tabP=$("modePromptTab"),tabI=$("modeImageTab");
+function setMode(image){
+  if(promptCard)promptCard.style.display=image?"none":"";
+  if(imageCard)imageCard.classList.toggle("show",image);
+  if(tabP){tabP.classList.toggle("on",!image);tabP.setAttribute("aria-selected",image?"false":"true");}
+  if(tabI){tabI.classList.toggle("on",image);tabI.setAttribute("aria-selected",image?"true":"false");}
+}
+if(tabP)tabP.addEventListener("click",function(){setMode(false);});
+if(tabI)tabI.addEventListener("click",function(){setMode(true);});
+/* HD / PBR / topology drive the real generation settings */
+function segButton(segId,value){
+  var seg=$(segId);if(!seg)return null;
+  return seg.querySelector('[data-v="'+value+'"]');
+}
+function wireSwitch(id,onChange){
+  var el=$(id);if(!el)return;
+  el.addEventListener("click",function(){
+    var on=el.getAttribute("aria-checked")!=="true";
+    el.setAttribute("aria-checked",on?"true":"false");
+    onChange(on);
+  });
+}
+wireSwitch("hdToggle",function(on){
+  var b=segButton("detailSeg",on?"ultra":"high");if(b)b.click();
+});
+wireSwitch("pbrToggle",function(on){
+  var b=segButton("finishSeg",on?"glossy":"matte");if(b)b.click();
+});
+var topoSeg=$("topoSeg"),toolWire=$("toolWire");
+function setTopo(wire){
+  if(topoSeg)topoSeg.querySelectorAll("[data-topo]").forEach(function(b){
+    b.classList.toggle("on",(b.getAttribute("data-topo")==="wire")===wire);
+  });
+  if(toolWire)toolWire.classList.toggle("on",wire);
+  var b=segButton("renderSeg",wire?"claywire":"colour");if(b)b.click();
+}
+if(topoSeg)topoSeg.querySelectorAll("[data-topo]").forEach(function(b){
+  b.addEventListener("click",function(){setTopo(b.getAttribute("data-topo")==="wire");});
+});
+/* viewport tools */
+var toolRotate=$("toolRotate");
+if(toolRotate)toolRotate.addEventListener("click",function(){
+  var t=$("rotateToggle");if(t)t.click();
+  toolRotate.classList.toggle("on",!!(t&&t.classList.contains("on")));
+});
+if(toolWire)toolWire.addEventListener("click",function(){
+  setTopo(!toolWire.classList.contains("on"));
+});
+var toolShot=$("toolShot");
+if(toolShot)toolShot.addEventListener("click",function(){
+  var b=$("dlPng");if(b)b.click();
+});
+var toolFull=$("toolFull");
+if(toolFull)toolFull.addEventListener("click",function(){
+  var wrap=$("viewwrap");
+  if(wrap&&wrap.requestFullscreen)wrap.requestFullscreen().catch(function(){});
+});
+/* settings buttons open the Generate panel settings */
+document.querySelectorAll("[data-open-settings]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var tab=document.querySelector('.side-btn[data-tab="generate"]')||
+            document.querySelector('[data-tab="generate"]');
+    if(tab)tab.click();
+    var card=$("optionsCard");
+    if(card)setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"});},60);
+  });
+});
+/* bottom model strip mirrors session history */
+var stripRow=$("stripRow"),histGrid=$("histGrid");
+function renderStrip(){
+  if(!stripRow||!histGrid)return;
+  var items=histGrid.querySelectorAll(".hist-item");
+  stripRow.innerHTML="";
+  if(!items.length){
+    var empty=document.createElement("div");
+    empty.className="strip-empty";
+    empty.textContent="Your generated models will appear here.";
+    stripRow.appendChild(empty);return;
+  }
+  items.forEach(function(item){
+    var img=item.querySelector("img"),name=item.querySelector(".hn");
+    var b=document.createElement("button");
+    b.type="button";b.className="strip-item";
+    b.setAttribute("aria-label","Load "+(name?name.textContent:"model"));
+    var i=document.createElement("img");
+    i.alt=name?name.textContent:"Generated model";
+    if(img)i.src=img.src;
+    var n=document.createElement("div");
+    n.className="sn";n.textContent=name?name.textContent:"Model";
+    b.appendChild(i);b.appendChild(n);
+    b.addEventListener("click",function(){item.click();});
+    stripRow.appendChild(b);
+  });
+}
+if(histGrid&&window.MutationObserver){
+  new MutationObserver(renderStrip).observe(histGrid,{childList:true});
+}
+renderStrip();
 })();
 </script>
 </body>
